@@ -59,7 +59,7 @@ function Contact() {
           </div>
 
           <div className="rounded-xl border border-border bg-card p-7 shadow-xl md:p-10" data-reveal data-reveal-delay="1">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">Send a message</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">Send a message</p>
             <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">Prefer to write?</h2>
             <p className="mt-3 text-muted-foreground">Share as much or as little as you feel comfortable with, and I'll get back to you.</p>
             {sent ? (

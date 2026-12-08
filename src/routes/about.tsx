@@ -35,9 +35,9 @@ function About() {
 
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <div className="mx-auto max-w-4xl" data-reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">My story</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">My story</p>
           <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">I was always the one asking, “But why?”</h2>
-          <p className="mt-5 text-teal">Certified Conscious Parenting and Life Coach · Working mother of two · Lifelong questioner</p>
+          <p className="mt-5 text-deep">Certified Conscious Parenting and Life Coach · Working mother of two · Lifelong questioner</p>
           <div className="mt-8 grid gap-8 text-lg leading-relaxed text-muted-foreground md:grid-cols-2">
             <p>I lost my father when I was six and was raised by my mother. I grew up as an unconventional child in a fairly conventional family—questioning rules, challenging expectations and often wondering why things had to be done a certain way. Let's just say I wasn't the easiest teenager to raise!</p>
             <p>Life took me across India, Singapore and Dubai. I built a career in the corporate world, spending over 15 years navigating professional responsibilities, ambition, relationships and the many expectations of adult life.</p>
@@ -76,7 +76,7 @@ function About() {
 
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <div className="mx-auto max-w-3xl text-center" data-reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">What guides my work</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">What guides my work</p>
           <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">What I believe about parenting</h2>
           <p className="mt-5 text-muted-foreground">There is no one perfect way to parent. It begins with awareness.</p>
         </div>

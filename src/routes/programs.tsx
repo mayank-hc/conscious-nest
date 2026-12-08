@@ -65,7 +65,7 @@ function Programs() {
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <div className="grid items-center gap-14 md:grid-cols-[1.05fr_0.95fr]">
           <div data-reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">Signature program</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">Signature program</p>
             <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">1:1 Conscious Parenting Coaching</h2>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Private sessions to understand your triggers, break inherited patterns and rebuild connection at home. I'm not here to prescribe a formula—I hold a space for you to pause, reflect and find your own way forward.</p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -98,7 +98,7 @@ function Programs() {
       <section className="bg-secondary/30 py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mx-auto max-w-3xl text-center" data-reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">Community spaces</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">Community spaces</p>
             <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">You were never meant to do this alone</h2>
             <p className="mt-5 text-muted-foreground">Sometimes a conversation, a shared reflection or a different perspective can open a door we didn't know was there.</p>
           </div>

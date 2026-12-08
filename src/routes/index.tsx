@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, Check, Leaf, Users, Sparkles } from "lucide-react";
 import motherBaby from "@/assets/mother-baby.jpg.asset.json";
 import divya from "@/assets/divya-portrait.jpg.asset.json";
-import connection from "@/assets/mother-daughter-connection.jpg";
+import heroHome from "@/assets/mother-son-reading.jpg.asset.json";
+import heroTall from "@/assets/mother-son-reading-tall.jpg.asset.json";
 import pause from "@/assets/mindful-pause.jpg";
 import { BookButton } from "@/components/site-layout";
 import { imagine, pillars, soundsLikeYou, struggles } from "@/components/site-content";
@@ -31,11 +32,11 @@ const firstSteps = [
 function Index() {
   return (
     <main id="top">
-      <section className="relative isolate min-h-[720px] overflow-hidden bg-deep md:min-h-[760px]">
-        <img src={connection} alt="Indian mother kneeling to speak with her daughter at home" width={1280} height={896} fetchPriority="high" className="hero-drift absolute inset-0 -z-20 size-full object-cover object-[62%_center]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-deep/95 via-deep/75 to-deep/15" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-foreground/35 to-transparent" />
-        <div className="mx-auto flex min-h-[720px] max-w-7xl items-center px-5 pb-32 pt-16 md:min-h-[760px] md:px-8 md:pb-36">
+      <section className="relative isolate overflow-hidden bg-deep">
+        <img src={heroHome.url} alt="Indian mother and her young son laughing together over a story book on the floor at home" width={1792} height={1008} fetchPriority="high" className="hero-drift absolute inset-0 -z-20 hidden size-full object-cover object-[60%_center] md:block" />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-deep/95 via-deep/80 to-deep/25 md:block" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-48 bg-gradient-to-t from-foreground/35 to-transparent md:block" />
+        <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 md:flex md:min-h-[760px] md:items-center md:px-8 md:pb-36">
           <div className="hero-enter max-w-3xl text-deep-foreground">
             <p className="mb-6 text-xs font-semibold uppercase tracking-[0.28em] text-secondary">Conscious parenting coaching with Divya</p>
             <h1 className="font-serif text-[38px] font-semibold uppercase leading-[1.05] tracking-[-0.02em] text-deep-foreground md:text-[56px]">
@@ -50,9 +51,13 @@ function Index() {
             </div>
           </div>
         </div>
+        <div className="relative h-[420px] md:hidden">
+          <img src={heroTall.url} alt="" width={1104} height={1472} loading="lazy" className="size-full object-cover object-[52%_74%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/5 to-transparent" />
+        </div>
       </section>
 
-      <div className="hero-enter relative z-10 mx-auto -mt-20 max-w-6xl px-5 [animation-delay:200ms]">
+      <div className="hero-enter relative z-10 mx-auto -mt-14 max-w-6xl px-5 [animation-delay:200ms] md:-mt-20">
         <div className="grid overflow-hidden rounded-xl bg-deep text-deep-foreground shadow-2xl md:grid-cols-3">
           {firstSteps.map((step, i) => (
             <div key={step.title} className="flex gap-5 border-b border-deep-foreground/20 p-7 last:border-b-0 md:border-b-0 md:border-r md:p-8 md:last:border-r-0">
@@ -69,7 +74,7 @@ function Index() {
       <section id="sounds-like-you" className="scroll-mt-20 py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mx-auto max-w-3xl text-center" data-reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">A space to feel understood</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">A space to feel understood</p>
             <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">Does this sound like you?</h2>
             <p className="mt-5 text-muted-foreground">The hard moments do not mean you are failing. They are invitations to look a little deeper.</p>
           </div>
@@ -96,7 +101,7 @@ function Index() {
             <img src={motherBaby.url} alt="Indian mother holding her baby, smiling" width={853} height={1280} loading="lazy" className="relative aspect-[4/5] w-full rounded-xl object-cover shadow-xl" />
           </div>
           <div data-reveal data-reveal-delay="1">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">Same battle. Different day.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">Same battle. Different day.</p>
             <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">What if the next battle ended differently?</h2>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Shoes not on. Homework not done. Screen still glowing. Then the eye roll, the “no,” the slammed door—and just like that, you snap.</p>
             <blockquote className="my-8 border-l-2 border-primary pl-6 font-serif text-3xl italic leading-snug text-primary">We are not parenting from a blank slate. We are parenting from a blueprint.</blockquote>
@@ -109,7 +114,7 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="grid items-end gap-6 md:grid-cols-[1fr_0.65fr]" data-reveal>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">You're not alone</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">You're not alone</p>
               <h2 className="mt-4 max-w-3xl font-serif text-[32px] leading-tight md:text-[42px]">Parenting is a lot harder than you ever imagined</h2>
             </div>
             <p className="max-w-md text-muted-foreground md:justify-self-end">You're afraid to admit it to yourself. So many mothers feel exactly the same. Naming the hard part is where change begins.</p>
@@ -154,7 +159,7 @@ function Index() {
       <section id="work" className="scroll-mt-20 py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mx-auto max-w-3xl text-center" data-reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">Ways to work with me</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">Ways to work with me</p>
             <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">1:1 Conscious Parenting Coaching</h2>
             <p className="mt-5 text-muted-foreground">Private sessions to understand your triggers, break inherited patterns and rebuild connection at home.</p>
           </div>
@@ -181,7 +186,7 @@ function Index() {
             <img src={divya.url} alt="Divya, founder of Conscious Nest" width={1718} height={2576} loading="lazy" className="relative aspect-[3/4] w-full rounded-xl object-cover shadow-xl" />
           </div>
           <div data-reveal data-reveal-delay="1">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal">About Divya</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">About Divya</p>
             <h2 className="mt-4 font-serif text-[32px] leading-tight md:text-[42px]">I am not here to teach you how to be a perfect parent. I am here to help you become a more conscious one.</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
               <p>I'm Divya, a Certified Conscious Coach Practitioner, a working mother of two and, like you, a parent navigating the beautiful, messy and often unpredictable journey of raising children.</p>
