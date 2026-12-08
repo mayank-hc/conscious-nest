@@ -45,3 +45,5 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+- Site copy lives in src/components/site-content.ts; booking CTAs use BOOK_URL there (one place to change the booking link).
