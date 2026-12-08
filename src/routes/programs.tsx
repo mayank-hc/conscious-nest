@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, Check, Leaf, Sparkles, Users } from "lucide-react";
 import connection from "@/assets/mother-daughter-connection.jpg";
-import { BookButton, PageIntro } from "@/components/site-layout";
+import { BookButton } from "@/components/site-layout";
 import { pillars } from "@/components/site-content";
 
 export const Route = createFileRoute("/programs")({
@@ -31,9 +31,26 @@ const youGet = [
 function Programs() {
   return (
     <main>
-      <PageIntro eyebrow="Ways to work with me" title="Grow together, thrive together.">
-        A mindful space to nurture meaningful connection, confidence and family growth — online, wherever you are.
-      </PageIntro>
+      <section className="relative">
+        <img src={connection} alt="Mother talking gently with her daughter" width={1280} height={896} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+        <div className="absolute inset-0 bg-linear-to-r from-foreground/85 via-foreground/60 to-foreground/20" />
+        <div className="relative mx-auto max-w-6xl px-5 pb-40 pt-24 text-background md:pb-48 md:pt-32">
+          <p className="text-sm font-medium uppercase tracking-[0.2em]">Ways to work with me</p>
+          <h1 className="mt-4 max-w-2xl font-serif text-[40px] font-semibold uppercase leading-tight tracking-wide text-background md:text-[60px]">Grow together, thrive together</h1>
+          <p className="mt-5 max-w-xl text-lg">A mindful space to nurture meaningful connection, confidence and family growth — online, wherever you are.</p>
+          <div className="mt-8"><BookButton label="Book a free discovery call" tone="light" /></div>
+        </div>
+      </section>
+      <div className="relative mx-auto -mt-24 max-w-5xl px-5">
+        <div className="grid gap-6 rounded-2xl bg-deep p-8 text-deep-foreground shadow-2xl md:grid-cols-3">
+          {["1:1 coaching", "Book Club", "Conscious Circle"].map((t, i) => (
+            <div key={t} className="flex items-center gap-4">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-deep-foreground font-serif text-lg">{i + 1}</span>
+              <span className="font-serif text-xl">{t}</span>
+            </div>
+          ))}
+        </div>
+      </div>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
         <div className="grid items-center gap-12 md:grid-cols-2">
@@ -48,7 +65,7 @@ function Programs() {
             </ul>
             <div className="mt-9"><BookButton label="Start with a free call" /></div>
           </div>
-          <img src={connection} alt="Mother talking gently with her daughter" width={1280} height={896} fetchPriority="high" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl" />
+          <img src={connection} alt="Mother talking gently with her daughter" width={1280} height={896} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl" />
         </div>
 
         <div className="mt-20 grid gap-6 md:grid-cols-3">

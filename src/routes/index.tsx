@@ -105,20 +105,25 @@ function Index() {
         </section>
 
         {/* Struggles */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-4xl px-5">
-            <h2 className="text-center font-serif text-4xl font-semibold leading-tight md:text-5xl">
-              Parenting is a lot harder than you ever imagined
-            </h2>
-            <p className="mt-4 text-center text-muted-foreground">You're afraid to admit it to yourself. You're not alone.</p>
-            <ul className="mt-14 divide-y divide-border border-y border-border">
-              {struggles.map((s) => (
-                <li key={s.title} className="grid gap-2 py-6 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
-                  <h3 className="font-serif text-xl">{s.title}</h3>
-                  <p className="leading-relaxed text-muted-foreground">{s.body}</p>
-                </li>
+        <section className="bg-secondary/50 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">You're not alone</p>
+              <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight md:text-5xl">
+                Parenting is a lot harder than you ever imagined
+              </h2>
+              <p className="mt-4 text-foreground">You're afraid to admit it to yourself. So many mothers feel exactly the same.</p>
+            </div>
+            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {struggles.map((s, i) => (
+                <div key={s.title} className="flex flex-col rounded-2xl bg-card p-8 shadow-sm ring-1 ring-border">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-primary font-serif text-lg text-primary-foreground">{i + 1}</span>
+                  <h3 className="mt-5 font-serif text-2xl">{s.title}</h3>
+                  <p className="mt-3 leading-relaxed text-foreground">{s.body}</p>
+                </div>
               ))}
-            </ul>
+            </div>
+            <div className="mt-12 text-center"><BookButton label="Talk it through with Divya" /></div>
           </div>
         </section>
 
@@ -130,14 +135,14 @@ function Index() {
               <h2 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
                 The best gift you can give your child is an <em className="text-accent">emotionally regulated</em> parent
               </h2>
-              <p className="mt-6 leading-relaxed opacity-80">
+              <p className="mt-6 text-lg leading-relaxed">
                 Your child doesn't need a perfect parent, but a regulated one. Conscious parenting starts with you — your awareness. It isn't permissive and it isn't about getting everything right. When you understand why you react, the reaction loosens its grip.
               </p>
               <h3 className="mt-10 font-serif text-2xl">Imagine being able to:</h3>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {imagine.map((t) => (
-                  <li key={t} className="flex gap-3 text-sm leading-relaxed">
-                    <Check className="mt-0.5 size-4 shrink-0 text-accent" /> <span className="opacity-90">{t}</span>
+                  <li key={t} className="flex gap-3 text-base leading-relaxed">
+                    <Check className="mt-0.5 size-4 shrink-0 text-accent" /> <span>{t}</span>
                   </li>
                 ))}
               </ul>

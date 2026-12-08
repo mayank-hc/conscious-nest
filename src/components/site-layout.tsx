@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Heart, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { CONTACT_EMAIL } from "@/components/site-content";
 
 const nav = [
@@ -25,8 +25,8 @@ export function BookButton({ label = "Book a free discovery call", tone = "prima
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-serif text-2xl font-semibold text-primary">
-      <Heart className="size-5 shrink-0 fill-teal text-teal" /> Conscious Nest
+    <Link to="/" className="font-serif text-2xl font-semibold text-primary">
+      Conscious Nest
     </Link>
   );
 }
