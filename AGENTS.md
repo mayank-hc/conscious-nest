@@ -47,3 +47,5 @@ Common findings:
 - File over 600 lines: move a component, hook or helper into its own file.
 
 - Site copy lives in src/components/site-content.ts; booking CTAs use BookButton in src/components/site-layout.tsx and go to /contact.
+- The coaching page lives at /services; /programs stays as a 301 redirect so old links keep working.
+- Page copy must include every line of the client copy doc (Divya_Conscious_Nest_Website_Copy.docx); rewording is fine, dropping lines is not.

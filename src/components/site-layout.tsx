@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/components/site-content";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/programs", label: "Programs" },
+  { to: "/services", label: "Services" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -91,7 +91,7 @@ export function SiteFooter() {
           <a href={`mailto:${CONTACT_EMAIL}`} className="mt-5 flex items-center gap-3 text-background transition-opacity hover:opacity-75"><Mail className="size-5" />{CONTACT_EMAIL}</a>
         </div>
       </div>
-      <div className="border-t border-background/15 py-6 text-center text-xs tracking-wide text-background/60">© Conscious Nest. All rights reserved.</div>
+      <div className="border-t border-background/15 px-5 py-6 text-center text-xs leading-relaxed tracking-wide text-background/70"><p>Conscious Parenting &amp; Life Coaching is a coaching modality. I do not diagnose or treat mental health conditions.</p><p className="mt-2 text-background/60">© Conscious Nest. All rights reserved.</p></div>
     </footer>
   );
 }
