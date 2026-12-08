@@ -1,0 +1,23 @@
+name: Sync to GoHighLevel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Lovable repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push to GHL repo
+        env:
+          SYNC_PAT_GHL: ${{ secrets.SYNC_PAT_GHL }}
+        run: |
+          git remote add ghl "https://x-access-token:${SYNC_PAT_GHL}@github.com/mayank-hc/gitbridge-c-2c5cdb45.git"
+          git push ghl HEAD:main --force
