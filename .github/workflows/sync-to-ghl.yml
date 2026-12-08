@@ -1,3 +1,4 @@
+
 name: Sync to GoHighLevel
 
 on:
@@ -5,19 +6,55 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: conscious-nest-ghl-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
+    if: github.repository == 'mayank-hc/conscious-nest' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout Lovable repo
+      - name: Checkout Lovable repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Push to GHL repo
+      - name: Configure Git
+        run: |
+          git config user.name "HC Git Sync"
+          git config user.email "sync@hostingcultures.com"
+
+      - name: Fetch GHL repository
         env:
           SYNC_PAT_GHL: ${{ secrets.SYNC_PAT_GHL }}
         run: |
           git remote add ghl "https://x-access-token:${SYNC_PAT_GHL}@github.com/mayank-hc/gitbridge-c-2c5cdb45.git"
-          git push ghl HEAD:main --force
+          git fetch --no-tags ghl refs/heads/main:refs/remotes/ghl/main
+
+      - name: Merge without rewriting history
+        run: |
+          git branch lovable-source HEAD
+          git switch -c ghl-sync ghl/main
+
+          if ! git merge-base HEAD lovable-source >/dev/null; then
+            echo "Unrelated histories. Manual repair required."
+            exit 1
+          fi
+
+          git merge lovable-source --no-edit
+
+      - name: Push safely to GHL
+        run: |
+          git push ghl HEAD:main
+
+      - name: Sync confirmation
+        run: |
+          echo "Synchronization completed successfully"
+          git log -1 --oneline
