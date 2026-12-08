@@ -34,6 +34,7 @@ function Contact() {
   return (
     <main>
       <PageIntro eyebrow="Let's talk" title="Let's talk about where you are right now, with yourself and your children." image={pause} imageAlt="Indian mother taking a calm pause with a cup of chai">
+        <p className="font-serif text-2xl text-deep-foreground">Conscious Nest | Website Sync Test 001</p>
         <p>Whether you're navigating challenges with your children, feeling overwhelmed by the demands of parenting, or simply finding yourself at a point where you want to understand yourself better, this is a space to begin that conversation.</p>
         <p className="mt-4 font-semibold">You don't need to have all the answers. Just bring yourself as you are.</p>
       </PageIntro>
