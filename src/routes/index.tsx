@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, Check, Leaf, Quote, Users, Sparkles } from "lucide-react";
-import motherBaby from "@/assets/mother-baby.jpg.asset.json";
-import divya from "@/assets/divya-portrait.jpg.asset.json";
-import heroHome from "@/assets/mother-son-reading.jpg.asset.json";
-import heroTall from "@/assets/mother-son-reading-tall.jpg.asset.json";
+import motherBaby from "@/assets/mother-baby.jpg";
+import divya from "@/assets/divya-portrait.jpg";
+import heroHome from "@/assets/mother-son-reading.jpg";
+import heroTall from "@/assets/mother-son-reading-tall.jpg";
 import pause from "@/assets/mindful-pause.jpg";
 import { BookButton } from "@/components/site-layout";
 import { imagine, pillars, soundsLikeYou, struggles, testimonials } from "@/components/site-content";
@@ -28,7 +28,7 @@ function Index() {
   return (
     <main id="top">
       <section className="relative isolate overflow-hidden bg-deep">
-        <img src={heroHome.url} alt="Indian mother and her young son laughing together over a story book on the floor at home" width={1792} height={1008} fetchPriority="high" className="hero-drift absolute inset-0 -z-20 hidden size-full object-cover object-[60%_center] md:block" />
+        <img src={heroHome} alt="Indian mother and her young son laughing together over a story book on the floor at home" width={1792} height={1008} fetchPriority="high" className="hero-drift absolute inset-0 -z-20 hidden size-full object-cover object-[60%_center] md:block" />
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-deep/95 via-deep/80 to-deep/25 md:block" />
         <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-48 bg-gradient-to-t from-foreground/35 to-transparent md:block" />
         <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 md:flex md:min-h-[760px] md:items-center md:px-8 md:pb-36">
@@ -47,7 +47,7 @@ function Index() {
           </div>
         </div>
         <div className="relative h-[420px] md:hidden">
-          <img src={heroTall.url} alt="" width={1104} height={1472} loading="lazy" className="size-full object-cover object-[52%_74%]" />
+          <img src={heroTall} alt="" width={1104} height={1472} loading="lazy" className="size-full object-cover object-[52%_74%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/5 to-transparent" />
         </div>
       </section>
@@ -88,7 +88,7 @@ function Index() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8">
           <div className="relative" data-reveal>
             <div className="absolute inset-0 -rotate-2 rounded-xl border border-primary/20" />
-            <img src={motherBaby.url} alt="Indian mother holding her baby, smiling" width={853} height={1280} loading="lazy" className="relative aspect-[4/5] w-full rounded-xl object-cover shadow-xl" />
+            <img src={motherBaby} alt="Indian mother holding her baby, smiling" width={853} height={1280} loading="lazy" className="relative aspect-[4/5] w-full rounded-xl object-cover shadow-xl" />
           </div>
           <div data-reveal data-reveal-delay="1">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-deep md:text-base">You have these stressful moments every single day.</p>
@@ -203,7 +203,7 @@ function Index() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 md:grid-cols-[0.8fr_1.2fr] md:px-8">
           <div className="relative mx-auto w-full max-w-md" data-reveal>
             <div className="absolute inset-0 rotate-2 rounded-xl bg-secondary" />
-            <img src={divya.url} alt="Divya, founder of Conscious Nest" width={1718} height={2576} loading="lazy" className="relative aspect-[3/4] w-full rounded-xl object-cover shadow-xl" />
+            <img src={divya} alt="Divya, founder of Conscious Nest" width={1718} height={2576} loading="lazy" className="relative aspect-[3/4] w-full rounded-xl object-cover shadow-xl" />
           </div>
           <div data-reveal data-reveal-delay="1">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-deep">About Divya</p>

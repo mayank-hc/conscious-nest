@@ -51,3 +51,5 @@ Common findings:
 - Page copy must include every line of the client copy doc (Divya_Conscious_Nest_Website_Copy.docx); rewording is fine, dropping lines is not.
 
 - GitHub Actions workflow .github/workflows/sync-to-ghl.yml mirrors main to the GoHighLevel repo mayank-hc/gitbridge-c-2c5cdb45 (Lovable cannot link that repo directly); it needs the SYNC_PAT_GHL repo secret.
+
+- Images are real files in src/assets imported via Vite (no .asset.json pointers) so the site stays portable to external hosting like GoHighLevel.

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
-import divyaSon from "@/assets/divya-with-son.jpg.asset.json";
-import divya from "@/assets/divya-portrait.jpg.asset.json";
+import divyaSon from "@/assets/divya-with-son.jpg";
+import divya from "@/assets/divya-portrait.jpg";
 import { BookButton, PageIntro } from "@/components/site-layout";
 import { beliefs } from "@/components/site-content";
 
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <main>
-      <PageIntro eyebrow="About Divya" title="Hi, I'm Divya." image={divyaSon.url} imageAlt="Divya with her son">
+      <PageIntro eyebrow="About Divya" title="Hi, I'm Divya." image={divyaSon} imageAlt="Divya with her son">
         I help working mothers stay calm in the chaos, reconnect with their kids and partner, rediscover who they are beyond “motherhood,” and build a home that feels connected and peaceful again.
       </PageIntro>
 
@@ -47,7 +47,7 @@ function About() {
         <div className="mx-auto grid max-w-7xl items-start gap-14 px-5 md:grid-cols-[0.8fr_1.2fr] md:px-8">
           <div className="relative md:sticky md:top-28" data-reveal>
             <div className="absolute inset-0 -rotate-2 rounded-xl border border-primary/20" />
-            <img src={divya.url} alt="Portrait of Divya, founder of Conscious Nest" width={1718} height={2576} loading="lazy" className="relative aspect-[3/4] w-full rounded-xl object-cover shadow-xl" />
+            <img src={divya} alt="Portrait of Divya, founder of Conscious Nest" width={1718} height={2576} loading="lazy" className="relative aspect-[3/4] w-full rounded-xl object-cover shadow-xl" />
           </div>
           <div className="space-y-14">
             <article data-reveal>
