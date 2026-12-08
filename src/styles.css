@@ -59,8 +59,12 @@
   --color-ring-offset-background: var(--background);
   --color-deep: var(--deep);
   --color-deep-foreground: var(--deep-foreground);
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-teal: var(--teal);
+  --color-mist: var(--mist);
+  --color-taupe: var(--taupe);
+  --color-primary-hover: var(--primary-hover);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -77,28 +81,32 @@
 }
 
 :root {
-  --radius: 1rem;
-  --background: oklch(0.975 0.012 80);
-  --foreground: oklch(0.27 0.03 150);
-  --card: oklch(0.99 0.008 80);
+  --radius: 0.5rem;
+  --background: oklch(0.977 0.007 80.7);
+  --foreground: oklch(0.329 0.010 176.6);
+  --card: oklch(1 0 0);
   --card-foreground: oklch(0.27 0.03 150);
-  --popover: oklch(0.99 0.008 80);
+  --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.27 0.03 150);
-  --primary: oklch(0.6 0.12 45);
-  --primary-foreground: oklch(0.985 0.01 80);
-  --secondary: oklch(0.9 0.035 140);
+  --primary: oklch(0.456 0.067 202.1);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.841 0.044 60.3);
   --secondary-foreground: oklch(0.27 0.03 150);
-  --muted: oklch(0.94 0.02 80);
-  --muted-foreground: oklch(0.47 0.03 150);
-  --accent: oklch(0.86 0.06 60);
+  --muted: oklch(0.955 0.014 70);
+  --muted-foreground: oklch(0.43 0.012 176);
+  --accent: oklch(0.841 0.044 60.3);
   --accent-foreground: oklch(0.27 0.03 150);
-  --deep: oklch(0.32 0.04 155);
-  --deep-foreground: oklch(0.95 0.02 85);
+  --deep: oklch(0.456 0.067 202.1);
+  --deep-foreground: oklch(0.977 0.007 80.7);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.02 80);
-  --input: oklch(0.88 0.02 80);
-  --ring: oklch(0.6 0.12 45);
+  --border: oklch(0.854 0.004 91.5);
+  --input: oklch(0.854 0.004 91.5);
+  --ring: oklch(0.644 0.061 200);
+  --teal: oklch(0.644 0.061 200);
+  --mist: oklch(0.774 0.018 205.8);
+  --taupe: oklch(0.737 0.029 49.5);
+  --primary-hover: oklch(0.374 0.054 202.4);
 }
 
 @layer base {
@@ -109,7 +117,11 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.7;
   }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; color: var(--color-primary); line-height: 1.15; }
 }
 
 html { scroll-behavior: smooth; }

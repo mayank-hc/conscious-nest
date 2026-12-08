@@ -1,4 +1,4 @@
-export const BOOK_URL = "https://consciousnest.co/contact";
+export const CONTACT_EMAIL = "divya@consciousnest.co";
 
 export const soundsLikeYou = [
   { title: "Stretched thin.", body: "Work, school runs, endless calendars. And somewhere in there, you disappeared." },
