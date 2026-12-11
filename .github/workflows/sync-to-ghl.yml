@@ -40,15 +40,15 @@ jobs:
 
       - name: Merge without rewriting history
         run: |
-          git branch lovable-source HEAD
+          git branch hc-mayank-update HEAD
           git switch -c ghl-sync ghl/main
 
-          if ! git merge-base HEAD lovable-source >/dev/null; then
+         if ! git merge-base HEAD hc-mayank-update >/dev/null; then
             echo "Unrelated histories. Manual repair required."
             exit 1
           fi
 
-          git merge lovable-source --no-edit
+          git merge hc-mayank-update -m "hc-mayank-update"
 
       - name: Push safely to GHL
         run: |
