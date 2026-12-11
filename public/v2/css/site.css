@@ -2,14 +2,14 @@
 /* Photo slots (paths relative to this stylesheet) */
 :scope{
     --photo-hero:        url('../images/close.jpg');  /* calm landscape / sunrise, mother silhouette */
-    --photo-intro-1:     url('../images/baby-floor.jpg');  /* mother + child, candid */
-    --photo-intro-2:     url('../images/piggyback.jpg');  /* mother working at laptop / calm moment */
+    --photo-intro-1:     url('../images/divya-with-son.jpg');  /* mother + child, candid */
+    --photo-intro-2:     url('../images/divya-portrait.jpg');  /* mother working at laptop / calm moment */
     --photo-blueprint:   url('../images/beach-water.jpg');  /* soft nature texture: water, shoreline */
     --photo-healing:     url('../images/garden.jpg');  /* woman journaling / reflecting */
     --photo-children:    url('../images/piggyback.jpg');  /* parent and teenager talking */
     --photo-partner:     url('../images/beach-walk.jpg');  /* couple walking together */
-    --photo-coaching:    url('../images/baby-floor.jpg');  /* coaching session / video call */
-    --photo-divya:       url('../images/garden.jpg');  /* Divya headshot */
+    --photo-coaching:    url('../images/divya-portrait.jpg');  /* coaching session / video call */
+    --photo-divya:       url('../images/divya-portrait.jpg');  /* Divya headshot */
   }
 
 /* =========================================================

@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState, type LinkHTMLAttributes, type RefObj
 import { createPortal } from "react-dom";
 import { V2Header, V2Footer } from "./v2-shell";
 import { V2Booking, V2ContactForm } from "./v2-contact";
+import { V2Shift } from "./v2-shift";
 
 export const v2Links: LinkHTMLAttributes<HTMLLinkElement>[] = [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -55,13 +56,15 @@ const V2Markup = memo(function V2Markup({ content, elementRef }: { content: stri
   return <div ref={elementRef} dangerouslySetInnerHTML={{ __html: content }} />;
 });
 
-export function V2Page({ style, body, withForm = false }: { style: string; body: string; withForm?: boolean }) {
+export function V2Page({ style, body, withForm = false, withShift = false }: { style: string; body: string; withForm?: boolean; withShift?: boolean }) {
   const content = body.replace(/<header[\s\S]*?<\/header>/, "").replace(/<footer>[\s\S]*?<\/footer>/, "")
     .replace(/<form[\s\S]*?<\/form>/, '<div id="v2-form-host"></div>')
     .replace(/<div class="thanks"[\s\S]*?<\/div>/, "")
-    .replace(/<div class="cal">[\s\S]*?<\/div>\s*<\/div>/, '<div id="v2-calendar-host"></div>');
+    .replace(/<div class="cal">[\s\S]*?<\/div>\s*<\/div>/, '<div id="v2-calendar-host"></div>')
+    .replace('<section class="bg-sand" aria-labelledby="imagine-title">', '<section class="v2-shift-band"><div id="v2-shift-host"></div></section><section class="bg-sand" aria-labelledby="imagine-title">');
   const [formHost, setFormHost] = useState<HTMLElement | null>(null);
   const [calendarHost, setCalendarHost] = useState<HTMLElement | null>(null);
+  const [shiftHost, setShiftHost] = useState<HTMLElement | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const siteRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -78,6 +81,9 @@ export function V2Page({ style, body, withForm = false }: { style: string; body:
     setFormHost(el.querySelector<HTMLElement>("#v2-form-host"));
     setCalendarHost(el.querySelector<HTMLElement>("#v2-calendar-host"));
   }, [withForm]);
+  useEffect(() => {
+    if (withShift) setShiftHost(ref.current?.querySelector<HTMLElement>("#v2-shift-host") ?? null);
+  }, [withShift]);
   return (
     <div className="v2-site" ref={siteRef}>
       <div className="v2-progress" ref={barRef} aria-hidden="true" />
@@ -85,6 +91,7 @@ export function V2Page({ style, body, withForm = false }: { style: string; body:
       {style ? <style dangerouslySetInnerHTML={{ __html: style }} /> : null}
       <V2Markup content={content} elementRef={ref} />
       {formHost ? createPortal(<V2ContactForm />, formHost) : null}
+      {shiftHost ? createPortal(<V2Shift />, shiftHost) : null}
       {calendarHost ? createPortal(<V2Booking />, calendarHost) : null}
       <V2Footer />
     </div>
