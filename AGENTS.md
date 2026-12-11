@@ -53,3 +53,7 @@ Common findings:
 - GitHub Actions workflow .github/workflows/sync-to-ghl.yml mirrors main to the GoHighLevel repo mayank-hc/gitbridge-c-2c5cdb45 (Lovable cannot link that repo directly); it needs the SYNC_PAT_GHL repo secret.
 
 - Images are real files in src/assets imported via Vite (no .asset.json pointers) so the site stays portable to external hosting like GoHighLevel.
+- V2 keeps the supplied page copy in content modules and uses native React for shared navigation and contact controls; this preserves copy while making interaction accessible.
+- Scope the imported v2 stylesheet to `.v2-site` and use global semantic tokens for its refinement layer; this prevents v2 navigation from changing the original site.
+- V2 enquiries compose a local email draft and explicitly state that the visitor must send it; never imply a message was delivered without a delivery service.
+- Memoize the v2 static markup host so React state updates do not replace DOM nodes containing contact portals; otherwise mounted form controls disappear.

@@ -141,3 +141,18 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* V2 editorial presentation uses the established brand roles. */
+.v2-site {
+  --v2-primary: var(--primary);
+  --v2-deep: var(--deep);
+  --v2-paper: var(--card);
+  --v2-ivory: var(--background);
+  --v2-ink: var(--foreground);
+  --v2-muted: var(--muted-foreground);
+  --v2-accent: var(--secondary);
+  --v2-mist: var(--mist);
+  --v2-border: var(--border);
+  --v2-shadow: 0 16px 40px -24px color-mix(in oklab, var(--foreground) 28%, transparent);
+  --v2-overlay: linear-gradient(90deg, color-mix(in oklab, var(--deep) 92%, transparent), color-mix(in oklab, var(--deep) 66%, transparent) 42%, color-mix(in oklab, var(--deep) 8%, transparent) 80%);
+}
