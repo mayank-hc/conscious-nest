@@ -8,5 +8,5 @@ export const Route = createFileRoute("/v2/")({
 });
 
 function V2Home() {
-  return <V2Page style={v2Style} body={v2Body} withShift />;
+  return <V2Page style={v2Style} body={v2Body} />;
 }

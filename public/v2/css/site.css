@@ -2,14 +2,14 @@
 /* Photo slots (paths relative to this stylesheet) */
 :scope{
     --photo-hero:        url('../images/close.jpg');  /* calm landscape / sunrise, mother silhouette */
-    --photo-intro-1:     url('../images/divya-with-son.jpg');  /* mother + child, candid */
-    --photo-intro-2:     url('../images/divya-portrait.jpg');  /* mother working at laptop / calm moment */
+    --photo-intro-1:     url('../images/baby-floor.jpg');  /* mother + child, candid */
+    --photo-intro-2:     url('../images/piggyback.jpg');  /* mother working at laptop / calm moment */
     --photo-blueprint:   url('../images/beach-water.jpg');  /* soft nature texture: water, shoreline */
     --photo-healing:     url('../images/garden.jpg');  /* woman journaling / reflecting */
     --photo-children:    url('../images/piggyback.jpg');  /* parent and teenager talking */
     --photo-partner:     url('../images/beach-walk.jpg');  /* couple walking together */
-    --photo-coaching:    url('../images/divya-portrait.jpg');  /* coaching session / video call */
-    --photo-divya:       url('../images/divya-portrait.jpg');  /* Divya headshot */
+    --photo-coaching:    url('../images/baby-floor.jpg');  /* coaching session / video call */
+    --photo-divya:       url('../images/garden.jpg');  /* Divya headshot */
   }
 
 /* =========================================================
@@ -135,7 +135,7 @@
   .battle .turn{font-family:var(--serif);font-size:1.8rem;line-height:1.3;margin-top:28px;color:var(--white)}
   .blueprint-card{background:var(--white);color:var(--ink);border-radius:var(--r-lg);overflow:hidden}
   .blueprint-card .img{height:200px;border-radius:0;--img:var(--photo-blueprint)}
-  .blueprint-card .:scope{padding:32px}
+  .blueprint-card .body{padding:32px}
   .bg-teal .blueprint-card h3{font-size:1.9rem;margin-bottom:14px;color:var(--teal-deep)}
   .blueprint-card .q{color:var(--teal);font-weight:700;margin-bottom:8px}
 
@@ -186,7 +186,7 @@
   /* Services */
   .coaching{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-lg);overflow:hidden;background:var(--sand-light)}
   .coaching .img{border-radius:0;min-height:340px;--img:var(--photo-coaching)}
-  .coaching .:scope{padding:52px 48px;align-self:center}
+  .coaching .body{padding:52px 48px;align-self:center}
   .coaching h3{font-size:2.1rem;margin-bottom:12px}
   .coaching .btn{margin-top:26px}
   .tiles-label{margin-top:72px;text-align:center;font-family:var(--serif);font-size:1.9rem;color:var(--teal-deep)}
@@ -195,7 +195,7 @@
   .tile .img{position:absolute;inset:0;border-radius:0}
   .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,40,45,.25) 0%,rgba(10,40,45,.55) 40%,rgba(10,40,45,.92) 100%)}
   .tile h4,.tile p{text-shadow:0 1px 12px rgba(0,0,0,.35)}
-  .tile .:scope{position:relative;z-index:1;padding:28px}
+  .tile .body{position:relative;z-index:1;padding:28px}
   .tile h4{color:var(--white);font-size:1.6rem;margin-bottom:6px}
   .tile p{font-size:.95rem;color:rgba(255,255,255,.9)}
   .t1 .img{--img:var(--photo-healing)}
@@ -256,7 +256,7 @@
     .book-card{padding:72px 24px 44px;border-radius:160px 160px var(--r-lg) var(--r-lg)}
     .cards,.cards-tail{grid-template-columns:1fr}
     .collage{height:360px}
-    .coaching .:scope{padding:34px 26px}
+    .coaching .body{padding:34px 26px}
     .reframe{padding:70px 28px 44px}
     .logo span{font-size:1.25rem}
   }
