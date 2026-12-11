@@ -12,4 +12,4 @@
 - [x] Refine v2 typography, section treatments, photographs, and shared navigation without dropping copy.
 - [x] Make mobile navigation usable and contact actions honest and functional.
 - [x] Verify all four v2 pages on desktop and mobile, run lint and relevant tests.
-- [ ] Main-site replacement awaits the user’s launch-destination choice; publish refined pages at /v2 without replacing the original pages.
+- [x] Keep the refined pages at /v2 for review; the original pages at /, /about, /services and /contact stay live unchanged.
