@@ -57,3 +57,4 @@ Common findings:
 - Scope the imported v2 stylesheet to `.v2-site` and use global semantic tokens for its refinement layer; this prevents v2 navigation from changing the original site.
 - V2 enquiries compose a local email draft and explicitly state that the visitor must send it; never imply a message was delivered without a delivery service.
 - Memoize the v2 static markup host so React state updates do not replace DOM nodes containing contact portals; otherwise mounted form controls disappear.
+- Keep the homepage floating header in sticky flow with a matching negative margin so the hero image starts at the top without a white navigation strip.

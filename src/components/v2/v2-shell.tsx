@@ -14,7 +14,7 @@ export function V2Header() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") });
   return (
-    <header className="v2-header">
+    <header className={pathname === "/v2" ? "v2-header v2-header-home" : "v2-header"}>
       <div className="v2-nav-inner">
         <Link to="/v2" className="v2-brand" onClick={() => setOpen(false)}>
           <Leaf aria-hidden="true" /><span>Conscious Nest</span>

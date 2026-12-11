@@ -281,3 +281,13 @@
 .v2-site .v2-footer { padding: 28px 0 18px; }
 .v2-site .v2-footer-top { padding-bottom: 16px; }
 .v2-site .v2-footer-bottom { padding-top: 14px; font-size: 13px; }
+
+/* The homepage photograph starts behind the floating navigation, without a white strip. */
+.v2-site .v2-header-home { height: 60px; margin-bottom: -60px; top: 18px; }
+.v2-site .v2-header-home ~ div .hero { padding-top: 150px; }
+.v2-site .v2-header-home .v2-mobile-nav { max-width: 960px; margin: 12px auto 0; border-radius: 24px; box-shadow: var(--v2-shadow); }
+.v2-site .options-single { grid-template-columns: minmax(0, 1fr); max-width: 840px; margin-inline: auto; }
+.v2-site .call-photo { background-size: cover; background-repeat: no-repeat; }
+@media (max-width: 760px) {
+  .v2-site .v2-header-home ~ div .hero { padding-top: 170px; }
+}

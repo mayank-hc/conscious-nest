@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, CalendarDays, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function enquiryEmail(data: FormData) {
@@ -41,11 +41,3 @@ export function V2ContactForm() {
   </>;
 }
 
-export function V2Booking() {
-  return <div className="v2-booking-invite">
-    <CalendarDays aria-hidden="true" />
-    <strong>Let's find a time to talk.</strong>
-    <p>Email Divya to arrange your free 20-minute discovery call.</p>
-    <Button asChild><a href="mailto:divya@consciousnest.co?subject=Free%2020-minute%20discovery%20call">Request a call <ArrowRight /></a></Button>
-  </div>;
-}
