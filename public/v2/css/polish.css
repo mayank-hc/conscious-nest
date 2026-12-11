@@ -191,12 +191,12 @@
 .v2-site { --v2-curve: 24px; }
 .v2-site .img, .v2-site .coaching .img, .v2-site .blueprint-card .img, .v2-site .collage .b, .v2-site .reminder > div, .v2-site .v2-booking-invite { border-radius: var(--v2-curve); }
 .v2-site .collage .a, .v2-site .portrait, .v2-site .page-hero .arch { border-radius: 999px 999px var(--v2-curve) var(--v2-curve); }
-.v2-site .card, .v2-site .fact, .v2-site .step, .v2-site .belief { border: 1px solid var(--v2-border); border-radius: var(--v2-curve); background: var(--white); padding: 32px 26px; box-shadow: 0 2px 10px -6px var(--v2-shadow); transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .4s; }
+.v2-site .card, .v2-site .fact, .v2-site .step, .v2-site .belief { border: 1px solid var(--v2-border); border-radius: var(--v2-curve); background: var(--white); padding: 32px 26px; box-shadow: 0 2px 10px -6px var(--v2-shadow-ink); transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .4s; }
 .v2-site .cards, .v2-site .cards-tail { gap: 20px; }
-.v2-site .card:hover, .v2-site .fact:hover, .v2-site .step:hover, .v2-site .belief:hover, .v2-site .tile:hover, .v2-site .quote:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -18px var(--v2-shadow); border-color: var(--v2-accent); }
+.v2-site .card:hover, .v2-site .fact:hover, .v2-site .step:hover, .v2-site .belief:hover, .v2-site .tile:hover, .v2-site .quote:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -18px var(--v2-shadow-ink); border-color: var(--v2-accent); }
 .v2-site .card:hover .icon { transform: rotate(-8deg) scale(1.08); background: var(--v2-mist); }
 .v2-site .img { overflow: hidden; transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s; }
-.v2-site .img:not(.hero-photo):hover { transform: scale(1.02); box-shadow: 0 24px 44px -24px var(--v2-shadow); }
+.v2-site .img:not(.hero-photo):hover { transform: scale(1.02); box-shadow: 0 24px 44px -24px var(--v2-shadow-ink); }
 .v2-site .btn, .v2-site .v2-nav-book, .v2-site .v2-email-button { border-radius: 999px; }
 .v2-site .field input, .v2-site .field textarea, .v2-site .chips label { border-radius: 14px; }
 
@@ -247,7 +247,7 @@
 /* "Your child learns..." — three lines */
 .v2-site .closing h2 { max-width: 30ch; font-size: clamp(2rem, 3.4vw, 2.75rem); text-wrap: balance; }
 /* Free call card: rounded all sides with a border */
-.v2-site .book-card { border-radius: 36px; border: 1px solid color-mix(in oklab, var(--teal) 18%, transparent); box-shadow: 0 30px 60px -30px var(--v2-shadow); }
+.v2-site .book-card { border-radius: 36px; border: 1px solid color-mix(in oklab, var(--teal) 18%, transparent); box-shadow: 0 30px 60px -30px var(--v2-shadow-ink); }
 @media (max-width: 720px) { .v2-site .book-card { border-radius: 28px; } }
 /* Shimmer on every body button (header button excluded) */
 .v2-site main .btn { position: relative; overflow: hidden; isolation: isolate; }
@@ -260,8 +260,8 @@
 /* Services hero: zoomed crop like the reference */
 /* Is this right for you? */
 .v2-site .ilist { gap: 16px; }
-.v2-site .ilist li { background: var(--white); border: 0; border-radius: 20px; padding: 18px 22px; align-items: center; box-shadow: 0 12px 30px -24px var(--v2-shadow); transition: transform .35s, box-shadow .35s; }
-.v2-site .ilist li:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px var(--v2-shadow); }
+.v2-site .ilist li { background: var(--white); border: 0; border-radius: 20px; padding: 18px 22px; align-items: center; box-shadow: 0 12px 30px -24px var(--v2-shadow-ink); transition: transform .35s, box-shadow .35s; }
+.v2-site .ilist li:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px var(--v2-shadow-ink); }
 /* Ready to begin? and other closing panels */
 .v2-site .reminder > div, .v2-site .v2-booking-invite { border: 1px solid color-mix(in oklab, var(--teal) 18%, transparent); border-radius: 28px; }
 /* Contact hero centred */
@@ -270,10 +270,10 @@
 .v2-site .page-hero.solo.contact-hero .lead, .v2-site .page-hero.solo.contact-hero p { margin-inline: auto; }
 /* Other ways to reach */
 .v2-site .reach li { border: 0; border-radius: 16px; padding: 14px 16px; transition: background .3s, transform .3s; }
-.v2-site .reach li:hover { background: var(--white); transform: translateX(4px); box-shadow: 0 12px 28px -22px var(--v2-shadow); }
+.v2-site .reach li:hover { background: var(--white); transform: translateX(4px); box-shadow: 0 12px 28px -22px var(--v2-shadow-ink); }
 /* Floating pill header like the reference */
 .v2-site .v2-header { top: 14px; background: transparent; border: 0; padding: 0 16px; }
-.v2-site .v2-nav-inner { max-width: 960px; min-height: 60px; padding: 8px 8px 8px 26px; border-radius: 999px; background: color-mix(in oklab, var(--white) 94%, transparent); backdrop-filter: blur(8px); box-shadow: 0 10px 30px -15px var(--v2-shadow); }
+.v2-site .v2-nav-inner { max-width: 960px; min-height: 60px; padding: 8px 8px 8px 26px; border-radius: 999px; background: color-mix(in oklab, var(--white) 94%, transparent); backdrop-filter: blur(8px); box-shadow: 0 10px 30px -15px var(--v2-shadow-ink); }
 .v2-site.scrolled .v2-header { box-shadow: none; }
 .v2-site .v2-nav-book { min-height: 42px; padding: 10px 20px; }
 @media (max-width: 900px) { .v2-site .v2-nav-inner { min-height: 56px; padding: 6px 6px 6px 18px; } }
@@ -281,23 +281,6 @@
 .v2-site .v2-footer { padding: 28px 0 18px; }
 .v2-site .v2-footer-top { padding-bottom: 16px; }
 .v2-site .v2-footer-bottom { padding-top: 14px; font-size: 13px; }
-
-/* ===== Round 4: the footer floats as a rounded panel on every v2 page ===== */
-/* The gap below the panel lives on the page container so the document grows with it. */
-.v2-site { padding-block-end: 22px; }
-.v2-site .v2-footer {
-  width: min(1240px, 100% - 36px);
-  margin-inline: auto;
-  padding: 30px 40px 22px;
-  border-radius: 32px;
-  box-shadow: 0 22px 50px -24px color-mix(in oklab, var(--v2-deep) 55%, transparent),
-              0 -3px 16px -10px color-mix(in oklab, var(--v2-deep) 40%, transparent);
-}
-.v2-site .v2-footer .wrap { max-width: none; padding-inline: 0; }
-@media (max-width: 720px) {
-  .v2-site { padding-block-end: 14px; }
-  .v2-site .v2-footer { width: calc(100% - 24px); padding: 24px 22px 18px; border-radius: 24px; }
-}
 
 /* The homepage photograph starts behind the floating navigation, without a white strip. */
 .v2-site .v2-header-home { height: 60px; margin-bottom: -60px; top: 18px; }
@@ -307,4 +290,38 @@
 .v2-site .call-photo { background-size: cover; background-repeat: no-repeat; }
 @media (max-width: 760px) {
   .v2-site .v2-header-home ~ div .hero { padding-top: 170px; }
+}
+
+/* ===== Round 5: the sticky navigation is a floating pill on every v2 page ===== */
+/* --v2-shadow holds a complete shadow value, so it cannot be nested inside another
+   box-shadow; cards and the navigation use this colour token instead. */
+.v2-site { --v2-shadow-ink: color-mix(in oklab, var(--v2-deep) 42%, transparent); }
+
+.v2-site .v2-nav-inner {
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--v2-deep) 10%, transparent);
+  background: color-mix(in oklab, var(--v2-paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--v2-deep) 45%, transparent),
+              0 2px 8px -4px color-mix(in oklab, var(--v2-deep) 22%, transparent);
+  transition: box-shadow .35s, background-color .35s, border-color .35s;
+}
+.v2-site.scrolled .v2-nav-inner {
+  background: color-mix(in oklab, var(--v2-paper) 97%, transparent);
+  border-color: color-mix(in oklab, var(--v2-deep) 14%, transparent);
+  box-shadow: 0 26px 54px -18px color-mix(in oklab, var(--v2-deep) 52%, transparent),
+              0 2px 10px -4px color-mix(in oklab, var(--v2-deep) 26%, transparent);
+}
+/* The mobile drawer is the same rounded panel, on every page. */
+.v2-site .v2-header .v2-mobile-nav {
+  max-width: 960px;
+  margin: 12px auto 0;
+  border: 1px solid color-mix(in oklab, var(--v2-deep) 10%, transparent);
+  border-top: 0;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--v2-deep) 45%, transparent);
+}
+@media (max-width: 720px) {
+  .v2-site .v2-header { padding-inline: 10px; }
+  .v2-site .v2-nav-inner { padding: 6px 6px 6px 16px; }
 }

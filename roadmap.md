@@ -13,3 +13,4 @@
 - [x] Make mobile navigation usable and contact actions honest and functional.
 - [x] Verify all four v2 pages on desktop and mobile, run lint and relevant tests.
 - [x] Keep the refined pages at /v2 for review; the original pages at /, /about, /services and /contact stay live unchanged.
+- [x] Give the sticky header pill its rounding and shadow on every v2 page; keep the footer a full-width band.
