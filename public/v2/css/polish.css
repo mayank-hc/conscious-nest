@@ -282,6 +282,23 @@
 .v2-site .v2-footer-top { padding-bottom: 16px; }
 .v2-site .v2-footer-bottom { padding-top: 14px; font-size: 13px; }
 
+/* ===== Round 4: the footer floats as a rounded panel on every v2 page ===== */
+/* The gap below the panel lives on the page container so the document grows with it. */
+.v2-site { padding-block-end: 22px; }
+.v2-site .v2-footer {
+  width: min(1240px, 100% - 36px);
+  margin-inline: auto;
+  padding: 30px 40px 22px;
+  border-radius: 32px;
+  box-shadow: 0 22px 50px -24px color-mix(in oklab, var(--v2-deep) 55%, transparent),
+              0 -3px 16px -10px color-mix(in oklab, var(--v2-deep) 40%, transparent);
+}
+.v2-site .v2-footer .wrap { max-width: none; padding-inline: 0; }
+@media (max-width: 720px) {
+  .v2-site { padding-block-end: 14px; }
+  .v2-site .v2-footer { width: calc(100% - 24px); padding: 24px 22px 18px; border-radius: 24px; }
+}
+
 /* The homepage photograph starts behind the floating navigation, without a white strip. */
 .v2-site .v2-header-home { height: 60px; margin-bottom: -60px; top: 18px; }
 .v2-site .v2-header-home ~ div .hero { padding-top: 150px; }
