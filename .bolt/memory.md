@@ -30,13 +30,17 @@
 - **V3 decision (user):** fresh `/v3` version of all four pages with planned refinements; V2 stays untouched as preview — do not promote V2 or V3 to live routes without explicit approval.
 - **No database:** no Supabase or DB for enquiries; contact form uses email-draft flow, with fields/structure kept ready for GoHighLevel form integration later.
 - Run lint/tests and verify a full build before each push.
-- **Deployment pipeline (confirmed):** GitHub Actions sync workflow mirrors `main` of `mayank-hc/conscious-nest` (pushed via the Lovable-connected repo; the working copy here isn't a git repo) into the GoHighLevel-connected repo `mayank-hc/gitbridge-c-2c5cdb45` on every push, merging without history rewrite. GHL then pulls and publishes; `/v3` pages ship as part of the build output. Sync depends on a repo secret (a token authorizing push to the GHL repo — never store its value anywhere in the project); if syncs fail, check the secret exists.
-- **GHL build installs production deps only (`--omit=dev`):** build-config packages (e.g. `@lovable.dev/vite-tanstack-config`) must live in regular `dependencies`, not `devDependencies`. Fixed 2025 build failure caused by this; verified via a production-only install + full build.
+- **Architecture (user-confirmed):** dual-platform development — the same primary repo `mayank-hc/conscious-nest` is used by both Lovable and Bolt; this workspace is connected to the primary repo only. GHL repo `mayank-hc/gitbridge-c-2c5cdb45` is deployment-only; never modify it directly. GitHub Actions sync merges primary → GHL repo on push, no history rewrite; depends on a repo secret (auth token for pushing to GHL repo — never store its value anywhere).
+- **GHL builds with its own native config, not the primary's:** `@leadconnector/vite-tanstack-config` 0.3.3, Vite 8.1.5, `@tanstack/react-router` 1.170.46, `@tanstack/react-start` 1.169.5, `@tanstack/router-plugin` 1.169.0, native GHL `vite.config.ts` + `bunfig.toml`, `.vibe/project.json`. This build produces `dist/client` + `dist/server`, all seven images, passing TS checks and routing tests.
+- **Hard constraints (user):** do not GHL-ify the primary repo, do not modify the sync workflow, do not override GHL's native build config, preserve Lovable compatibility, preserve all pages/images/content/design, avoid adding a second lockfile unless truly required, report application dependency changes separately.
+- **An earlier fix moved `@lovable.dev/vite-tanstack-config` from devDependencies to dependencies** (in package.json + package-lock.json) to fix a GHL production-only install failure. Assessment delivered: that change is *not* needed for Bolt's own environment (Bolt installs dev deps) and was made solely for GHL deployment; it treats the symptom and may push GHL to build with Lovable's config instead of its native one. Root cause likely: primary repo's build files overwriting GHL-native files during sync merge. Recommended fix: revert the dependency move (primary back to devDependencies) and resolve build-file conflicts on the GHL side or via an approved workflow merge-strategy change. **Revert pending user approval — no further changes until then.**
 
 ## Open questions & assumptions
 
+- Open: approval to revert the dependency move (package.json + package-lock.json) so Lovable config returns to devDependencies.
 - Open: whether/when to promote V3 to live routes — awaiting user review at `/v3`.
-- Open: whether the `SYNC_PAT_GHL` secret is currently set/valid on the user's repo.
+- Open: how GHL-native build files survive sync merges — needs GHL-side commits or an approved workflow merge change.
+- Open: whether the sync secret is currently set/valid on the user's repo.
 - Assumption: all four pages' copy is fully covered by the copy document; verify during build.
 - Assumption: GHL integration only consumes the static build output; no server-side changes needed.
 - Assumption: future GHL form connection will replace the email-draft flow once configured on their side.
