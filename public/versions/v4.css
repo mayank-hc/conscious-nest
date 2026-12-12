@@ -16,16 +16,16 @@
 .v4-mark.v4-on-dark { color: var(--sea); }
 .v4-sub-line { font-weight: 600; color: var(--teal); margin-top: 10px; }
 
-.v4-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 30px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+.v4-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 30px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, color 0.2s; color: #fff; }
 .v4-btn-solid { background: var(--teal); color: #fff; }
-.v4-btn-solid:hover { background: var(--teal-deep); }
+.v4-btn-solid:hover { background: var(--teal-hover); }
 .v4-btn-light { background: var(--paper); color: var(--teal-deep); }
 .v4-btn-light:hover { background: var(--sand); }
 .v4-btn-outline { border: 1.5px solid rgba(255, 255, 255, 0.85); color: #fff; }
 .v4-btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
 
 /* Full-bleed hero. */
-.v4-hero { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 140px 24px 90px !important; background-size: cover; background-position: center 35%; }
+.v4-hero { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 72px 24px 90px !important; background-size: cover; background-position: center 35%; }
 .v4-hero h1 { color: #fff; max-width: 18ch; }
 .v4-kicker { font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; color: var(--sea); }
 .v4-hero-sub { margin-top: 20px; font-size: 1.1rem; max-width: 56ch; color: rgba(255, 255, 255, 0.92); }
@@ -150,7 +150,7 @@
 .v4-book { max-width: 680px; margin: 0 auto; text-align: center; background: var(--paper); border-radius: 16px; padding: 64px 36px; box-shadow: 0 30px 60px -40px rgba(15, 92, 92, 0.5); }
 .v4-book h2 { margin: 10px auto 0; max-width: 20ch; }
 .v4-book-lead { margin: 14px auto 0; color: var(--muted); }
-.v4-book .v4-btn { margin-top: 24px; }
+.v4-book .v4-btn { margin-top: 24px; color: #fff; }
 .v4-contact-hero { min-height: 52vh; }
 .v4-form-card { max-width: 720px; margin: 0 auto; background: var(--sand-light); border-radius: 16px; padding: 40px 36px; }
 .v4-form-card h2 { font-size: 1.6rem; margin-bottom: 8px; }
@@ -192,7 +192,7 @@
 }
 @media (max-width: 640px) {
   .v4-cards, .v4-tiles, .v4-beliefs, .v4-steps, .v4-quotes, .v4-facts, .pv-row2 { grid-template-columns: 1fr; }
-  .v4-hero { min-height: 70vh; padding-top: 120px !important; }
+  .v4-hero { min-height: 70vh; padding-top: 48px !important; }
   .v4-story-photo img, .v4-portrait img { height: 280px; }
   .v4-form-card, .v4-book { padding: 28px 22px; }
   .v4-main section { padding: 60px 20px; }

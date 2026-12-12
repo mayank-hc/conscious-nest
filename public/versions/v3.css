@@ -17,11 +17,13 @@
 .v3-narrow { max-width: 760px; margin: 0 auto; }
 .v3-narrow > p { margin-top: 1em; }
 
-.v3-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 28px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+.v3-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 28px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, color 0.2s; color: #fff; }
 .v3-btn-solid { background: var(--teal); color: #fff; }
-.v3-btn-solid:hover { background: var(--teal-deep); }
+.v3-btn-solid:hover { background: var(--teal-hover); }
 .v3-btn-ghost { border: 1.5px solid rgba(255, 255, 255, 0.85); color: #fff; }
 .v3-btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+.v3-btn-line { border: 1.5px solid var(--teal); color: var(--teal-deep); }
+.v3-btn-line:hover { background: var(--sand-light); }
 
 /* Hero: text left, tall photo right, trust strip under the text. */
 .v3-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; max-width: 1160px; margin: 0 auto; padding-top: 60px !important; padding-bottom: 60px !important; }
@@ -143,7 +145,7 @@
 .v3-book { max-width: 720px; margin: 0 auto; text-align: center; background: var(--paper); border-radius: 24px; padding: 70px 40px; box-shadow: 0 30px 60px -40px rgba(15, 92, 92, 0.5); }
 .v3-book h2 { margin: 10px auto 0; max-width: 20ch; }
 .v3-book-lead { margin: 16px auto 0; color: var(--muted); }
-.v3-book .v3-btn { margin-top: 26px; }
+.v3-book .v3-btn { margin-top: 26px; color: #fff; }
 
 /* Contact. */
 .v3-contact-hero { text-align: center; max-width: 860px; margin: 0 auto; }

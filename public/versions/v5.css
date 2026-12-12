@@ -19,9 +19,9 @@
 .v5-lede { font-size: 1.08rem; color: var(--muted); margin-top: 14px; }
 .v5-hero-line { margin-top: 18px; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--teal); }
 
-.v5-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 30px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+.v5-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 13px 30px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, color 0.2s; color: #fff; }
 .v5-btn-solid { background: var(--teal); color: #fff; }
-.v5-btn-solid:hover { background: var(--teal-deep); }
+.v5-btn-solid:hover { background: var(--teal-hover); }
 .v5-btn-light { background: var(--paper); color: var(--teal-deep); }
 .v5-btn-light:hover { background: var(--sand); }
 .v5-btn-line { border: 1.5px solid var(--teal); color: var(--teal-deep); }
@@ -29,7 +29,7 @@
 
 /* Split hero. */
 .v5-hero { display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: 82vh; }
-.v5-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 130px 56px 70px; background: var(--sand-light); }
+.v5-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 72px 56px 70px; background: var(--sand-light); }
 .v5-hero-copy h1 { max-width: 17ch; }
 .v5-kicker { font-family: var(--sans); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; color: var(--teal); }
 .v5-actions { margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; }
@@ -163,8 +163,8 @@
 .v5-book { max-width: 660px; margin: 0 auto; text-align: center; background: var(--paper); border-radius: 24px; padding: 60px 36px; border: 1.5px solid color-mix(in oklab, var(--teal) 18%, transparent); }
 .v5-book h2 { margin: 10px auto 0; max-width: 20ch; }
 .v5-book-lead { margin: 14px auto 0; color: var(--muted); }
-.v5-book .v5-btn { margin-top: 24px; }
-.v5-contact-hero { padding-top: 160px; padding-bottom: 40px; min-height: 44vh; display: flex; align-items: center; }
+.v5-book .v5-btn { margin-top: 24px; color: #fff; }
+.v5-contact-hero { padding-top: 72px; padding-bottom: 40px; min-height: 44vh; display: flex; align-items: center; }
 .v5-form-card { max-width: 720px; margin: 0 auto; background: var(--paper); border-radius: 20px; padding: 40px 36px; box-shadow: 0 30px 60px -45px rgba(15, 60, 62, 0.55); }
 .v5-form-card h2 { font-size: 1.6rem; margin-bottom: 8px; }
 .v5-form { margin-top: 24px; display: grid; gap: 18px; }
@@ -195,7 +195,7 @@
 /* Responsive. */
 @media (max-width: 980px) {
   .v5-hero { grid-template-columns: 1fr; min-height: 0; }
-  .v5-hero-copy { padding: 120px 24px 56px; }
+  .v5-hero-copy { padding: 56px 24px 48px; }
   .v5-hero-photo { min-height: 320px; }
   .v5-battle, .v5-imagine, .v5-about, .v5-why, .v5-mirror { grid-template-columns: 1fr; gap: 36px; }
   .v5-mirror > .v5-arch:last-child, .v5-mirror > div:first-child + .v5-arch { order: 0; }

@@ -3,16 +3,18 @@
    on top: /versions/v3.css, v4.css, v5.css, v6.css. */
 
 .pv-site {
-  /* Brand palette and type — identical across all four versions. */
-  --teal: #167b7b;
-  --teal-deep: #0f3c3e;
-  --sea: #9fc7cb;
-  --sand: #ecd9c8;
-  --sand-light: #faf5ec;
-  --blush: #dcc5bd;
-  --ink: #29343b;
-  --muted: #5d6b6d;
-  --paper: #fdfcf9;
+  /* Brand palette and type — identical across all four versions. Values match
+     the brand tokens in src/styles.css exactly (the palette V2 consumes). */
+  --teal: oklch(0.456 0.067 202.1);
+  --teal-deep: oklch(0.405 0.058 202.1);
+  --teal-hover: oklch(0.374 0.054 202.4);
+  --sea: oklch(0.774 0.018 205.8);
+  --sand: oklch(0.841 0.044 60.3);
+  --sand-light: oklch(0.977 0.007 80.7);
+  --blush: oklch(0.737 0.029 49.5);
+  --ink: oklch(0.329 0.010 176.6);
+  --muted: oklch(0.43 0.012 176);
+  --paper: #ffffff;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --error: #a3423a;
@@ -29,12 +31,12 @@
 .pv-site h1, .pv-site h2, .pv-site h3, .pv-site h4, .pv-site p, .pv-site ul, .pv-site ol, .pv-site figure, .pv-site fieldset { margin: 0; padding: 0; }
 .pv-site ul, .pv-site ol { list-style: none; }
 .pv-site img { display: block; max-width: 100%; }
-.pv-site a { color: inherit; }
+.pv-site :where(a) { color: inherit; text-decoration: none; }
 .pv-site :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
 
 /* ---------- preview chrome (header / version picker / footer) ---------- */
-.pv-header { position: sticky; top: 0; z-index: 60; }
-.pv-header-inner { display: flex; align-items: center; gap: 20px; padding: 12px 20px; }
+.pv-header { position: sticky; top: 0; z-index: 60; background: color-mix(in oklab, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in oklab, var(--teal) 14%, transparent); }
+.pv-header-inner { display: flex; align-items: center; gap: 20px; padding: 12px 20px; max-width: 1280px; margin: 0 auto; }
 .pv-logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--teal-deep); text-decoration: none; white-space: nowrap; }
 .pv-lotus { display: inline-grid; place-items: center; color: var(--teal); }
 .pv-version-picker { display: inline-flex; gap: 4px; margin-left: 8px; padding: 4px; border-radius: 999px; background: color-mix(in oklab, var(--teal) 8%, transparent); }
@@ -49,7 +51,7 @@
 .pv-cta:hover { background: var(--teal-deep); }
 .pv-burger { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid color-mix(in oklab, var(--teal) 25%, transparent); border-radius: 10px; background: var(--paper); color: var(--teal-deep); cursor: pointer; }
 .pv-mobile { display: none; }
-.pv-mobile.open { display: block; padding: 8px 20px 20px; }
+.pv-mobile.open { display: block; padding: 8px 20px 20px; background: var(--paper); border-bottom: 1px solid color-mix(in oklab, var(--teal) 14%, transparent); box-shadow: 0 24px 40px -32px rgba(15, 60, 62, 0.45); }
 .pv-mobile ul li a { display: flex; align-items: center; gap: 12px; padding: 14px 4px; font-family: var(--serif); font-size: 1.5rem; color: var(--teal-deep); text-decoration: none; border-bottom: 1px solid color-mix(in oklab, var(--teal) 12%, transparent); }
 .pv-mobile ul li a svg { margin-left: auto; width: 18px; }
 .pv-mobile .pv-cta { margin-top: 16px; width: 100%; }

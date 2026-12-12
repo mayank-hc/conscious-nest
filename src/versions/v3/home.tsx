@@ -19,7 +19,7 @@ export function V3Home({ version = "v3" }: { version?: VersionId }) {
             <p className="v3-hero-sub">{home.hero.sub}</p>
             <div className="v3-hero-actions">
               <a href={home.hero.primaryHref} className="v3-btn v3-btn-solid">Learn more</a>
-              <a href="#book" className="v3-btn v3-btn-ghost">Book a free discovery call</a>
+              <a href="#book" className="v3-btn v3-btn-line">Book a free discovery call</a>
             </div>
           </div>
           <button type="button" className="v3-hero-media" onClick={() => setZoom(imageUrl("close"))} aria-label="Enlarge photo: quiet moment by the sea">
