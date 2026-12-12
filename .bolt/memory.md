@@ -9,7 +9,7 @@
 ## Brand personality & voice
 
 - Calm, editorial, wellness-oriented tone.
-- Copy comes from an authoritative shared content document ("Divya's copy") — wording must be preserved exactly; only layout/visuals may change.
+- Copy comes from an authoritative shared content document ("Divya's copy") — wording must be preserved exactly; only layout/visuals may change. Exception: one approved soft rewording in the V3 contact page intro ("overwhelmed" → "stretched", "you want" → "you'd like to"), meaning preserved, done as a sync test.
 - Testimonials remain placeholders by explicit user decision — do not replace until told.
 
 ## Visual design & UX direction
@@ -33,12 +33,14 @@
 - **Repository architecture (user-confirmed):** primary repo `mayank-hc/conscious-nest` is the shared development source for Lovable, Bolt, Claude Code and Codex; all GHL-specific build/deployment compatibility is handled independently via the GitHub sync workflow (GitHub Actions merges primary → GHL repo `mayank-hc/gitbridge-c-2c5cdb45` on push). Never modify the GHL repo directly or the workflow; sync depends on a repo secret (auth token — never store its value). This workspace has no git remote; syncing to GitHub happens outside Bolt (e.g., via Lovable commits).
 - **GHL builds with its own native config, not the primary's:** `@leadconnector/vite-tanstack-config`, newer Vite, TanStack router/start packages, native `vite.config.ts` + `bunfig.toml`, producing `dist/client` + `dist/server`.
 - **Hard constraints (user):** do not GHL-ify the primary repo, do not modify the sync workflow or GHL-native build config, preserve Lovable compatibility, preserve all pages/images/content/design, avoid a second lockfile unless truly required, report application dependency changes separately.
-- **Dependency revert (user-approved, completed in Bolt):** `@lovable.dev/vite-tanstack-config: 2.28.0` moved back from `dependencies` to `devDependencies`; only `package.json` and `package-lock.json` changed (`bun.lock` was always consistent). Verification all passed: production build (three stages), TypeScript clean, lint 0/0, tests 3/3. Equivalent change still needs to land on `main` via the Lovable side (Bolt has no git remote).
+- **Dependency revert (user-approved, completed in Bolt):** `@lovable.dev/vite-tanstack-config: 2.28.0` moved back from `dependencies` to `devDependencies`; only `package.json` and `package-lock.json` changed. Verified: production build, TypeScript clean, lint 0/0, tests 3/3. Still needs to land on `main` via the Lovable side (Bolt has no git remote).
 - Preserve the existing Lovable-native build configuration (`vite.config.ts`, `bunfig.toml`).
+- **Sync test (latest change):** user requested a small Contact-page-only copy edit explicitly to test GitHub synchronization; scope restricted to that page — no dependencies, build config, lockfiles, integrations or workflows may be touched for such tests. Change verified (build, lint, tests).
 
 ## Open questions & assumptions
 
 - Open: whether/when to promote V3 to live routes — awaiting user review at `/v3`.
+- Open: outcome of the current GitHub sync test — whether the contact-page edit reaches `main` and mirrors into the GHL repo.
 - Open: whether the dependency revert lands on the primary repo's `main` (must be committed via Lovable since Bolt cannot push) and whether the sync secret is set/valid.
 - Assumption: all four pages' copy is fully covered by the copy document; verify during build.
 - Assumption: GHL integration only consumes the static build output; no server-side changes needed.
