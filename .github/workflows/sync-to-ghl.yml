@@ -1,3 +1,4 @@
+
 name: Sync to GoHighLevel
 
 on:
@@ -17,6 +18,7 @@ jobs:
     if: github.repository == 'mayank-hc/conscious-nest' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+
     steps:
       - name: Checkout primary repository
         uses: actions/checkout@v4
@@ -40,29 +42,40 @@ jobs:
         id: prepare
         run: |
           set -euo pipefail
+
           git config user.name 'HC Git Sync'
           git config user.email 'sync@hostingcultures.com'
+
           export SOURCE=$(git rev-parse HEAD)
           export GHL=$(git rev-parse ghl/main)
           export BASELINE=$(git rev-parse ca3fcab^{commit})
+
           git merge-base --is-ancestor "$BASELINE" "$GHL" || { echo 'GHL repair baseline missing'; exit 1; }
+
           git diff --quiet "$BASELINE" "$GHL" -- vite.config.ts bunfig.toml .vibe/project.json || { echo 'GHL native configuration differs from approved baseline'; exit 1; }
+
           if git merge-base --is-ancestor "$SOURCE" "$GHL"; then
             echo 'Source already synchronized; no push needed.'
             echo 'sync=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
+
           export BASE=$(git merge-base --all "$GHL" "$SOURCE")
+
           test "$(printf '%s\n' "$BASE" | wc -l)" -eq 1 || { echo 'Ambiguous merge base; review required'; exit 1; }
+
           if [ -n "$(git log -m --format=%h --diff-filter=AMR --no-renames "$BASE..$SOURCE" -- ':(glob)**/.env' ':(glob)**/.env.*')" ]; then
             echo 'Source history introduces or changes a tracked environment file; review required.'
             exit 1
           fi
+
           git switch -c ghl-sync "$GHL"
+
           if ! git merge --no-commit --no-ff "$SOURCE"; then
             git rev-parse -q --verify MERGE_HEAD >/dev/null
             test -n "$(git ls-files -u)"
           fi
+
           python3 - <<'PY'
           import json, os, pathlib, subprocess
 
@@ -75,74 +88,233 @@ jobs:
           def manifest(ref):
               return json.loads(git('show', ref + ':package.json'))
 
-          base, source, ghl, baseline = (os.environ[k] for k in ('BASE', 'SOURCE', 'GHL', 'BASELINE'))
-          old, new, target, approved = map(manifest, (base, source, ghl, baseline))
+          base, source, ghl, baseline = (
+              os.environ[k]
+              for k in ('BASE', 'SOURCE', 'GHL', 'BASELINE')
+          )
+
+          old, new, target, approved = map(
+              manifest, (base, source, ghl, baseline)
+          )
+
           before = json.loads(json.dumps(target))
-          sections = ('dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies')
-          platform = {'vite', 'nitro', '@tanstack/react-router', '@tanstack/react-start', '@tanstack/router-plugin', 'vite-tsconfig-paths', '@vitejs/plugin-react', '@tailwindcss/vite', 'tailwindcss'}
+
+          sections = (
+              'dependencies',
+              'devDependencies',
+              'optionalDependencies',
+              'peerDependencies'
+          )
+
+          platform = {
+              'vite',
+              'nitro',
+              '@tanstack/react-router',
+              '@tanstack/react-start',
+              '@tanstack/router-plugin',
+              'vite-tsconfig-paths',
+              '@vitejs/plugin-react',
+              '@tailwindcss/vite',
+              'tailwindcss'
+          }
+
           def pinned(name):
-              return name in platform or name.startswith(('@lovable.dev/', '@leadconnector/'))
+              return name in platform or name.startswith(
+                  ('@lovable.dev/', '@leadconnector/')
+              )
 
           def stop(message):
               raise SystemExit(message)
 
           for section in sections:
-              actual = {k: v for k, v in target.get(section, {}).items() if pinned(k)}
-              expected = {k: v for k, v in approved.get(section, {}).items() if pinned(k)}
+              actual = {
+                  k: v
+                  for k, v in target.get(section, {}).items()
+                  if pinned(k)
+              }
+
+              expected = {
+                  k: v
+                  for k, v in approved.get(section, {}).items()
+                  if pinned(k)
+              }
+
               if actual != expected:
                   stop('GHL platform dependency drift in ' + section)
 
-          # Do not silently accept changed scripts, overrides, or package manager metadata.
           missing = object()
+
           for key in set(old) | set(new):
-              if key not in sections and old.get(key, missing) != new.get(key, missing) and target.get(key, missing) != new.get(key, missing):
+              if (
+                  key not in sections
+                  and old.get(key, missing) != new.get(key, missing)
+                  and target.get(key, missing) != new.get(key, missing)
+              ):
                   stop('Review required: source manifest changed ' + key)
 
           for section in sections:
-              a, b = old.get(section, {}), new.get(section, {})
+              a = old.get(section, {})
+              b = new.get(section, {})
               t = target.get(section, {}).copy()
+
               for name in sorted(set(a) | set(b)):
-                  prev, nxt = a.get(name, missing), b.get(name, missing)
+                  prev = a.get(name, missing)
+                  nxt = b.get(name, missing)
+
                   if prev == nxt or pinned(name):
                       continue
+
                   current = t.get(name, missing)
+
                   if current != prev and current != nxt:
-                      stop('Conflicting dependency change: ' + section + '/' + name)
+                      stop(
+                          'Conflicting dependency change: '
+                          + section + '/' + name
+                      )
+
                   if nxt is missing:
                       t.pop(name, None)
+
                   else:
-                      if not isinstance(nxt, str) or nxt.startswith(('file:', 'link:', 'workspace:', 'git:', 'git+', 'http:', 'https:', 'github:', 'npm:')) or '/' in nxt or ':' in nxt:
-                          stop('Nonstandard dependency spec requires review: ' + name)
+                      if (
+                          not isinstance(nxt, str)
+                          or nxt.startswith((
+                              'file:',
+                              'link:',
+                              'workspace:',
+                              'git:',
+                              'git+',
+                              'http:',
+                              'https:',
+                              'github:',
+                              'npm:'
+                          ))
+                          or '/' in nxt
+                          or ':' in nxt
+                      ):
+                          stop(
+                              'Nonstandard dependency spec requires review: '
+                              + name
+                          )
+
                       t[name] = nxt
+
               if t or section in target:
                   target[section] = t
 
-          changed = paths(git('diff', '--name-only', '--no-renames', '-z', base, source))
-          runtime = {'src/server.ts', 'src/start.ts', 'src/lib/error-capture.ts', 'src/lib/error-page.ts', 'tsconfig.json'}
-          if changed & runtime or any(p.startswith('src/integrations/supabase/') for p in changed):
-              stop('Protected runtime or integration changed; manual review required')
+          changed = paths(
+              git('diff', '--name-only', '--no-renames', '-z', base, source)
+          )
 
-          exact = {'vite.config.ts', 'bunfig.toml', 'package.json', 'bun.lock', 'package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb'} | runtime
-          prefixes = ('.vibe/', '.lovable/', '.bolt/', '.github/', 'src/integrations/supabase/')
+          runtime = {
+              'src/server.ts',
+              'src/start.ts',
+              'src/lib/error-capture.ts',
+              'src/lib/error-page.ts',
+              'tsconfig.json'
+          }
+
+          if changed & runtime or any(
+              p.startswith('src/integrations/supabase/')
+              for p in changed
+          ):
+              stop(
+                  'Protected runtime or integration changed; '
+                  'manual review required'
+              )
+
+          exact = {
+              'vite.config.ts',
+              'bunfig.toml',
+              'package.json',
+              'bun.lock',
+              'package-lock.json',
+              'npm-shrinkwrap.json',
+              'yarn.lock',
+              'pnpm-lock.yaml',
+              'bun.lockb'
+          } | runtime
+
+          prefixes = (
+              '.vibe/',
+              '.lovable/',
+              '.bolt/',
+              '.github/',
+              'src/integrations/supabase/'
+          )
+
           def protected(p):
               name = pathlib.PurePosixPath(p).name
-              return p in exact or p.startswith(prefixes) or name == '.env' or name.startswith('.env.')
+              return (
+                  p in exact
+                  or p.startswith(prefixes)
+                  or name == '.env'
+                  or name.startswith('.env.')
+              )
 
-          tracked = paths(git('ls-files', '-z')) | paths(git('ls-tree', '-r', '--name-only', '-z', ghl))
+          # HC GitBridge 2.1:
+          # Resolve platform metadata conflicts safely.
+          # Restore files belonging to GHL.
+          # Remove incoming protected files absent from GHL.
+
+          ghl_tracked = paths(
+              git('ls-tree', '-r', '--name-only', '-z', ghl)
+          )
+
+          tracked = paths(git('ls-files', '-z')) | ghl_tracked
+
           for p in sorted(filter(protected, tracked)):
-              git('restore', '--source=' + ghl, '--staged', '--worktree', '--', ':(literal)' + p)
+              if p in ghl_tracked:
+                  git(
+                      'restore',
+                      '--source=' + ghl,
+                      '--staged',
+                      '--worktree',
+                      '--',
+                      ':(literal)' + p
+                  )
+              else:
+                  git(
+                      'rm',
+                      '-f',
+                      '--ignore-unmatch',
+                      '--',
+                      ':(literal)' + p
+                  )
+
           if git('ls-files', '-u'):
               stop('Unresolved website merge conflicts; no deployment')
+
           deps_changed = target != before
+
           if 'bun.lock' in changed and not deps_changed:
-              stop('Source lockfile changed without accepted application manifest changes; review required')
+              stop(
+                  'Source lockfile changed without accepted '
+                  'application manifest changes; review required'
+              )
+
           if deps_changed:
-              pathlib.Path('package.json').write_text(json.dumps(target, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+              pathlib.Path('package.json').write_text(
+                  json.dumps(
+                      target,
+                      indent=2,
+                      ensure_ascii=False
+                  ) + '\n',
+                  encoding='utf-8'
+              )
+
               git('add', '--', 'package.json')
+
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write('sync=true\n')
-              out.write('deps_changed=' + str(deps_changed).lower() + '\n')
+              out.write(
+                  'deps_changed='
+                  + str(deps_changed).lower()
+                  + '\n'
+              )
+
           PY
+
           git diff --cached --check
           git diff --cached --stat
 
@@ -164,29 +336,40 @@ jobs:
           DEPS_CHANGED: ${{ steps.prepare.outputs.deps_changed }}
         run: |
           set -euo pipefail
+
           if [ "$DEPS_CHANGED" = true ]; then
             bun install
             git add -- bun.lock
           fi
+
           bun install --frozen-lockfile
+
           bun run tsc --noEmit
           bun run test
           bun run build
+
           test -d dist/client
           test -s dist/server/server.js
           test -n "$(find dist/client -type f -name '*.js' -print -quit)"
+
           for image in divya-portrait divya-with-son mother-baby mother-son-reading mother-son-reading-tall mindful-pause mother-daughter-connection; do
             test -s "src/assets/$image.jpg"
             test -n "$(find dist/client -type f -name "$image-*.jpg" -print -quit)"
           done
+
           test -z "$(find src/assets -name '*.asset.json' -print -quit)"
+
           if git ls-files --error-unmatch src/routeTree.gen.ts >/dev/null 2>&1; then
             git add -- src/routeTree.gen.ts
           fi
+
           git diff --exit-code
           git diff --cached --check
+
           git diff --cached --quiet ghl/main -- vite.config.ts bunfig.toml .vibe/project.json
+
           git commit -m 'hc-mayank-update'
+
           git merge-base --is-ancestor ghl/main HEAD
 
       - name: Push validated update to GHL
@@ -195,10 +378,15 @@ jobs:
           SYNC_PAT_GHL: ${{ secrets.SYNC_PAT_GHL }}
         run: |
           set -euo pipefail
+
           test -n "$SYNC_PAT_GHL"
+
           auth=$(printf 'x-access-token:%s' "$SYNC_PAT_GHL" | base64 -w0)
+
           echo "::add-mask::$auth"
+
           git -c "http.extraHeader=Authorization: Basic $auth" push ghl HEAD:refs/heads/main
+
           git log -1 --oneline
 
       - name: Report failed synchronization
