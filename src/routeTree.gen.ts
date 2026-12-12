@@ -22,6 +22,18 @@ import { Route as V3IndexRouteImport } from './routes/v3/index'
 import { Route as V3AboutRouteImport } from './routes/v3/about'
 import { Route as V3ContactRouteImport } from './routes/v3/contact'
 import { Route as V3ServicesRouteImport } from './routes/v3/services'
+import { Route as V4IndexRouteImport } from './routes/v4/index'
+import { Route as V4AboutRouteImport } from './routes/v4/about'
+import { Route as V4ContactRouteImport } from './routes/v4/contact'
+import { Route as V4ServicesRouteImport } from './routes/v4/services'
+import { Route as V5IndexRouteImport } from './routes/v5/index'
+import { Route as V5AboutRouteImport } from './routes/v5/about'
+import { Route as V5ContactRouteImport } from './routes/v5/contact'
+import { Route as V5ServicesRouteImport } from './routes/v5/services'
+import { Route as V6IndexRouteImport } from './routes/v6/index'
+import { Route as V6AboutRouteImport } from './routes/v6/about'
+import { Route as V6ContactRouteImport } from './routes/v6/contact'
+import { Route as V6ServicesRouteImport } from './routes/v6/services'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +100,66 @@ const V3ServicesRoute = V3ServicesRouteImport.update({
   path: '/v3/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const V4IndexRoute = V4IndexRouteImport.update({
+  id: '/v4/',
+  path: '/v4/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V4AboutRoute = V4AboutRouteImport.update({
+  id: '/v4/about',
+  path: '/v4/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V4ContactRoute = V4ContactRouteImport.update({
+  id: '/v4/contact',
+  path: '/v4/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V4ServicesRoute = V4ServicesRouteImport.update({
+  id: '/v4/services',
+  path: '/v4/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V5IndexRoute = V5IndexRouteImport.update({
+  id: '/v5/',
+  path: '/v5/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V5AboutRoute = V5AboutRouteImport.update({
+  id: '/v5/about',
+  path: '/v5/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V5ContactRoute = V5ContactRouteImport.update({
+  id: '/v5/contact',
+  path: '/v5/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V5ServicesRoute = V5ServicesRouteImport.update({
+  id: '/v5/services',
+  path: '/v5/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V6IndexRoute = V6IndexRouteImport.update({
+  id: '/v6/',
+  path: '/v6/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V6AboutRoute = V6AboutRouteImport.update({
+  id: '/v6/about',
+  path: '/v6/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V6ContactRoute = V6ContactRouteImport.update({
+  id: '/v6/contact',
+  path: '/v6/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V6ServicesRoute = V6ServicesRouteImport.update({
+  id: '/v6/services',
+  path: '/v6/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -101,8 +173,20 @@ export interface FileRoutesByFullPath {
   '/v3/about': typeof V3AboutRoute
   '/v3/contact': typeof V3ContactRoute
   '/v3/services': typeof V3ServicesRoute
+  '/v4/about': typeof V4AboutRoute
+  '/v4/contact': typeof V4ContactRoute
+  '/v4/services': typeof V4ServicesRoute
+  '/v5/about': typeof V5AboutRoute
+  '/v5/contact': typeof V5ContactRoute
+  '/v5/services': typeof V5ServicesRoute
+  '/v6/about': typeof V6AboutRoute
+  '/v6/contact': typeof V6ContactRoute
+  '/v6/services': typeof V6ServicesRoute
   '/v2/': typeof V2IndexRoute
   '/v3/': typeof V3IndexRoute
+  '/v4/': typeof V4IndexRoute
+  '/v5/': typeof V5IndexRoute
+  '/v6/': typeof V6IndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -116,8 +200,20 @@ export interface FileRoutesByTo {
   '/v3/about': typeof V3AboutRoute
   '/v3/contact': typeof V3ContactRoute
   '/v3/services': typeof V3ServicesRoute
+  '/v4/about': typeof V4AboutRoute
+  '/v4/contact': typeof V4ContactRoute
+  '/v4/services': typeof V4ServicesRoute
+  '/v5/about': typeof V5AboutRoute
+  '/v5/contact': typeof V5ContactRoute
+  '/v5/services': typeof V5ServicesRoute
+  '/v6/about': typeof V6AboutRoute
+  '/v6/contact': typeof V6ContactRoute
+  '/v6/services': typeof V6ServicesRoute
   '/v2': typeof V2IndexRoute
   '/v3': typeof V3IndexRoute
+  '/v4': typeof V4IndexRoute
+  '/v5': typeof V5IndexRoute
+  '/v6': typeof V6IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -132,8 +228,20 @@ export interface FileRoutesById {
   '/v3/about': typeof V3AboutRoute
   '/v3/contact': typeof V3ContactRoute
   '/v3/services': typeof V3ServicesRoute
+  '/v4/about': typeof V4AboutRoute
+  '/v4/contact': typeof V4ContactRoute
+  '/v4/services': typeof V4ServicesRoute
+  '/v5/about': typeof V5AboutRoute
+  '/v5/contact': typeof V5ContactRoute
+  '/v5/services': typeof V5ServicesRoute
+  '/v6/about': typeof V6AboutRoute
+  '/v6/contact': typeof V6ContactRoute
+  '/v6/services': typeof V6ServicesRoute
   '/v2/': typeof V2IndexRoute
   '/v3/': typeof V3IndexRoute
+  '/v4/': typeof V4IndexRoute
+  '/v5/': typeof V5IndexRoute
+  '/v6/': typeof V6IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -149,8 +257,20 @@ export interface FileRouteTypes {
     | '/v3/about'
     | '/v3/contact'
     | '/v3/services'
+    | '/v4/about'
+    | '/v4/contact'
+    | '/v4/services'
+    | '/v5/about'
+    | '/v5/contact'
+    | '/v5/services'
+    | '/v6/about'
+    | '/v6/contact'
+    | '/v6/services'
     | '/v2/'
     | '/v3/'
+    | '/v4/'
+    | '/v5/'
+    | '/v6/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -164,8 +284,20 @@ export interface FileRouteTypes {
     | '/v3/about'
     | '/v3/contact'
     | '/v3/services'
+    | '/v4/about'
+    | '/v4/contact'
+    | '/v4/services'
+    | '/v5/about'
+    | '/v5/contact'
+    | '/v5/services'
+    | '/v6/about'
+    | '/v6/contact'
+    | '/v6/services'
     | '/v2'
     | '/v3'
+    | '/v4'
+    | '/v5'
+    | '/v6'
   id:
     | '__root__'
     | '/'
@@ -179,8 +311,20 @@ export interface FileRouteTypes {
     | '/v3/about'
     | '/v3/contact'
     | '/v3/services'
+    | '/v4/about'
+    | '/v4/contact'
+    | '/v4/services'
+    | '/v5/about'
+    | '/v5/contact'
+    | '/v5/services'
+    | '/v6/about'
+    | '/v6/contact'
+    | '/v6/services'
     | '/v2/'
     | '/v3/'
+    | '/v4/'
+    | '/v5/'
+    | '/v6/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -195,8 +339,20 @@ export interface RootRouteChildren {
   V3AboutRoute: typeof V3AboutRoute
   V3ContactRoute: typeof V3ContactRoute
   V3ServicesRoute: typeof V3ServicesRoute
+  V4AboutRoute: typeof V4AboutRoute
+  V4ContactRoute: typeof V4ContactRoute
+  V4ServicesRoute: typeof V4ServicesRoute
+  V5AboutRoute: typeof V5AboutRoute
+  V5ContactRoute: typeof V5ContactRoute
+  V5ServicesRoute: typeof V5ServicesRoute
+  V6AboutRoute: typeof V6AboutRoute
+  V6ContactRoute: typeof V6ContactRoute
+  V6ServicesRoute: typeof V6ServicesRoute
   V2IndexRoute: typeof V2IndexRoute
   V3IndexRoute: typeof V3IndexRoute
+  V4IndexRoute: typeof V4IndexRoute
+  V5IndexRoute: typeof V5IndexRoute
+  V6IndexRoute: typeof V6IndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -292,6 +448,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof V3ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/v4/': {
+      id: '/v4/'
+      path: '/v4'
+      fullPath: '/v4/'
+      preLoaderRoute: typeof V4IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v4/about': {
+      id: '/v4/about'
+      path: '/v4/about'
+      fullPath: '/v4/about'
+      preLoaderRoute: typeof V4AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v4/contact': {
+      id: '/v4/contact'
+      path: '/v4/contact'
+      fullPath: '/v4/contact'
+      preLoaderRoute: typeof V4ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v4/services': {
+      id: '/v4/services'
+      path: '/v4/services'
+      fullPath: '/v4/services'
+      preLoaderRoute: typeof V4ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v5/': {
+      id: '/v5/'
+      path: '/v5'
+      fullPath: '/v5/'
+      preLoaderRoute: typeof V5IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v5/about': {
+      id: '/v5/about'
+      path: '/v5/about'
+      fullPath: '/v5/about'
+      preLoaderRoute: typeof V5AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v5/contact': {
+      id: '/v5/contact'
+      path: '/v5/contact'
+      fullPath: '/v5/contact'
+      preLoaderRoute: typeof V5ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v5/services': {
+      id: '/v5/services'
+      path: '/v5/services'
+      fullPath: '/v5/services'
+      preLoaderRoute: typeof V5ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v6/': {
+      id: '/v6/'
+      path: '/v6'
+      fullPath: '/v6/'
+      preLoaderRoute: typeof V6IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v6/about': {
+      id: '/v6/about'
+      path: '/v6/about'
+      fullPath: '/v6/about'
+      preLoaderRoute: typeof V6AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v6/contact': {
+      id: '/v6/contact'
+      path: '/v6/contact'
+      fullPath: '/v6/contact'
+      preLoaderRoute: typeof V6ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v6/services': {
+      id: '/v6/services'
+      path: '/v6/services'
+      fullPath: '/v6/services'
+      preLoaderRoute: typeof V6ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -307,8 +547,20 @@ const rootRouteChildren: RootRouteChildren = {
   V3AboutRoute: V3AboutRoute,
   V3ContactRoute: V3ContactRoute,
   V3ServicesRoute: V3ServicesRoute,
+  V4AboutRoute: V4AboutRoute,
+  V4ContactRoute: V4ContactRoute,
+  V4ServicesRoute: V4ServicesRoute,
+  V5AboutRoute: V5AboutRoute,
+  V5ContactRoute: V5ContactRoute,
+  V5ServicesRoute: V5ServicesRoute,
+  V6AboutRoute: V6AboutRoute,
+  V6ContactRoute: V6ContactRoute,
+  V6ServicesRoute: V6ServicesRoute,
   V2IndexRoute: V2IndexRoute,
   V3IndexRoute: V3IndexRoute,
+  V4IndexRoute: V4IndexRoute,
+  V5IndexRoute: V5IndexRoute,
+  V6IndexRoute: V6IndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

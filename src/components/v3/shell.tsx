@@ -1,13 +1,26 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { useRouterState } from "@tanstack/react-router";
 import { Menu, X, ArrowRight, Mail } from "lucide-react";
 
-export const v3Pages = [
-  { to: "/v3", label: "Home" },
-  { to: "/v3/about", label: "About" },
-  { to: "/v3/services", label: "Services" },
-  { to: "/v3/contact", label: "Contact" },
+const pageLabels = [
+  { suffix: "", label: "Home" },
+  { suffix: "/about", label: "About" },
+  { suffix: "/services", label: "Services" },
+  { suffix: "/contact", label: "Contact" },
 ] as const;
+
+export function versionBaseFromPath(pathname: string) {
+  const match = pathname.match(/^\/(v[3-6])(?:\/|$)/);
+  return match ? `/${match[1]}` : "/v3";
+}
+
+export function useVersionBase() {
+  return versionBaseFromPath(useCurrentPath());
+}
+
+export function versionPath(base: string, suffix: string) {
+  return `${base}${suffix}`;
+}
 
 export const CONTACT_EMAIL = "divya@consciousnest.co";
 
@@ -38,6 +51,8 @@ function useCurrentPath() {
 export function V3Header() {
   const [open, setOpen] = useState(false);
   const pathname = useCurrentPath();
+  const base = versionBaseFromPath(pathname);
+  const pages = pageLabels.map((page) => ({ ...page, to: versionPath(base, page.suffix) }));
 
   useEffect(() => {
     if (!open) return;
@@ -49,17 +64,22 @@ export function V3Header() {
   return (
     <header className="v3-header">
       <div className="v3-header-inner">
-        <Link to="/v3" className="v3-logo" onClick={() => setOpen(false)}>
+        <a href={base} className="v3-logo" onClick={() => setOpen(false)}>
           <Lotus />
           <span>Conscious Nest</span>
-        </Link>
-        <nav className="v3-nav" aria-label="Main">
-          {v3Pages.map((p) => (
-            <Link key={p.to} to={p.to} activeOptions={{ exact: true }} aria-current={pathname === p.to ? "page" : undefined}>
-              {p.label}
-            </Link>
+        </a>
+        <nav className="v3-version-picker" aria-label="Design versions">
+          {["v3", "v4", "v5", "v6"].map((version) => (
+            <a key={version} href={`/${version}`} aria-current={base === `/${version}` ? "page" : undefined}>{version.toUpperCase()}</a>
           ))}
-          <Link to="/v3/contact" className="btn btn-teal">Book a call</Link>
+        </nav>
+        <nav className="v3-nav" aria-label="Main">
+          {pages.map((p) => (
+            <a key={p.to} href={p.to} aria-current={pathname === p.to ? "page" : undefined}>
+              {p.label}
+            </a>
+          ))}
+          <a href={versionPath(base, "/contact")} className="btn btn-teal">Book a call</a>
         </nav>
         <button
           type="button"
@@ -74,18 +94,18 @@ export function V3Header() {
       </div>
       <nav id="v3-mobile-menu" className={open ? "v3-mobile open" : "v3-mobile"} aria-label="Mobile navigation">
         <ul>
-          {v3Pages.map((p) => (
+          {pages.map((p) => (
             <li key={p.to}>
-              <Link to={p.to} activeOptions={{ exact: true }} aria-current={pathname === p.to ? "page" : undefined} onClick={() => setOpen(false)} tabIndex={open ? undefined : -1}>
+              <a href={p.to} aria-current={pathname === p.to ? "page" : undefined} onClick={() => setOpen(false)} tabIndex={open ? undefined : -1}>
                 {p.label}
                 <ArrowRight aria-hidden="true" />
-              </Link>
+              </a>
             </li>
           ))}
           <li>
-            <Link to="/v3/contact" className="btn btn-teal" onClick={() => setOpen(false)} tabIndex={open ? undefined : -1}>
+            <a href={versionPath(base, "/contact")} className="btn btn-teal" onClick={() => setOpen(false)} tabIndex={open ? undefined : -1}>
               Book a free call
-            </Link>
+            </a>
           </li>
         </ul>
       </nav>
@@ -94,15 +114,17 @@ export function V3Header() {
 }
 
 export function V3Footer() {
+  const base = useVersionBase();
+  const pages = pageLabels.map((page) => ({ ...page, to: versionPath(base, page.suffix) }));
   return (
     <footer className="v3-footer">
       <div className="wrap">
         <div className="v3-footer-top">
-          <Link to="/v3" className="v3-logo"><Lotus /><span>Conscious Nest</span></Link>
+          <a href={base} className="v3-logo"><Lotus /><span>Conscious Nest</span></a>
           <nav aria-label="Footer">
             <ul className="v3-foot-links">
-              {v3Pages.map((p) => (
-                <li key={p.to}><Link to={p.to}>{p.label}</Link></li>
+              {pages.map((p) => (
+                <li key={p.to}><a href={p.to}>{p.label}</a></li>
               ))}
             </ul>
           </nav>
@@ -141,6 +163,10 @@ export function useReveal() {
     return () => io.disconnect();
   }, []);
   return ref;
+}
+
+export function imagePath(name: string) {
+  return `/v3/images/${name}`;
 }
 
 export function useLightbox() {

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Award, Heart, Briefcase, Globe, Sprout, BookOpen, RefreshCw, Link2, HeartHandshake, Sun } from "lucide-react";
-import { Mark, useReveal, useLightbox } from "@/components/v3/shell";
+import { Mark, useReveal, useLightbox, useVersionBase, versionPath } from "@/components/v3/shell";
 import { v3HeadLinks, V3Layout } from "@/components/v3/layout";
 
 export const Route = createFileRoute("/v3/about")({
@@ -33,7 +33,8 @@ const beliefs = [
   { icon: HeartHandshake, title: "Repair matters more than perfection.", body: "We will get things wrong. What matters is our willingness to acknowledge, reconnect and do things differently." },
 ];
 
-function V3About() {
+export function V3About() {
+  const base = useVersionBase();
   const revealRef = useReveal();
   const { setZoom, lightbox } = useLightbox();
   return (
@@ -48,7 +49,7 @@ function V3About() {
             <Mark>About Divya</Mark>
             <h1 id="v3-about-hero-title">Hi, I'm Divya.</h1>
             <p className="lead">I help working mothers stay calm in the chaos, reconnect with their kids and partner, rediscover who they are beyond &ldquo;motherhood,&rdquo; and build a home that feels connected and peaceful again.</p>
-            <a href="/v3/contact#book" className="btn btn-teal">Book a free discovery call</a>
+            <a href={versionPath(base, "/contact#book")} className="btn btn-teal">Book a free discovery call</a>
           </div>
           <button type="button" className="arch" style={{ border: 0, padding: 0, background: "none", cursor: "zoom-in" }} onClick={() => setZoom("/v3/images/baby-floor.jpg")} aria-label="Enlarge photo: Divya playing with her son at home">
             <img src="/v3/images/baby-floor.jpg" alt="Divya playing with her son at home" style={{ objectPosition: "60% 40%" }} fetchPriority="high" />
@@ -169,7 +170,7 @@ function V3About() {
             <p>Perhaps you find yourself reacting more than you would like. Perhaps you are navigating power struggles, emotional outbursts, boundaries, screen time or the changing dynamics of adolescence. Perhaps you are carrying the weight of expectations, guilt or the feeling that somewhere along the way you have lost a part of yourself.</p>
             <p>Through one-to-one coaching, I like to hold a space to pause, reflect and explore what may be happening beneath the surface.</p>
             <p>I am not here to tell you how to parent, prescribe a formula or promise a perfect family life. My role is to support you in finding your own awareness, understanding and way forward.</p>
-            <a href="/v3/services" className="btn btn-teal" style={{ marginTop: 26 }}>See how coaching works</a>
+            <a href={versionPath(base, "/services")} className="btn btn-teal" style={{ marginTop: 26 }}>See how coaching works</a>
           </div>
         </div>
       </section>
@@ -198,7 +199,7 @@ function V3About() {
           <p style={{ marginTop: "1em" }}>I invite you to begin that exploration with me.</p>
           <p className="band-final-serif">Because motherhood is not just about raising children. It is also an invitation to raise ourselves.</p>
         </div>
-        <a href="/v3/contact#book" className="btn btn-light">Book a free discovery call</a>
+        <a href={versionPath(base, "/contact#book")} className="btn btn-light">Book a free discovery call</a>
       </section>
     </main>
     </V3Layout>

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Sprout, Zap, Scale, Eye, Users, Shield, Home, Clock, Repeat, Compass } from "lucide-react";
-import { Mark, useReveal } from "@/components/v3/shell";
+import { Mark, useReveal, useVersionBase, versionPath } from "@/components/v3/shell";
 import { v3HeadLinks, V3Layout } from "@/components/v3/layout";
 
 export const Route = createFileRoute("/v3/services")({
@@ -37,7 +37,8 @@ const steps = [
   { title: "Reflection and integration", body: ["The work doesn't end when a session does. Through reflection prompts and small practices, you will have opportunities to bring your insights into everyday family life and explore new ways of responding."] },
 ];
 
-function V3Services() {
+export function V3Services() {
+  const base = useVersionBase();
   const revealRef = useReveal();
   return (
     <V3Layout>
@@ -51,7 +52,7 @@ function V3Services() {
             <p className="lead">This is a personalised space for you to pause, reflect and explore what lies beneath your parenting patterns. Together, we look at the beliefs, experiences, emotional patterns and expectations that shape the way you parent.</p>
             <p className="lead" style={{ marginTop: 14 }}>Because when you become more aware of your own invisible script, you have the opportunity to choose a different one.</p>
             <p className="v3-hero-line"><span className="ul">Not to become a perfect parent, but to become a more conscious one.</span></p>
-            <a href="/v3/contact#book" className="btn btn-teal">Book a free discovery call</a>
+            <a href={versionPath(base, "/contact#book")} className="btn btn-teal">Book a free discovery call</a>
           </div>
           <div className="arch">
             <img src="/v3/images/garden.jpg" alt="Divya sitting in a flower-filled courtyard" fetchPriority="high" style={{ objectPosition: "45% 72%" }} />
@@ -116,7 +117,7 @@ function V3Services() {
             <h2 id="v3-approach-title">Every parent carries a story, and that story influences how they parent.</h2>
             <p>My approach to Conscious Parenting is influenced by the work of Dr. Shefali Tsabary and its integration of Eastern philosophical wisdom and Western psychological insights.</p>
             <p>As a certified Conscious Coaching and Conscious Parenting practitioner, and a working mother of two, I bring both my training and my own lived experience to this work.</p>
-            <a href="/v3/about" className="btn btn-teal" style={{ marginTop: 28 }}>Read my story</a>
+            <a href={versionPath(base, "/about")} className="btn btn-teal" style={{ marginTop: 28 }}>Read my story</a>
           </div>
         </div>
       </section>
@@ -128,7 +129,7 @@ function V3Services() {
             <Mark center>Free 20-minute call</Mark>
             <h2 id="v3-book-title">Ready to begin?</h2>
             <p className="lead">Start with a free discovery call to see whether we feel like the right fit.</p>
-            <a href="/v3/contact#book" className="btn btn-teal">Book a free discovery call</a>
+            <a href={versionPath(base, "/contact#book")} className="btn btn-teal">Book a free discovery call</a>
           </div>
         </div>
       </section>

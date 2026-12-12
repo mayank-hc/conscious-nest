@@ -19,4 +19,13 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/services").at(-1)?.routeId).toBe("/services");
   });
+
+  it("matches every page in the V3 through V6 previews", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const paths = ["/v3", "/v3/about", "/v3/services", "/v3/contact", "/v4", "/v4/about", "/v4/services", "/v4/contact", "/v5", "/v5/about", "/v5/services", "/v5/contact", "/v6", "/v6/about", "/v6/services", "/v6/contact"];
+
+    for (const path of paths) {
+      expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
+    }
+  });
 });

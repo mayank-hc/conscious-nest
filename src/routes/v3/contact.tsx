@@ -28,7 +28,7 @@ export function enquiryEmail(data: FormData) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Conscious Nest enquiry")}&body=${encodeURIComponent(body)}`;
 }
 
-function V3Contact() {
+export function V3Contact() {
   const revealRef = useReveal();
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
   const [prepared, setPrepared] = useState(false);

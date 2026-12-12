@@ -151,6 +151,9 @@
   }
   .v3-logo svg { width: 28px; height: 28px; color: var(--teal); }
   .v3-nav { display: flex; align-items: center; gap: 26px; }
+  .v3-version-picker { display: flex; align-items: center; gap: 3px; margin-left: auto; padding: 4px; border: 1px solid rgba(22, 123, 123, 0.16); border-radius: 999px; background: rgba(255, 255, 255, 0.72); }
+  .v3-version-picker a { padding: 4px 7px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; }
+  .v3-version-picker a:hover, .v3-version-picker a[aria-current="page"] { background: var(--teal); color: #fff; }
   .v3-nav a {
     text-decoration: none; font-size: 0.92rem; font-weight: 600; color: var(--ink);
     transition: color 0.2s;
@@ -179,7 +182,7 @@
   .v3-mobile a[aria-current="page"] { color: var(--teal); }
   .v3-mobile .btn { margin-top: 14px; width: 100%; color: #fff; }
   @media (max-width: 860px) {
-    .v3-nav { display: none; }
+    .v3-nav, .v3-version-picker { display: none; }
     .v3-burger { display: flex; }
   }
 

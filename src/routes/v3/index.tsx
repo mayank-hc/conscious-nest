@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Check, Clock, Globe, BadgeCheck, Quote } from "lucide-react";
-import { Mark, useReveal, useLightbox } from "@/components/v3/shell";
+import { Mark, useReveal, useLightbox, useVersionBase, versionPath } from "@/components/v3/shell";
 import { v3HeadLinks, V3Layout } from "@/components/v3/layout";
 
 export const Route = createFileRoute("/v3/")({
@@ -52,7 +52,8 @@ function Section({
   );
 }
 
-function V3Home() {
+export function V3Home() {
+  const base = useVersionBase();
   const revealRef = useReveal();
   const { setZoom, lightbox } = useLightbox();
 
@@ -264,7 +265,7 @@ function V3Home() {
           <div className="v3-coaching-body">
             <h3>1:1 Conscious Parenting Coaching</h3>
             <p>Private sessions to understand your triggers, break inherited patterns and rebuild connection at home.</p>
-            <a href="/v3/services" className="btn btn-teal">Learn more</a>
+            <a href={versionPath(base, "/services")} className="btn btn-teal">Learn more</a>
           </div>
         </div>
         <p className="v3-tiles-label">This is what I do with clients</p>
@@ -316,7 +317,7 @@ function V3Home() {
             <p>I have worked in the corporate world, balancing a demanding career with the many responsibilities of motherhood. I know what it feels like to move between work calls, school runs, family commitments and the constant mental checklist that comes with being a mother.</p>
             <p className="v3-belief">My work is rooted in one simple belief: when we become conscious of the patterns we carry, we create the possibility of a different story for the next generation.</p>
             <p style={{ marginTop: 18 }}>And that is where the real work, and the real connection, begins.</p>
-            <a href="/v3/about" className="btn btn-teal" style={{ marginTop: 28 }}>Read my story</a>
+            <a href={versionPath(base, "/about")} className="btn btn-teal" style={{ marginTop: 28 }}>Read my story</a>
           </div>
         </div>
       </Section>
@@ -328,7 +329,7 @@ function V3Home() {
             <Mark center>Free 20-minute call</Mark>
             <h2 id="v3-book-title">You don't have to figure it all out on your own.</h2>
             <p className="lead">Let's start with a conversation. Book a free 20-minute call.</p>
-            <a href={`/v3/contact#book`} className="btn btn-teal">Book your free call</a>
+            <a href={versionPath(base, "/contact#book")} className="btn btn-teal">Book your free call</a>
           </div>
         </div>
       </section>

@@ -90,7 +90,10 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const isV2 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v2") });
   const isV3 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v3") });
-  if (isV2 || isV3) {
+  const isV4 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v4") });
+  const isV5 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v5") });
+  const isV6 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v6") });
+  if (isV2 || isV3 || isV4 || isV5 || isV6) {
     return (
       <QueryClientProvider client={queryClient}>
         <Outlet />
