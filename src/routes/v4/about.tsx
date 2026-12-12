@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { V3About } from "@/routes/v3/about";
-import { versionHead } from "@/components/v3/layout";
+import { V4About } from "@/versions/v4/about";
+import { versionHead } from "@/versions/shell";
 
 export const Route = createFileRoute("/v4/about")({
-  head: () => versionHead("About Divya | Conscious Nest V4", "Meet Divya, a certified Conscious Parenting and Life Coach and working mother of two."),
-  component: V3About,
+  head: () => versionHead("v4", "/about", "About Divya | Conscious Nest", "Meet Divya, a certified Conscious Parenting and Life Coach and working mother of two, helping working mothers stay calm, reconnect with their families and rediscover who they are.", "Hi, I'm Divya. I help working mothers stay calm in the chaos and build a home that feels connected and peaceful again."),
+  component: V4About,
 });

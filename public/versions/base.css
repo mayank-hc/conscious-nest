@@ -1,0 +1,97 @@
+/* Shared foundation for the V3-V6 design previews. Scoped to .pv-site so the
+   original site and V2 are never affected. Each version adds its own stylesheet
+   on top: /versions/v3.css, v4.css, v5.css, v6.css. */
+
+.pv-site {
+  /* Brand palette and type — identical across all four versions. */
+  --teal: #167b7b;
+  --teal-deep: #0f3c3e;
+  --sea: #9fc7cb;
+  --sand: #ecd9c8;
+  --sand-light: #faf5ec;
+  --blush: #dcc5bd;
+  --ink: #29343b;
+  --muted: #5d6b6d;
+  --paper: #fdfcf9;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --error: #a3423a;
+
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pv-site *, .pv-site *::before, .pv-site *::after { box-sizing: border-box; }
+.pv-site { margin: 0; padding: 0; }
+.pv-site h1, .pv-site h2, .pv-site h3, .pv-site h4, .pv-site p, .pv-site ul, .pv-site ol, .pv-site figure, .pv-site fieldset { margin: 0; padding: 0; }
+.pv-site ul, .pv-site ol { list-style: none; }
+.pv-site img { display: block; max-width: 100%; }
+.pv-site a { color: inherit; }
+.pv-site :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- preview chrome (header / version picker / footer) ---------- */
+.pv-header { position: sticky; top: 0; z-index: 60; }
+.pv-header-inner { display: flex; align-items: center; gap: 20px; padding: 12px 20px; }
+.pv-logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--teal-deep); text-decoration: none; white-space: nowrap; }
+.pv-lotus { display: inline-grid; place-items: center; color: var(--teal); }
+.pv-version-picker { display: inline-flex; gap: 4px; margin-left: 8px; padding: 4px; border-radius: 999px; background: color-mix(in oklab, var(--teal) 8%, transparent); }
+.pv-version-picker a { padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; color: var(--muted); }
+.pv-version-picker a[aria-current="page"] { background: var(--teal); color: #fff; }
+.pv-version-picker a:not([aria-current="page"]):hover { color: var(--teal-deep); }
+.pv-nav { display: flex; gap: 22px; margin-left: auto; }
+.pv-nav a { font-size: 0.92rem; font-weight: 600; text-decoration: none; color: var(--ink); }
+.pv-nav a:hover { color: var(--teal); }
+.pv-nav a[aria-current="page"] { color: var(--teal); text-decoration: underline; text-decoration-color: var(--sea); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.pv-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: background 0.2s; }
+.pv-cta:hover { background: var(--teal-deep); }
+.pv-burger { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid color-mix(in oklab, var(--teal) 25%, transparent); border-radius: 10px; background: var(--paper); color: var(--teal-deep); cursor: pointer; }
+.pv-mobile { display: none; }
+.pv-mobile.open { display: block; padding: 8px 20px 20px; }
+.pv-mobile ul li a { display: flex; align-items: center; gap: 12px; padding: 14px 4px; font-family: var(--serif); font-size: 1.5rem; color: var(--teal-deep); text-decoration: none; border-bottom: 1px solid color-mix(in oklab, var(--teal) 12%, transparent); }
+.pv-mobile ul li a svg { margin-left: auto; width: 18px; }
+.pv-mobile .pv-cta { margin-top: 16px; width: 100%; }
+
+.pv-footer { background: var(--teal-deep); color: rgba(255, 255, 255, 0.82); padding: 44px 24px 28px; font-size: 0.9rem; }
+.pv-footer-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.pv-footer .pv-logo { color: #fff; }
+.pv-footer .pv-lotus { color: var(--sea); }
+.pv-foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.pv-foot-links a { text-decoration: none; }
+.pv-foot-links a:hover { text-decoration: underline; }
+.pv-footer-email { text-decoration: none; font-weight: 600; }
+.pv-footer-email:hover { text-decoration: underline; }
+.pv-disclaimer { max-width: 1160px; margin: 22px auto 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 0.82rem; }
+.pv-copy { max-width: 1160px; margin: 10px auto 0; font-size: 0.82rem; }
+
+/* ---------- shared behaviours ---------- */
+.pv-lightbox { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; background: rgba(10, 30, 32, 0.88); padding: 24px; cursor: zoom-out; animation: pv-fade 0.25s ease; }
+.pv-lightbox img { max-width: min(1100px, 100%); max-height: 88vh; border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); pointer-events: none; }
+.pv-lightbox button { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--paper); font-size: 22px; cursor: pointer; color: var(--teal-deep); }
+@keyframes pv-fade { from { opacity: 0; } }
+
+.rv { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; transition-delay: var(--d, 0ms); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .pv-site *, .pv-site *::before, .pv-site *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- responsive preview chrome ---------- */
+@media (max-width: 1180px) {
+  .pv-nav { gap: 14px; }
+}
+@media (max-width: 1060px) {
+  .pv-nav { display: none; }
+  .pv-burger { display: inline-flex; margin-left: auto; }
+  .pv-header-inner { gap: 12px; }
+  .pv-version-picker { margin-left: auto; }
+  .pv-header-inner:has(.pv-burger[aria-expanded="false"]) .pv-version-picker { margin-left: auto; }
+  .pv-header-inner .pv-cta { display: none; }
+}
+@media (max-width: 560px) {
+  .pv-version-picker { display: none; }
+  .pv-logo span:last-child { font-size: 1.1rem; }
+}

@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { V3Contact } from "@/routes/v3/contact";
-import { versionHead } from "@/components/v3/layout";
+import { V4Contact } from "@/versions/v4/contact";
+import { versionHead } from "@/versions/shell";
 
 export const Route = createFileRoute("/v4/contact")({
-  head: () => versionHead("Contact | Conscious Nest V4", "Book a free 20-minute discovery call or begin a conversation with Divya."),
-  component: V3Contact,
+  head: () => versionHead("v4", "/contact", "Contact | Conscious Nest", "Book a free 20-minute discovery call with Divya, or send a message. You don't need to have all the answers. Just bring yourself as you are.", "Book a free 20-minute discovery call with Divya, or send a message."),
+  component: V4Contact,
 });
