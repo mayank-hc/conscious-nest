@@ -31,6 +31,7 @@
 - **No database:** no Supabase or DB for enquiries; contact form uses email-draft flow, with fields/structure kept ready for GoHighLevel form integration later.
 - Run lint/tests and verify a full build before each push.
 - **Deployment pipeline (confirmed):** GitHub Actions sync workflow mirrors `main` of `mayank-hc/conscious-nest` (pushed via the Lovable-connected repo; the working copy here isn't a git repo) into the GoHighLevel-connected repo `mayank-hc/gitbridge-c-2c5cdb45` on every push, merging without history rewrite. GHL then pulls and publishes; `/v3` pages ship as part of the build output. Sync depends on a repo secret (a token authorizing push to the GHL repo — never store its value anywhere in the project); if syncs fail, check the secret exists.
+- **GHL build installs production deps only (`--omit=dev`):** build-config packages (e.g. `@lovable.dev/vite-tanstack-config`) must live in regular `dependencies`, not `devDependencies`. Fixed 2025 build failure caused by this; verified via a production-only install + full build.
 
 ## Open questions & assumptions
 
