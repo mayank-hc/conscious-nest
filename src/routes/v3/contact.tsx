@@ -61,7 +61,7 @@ function V3Contact() {
           <div>
             <Mark center>Contact</Mark>
             <h1 id="v3-contact-title">Let's talk about where you are right now, with yourself and your children.</h1>
-            <p className="lead">Whether you're navigating challenges with your children, feeling overwhelmed by the demands of parenting, or simply finding yourself at a point where you want to understand yourself better, this is a space to begin that conversation.</p>
+            <p className="lead">Whether you're navigating challenges with your children, feeling stretched by the demands of parenting, or simply at a point where you'd like to understand yourself better, this is a space to begin that conversation.</p>
             <p className="v3-hero-line">You don't need to have all the answers. Just bring yourself as you are.</p>
           </div>
         </div>
