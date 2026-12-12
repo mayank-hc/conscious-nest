@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { email } from "@/components/versions/content";
 
 export const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
