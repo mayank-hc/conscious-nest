@@ -89,7 +89,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const isV2 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v2") });
-  if (isV2) {
+  const isV3 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v3") });
+  if (isV2 || isV3) {
     return (
       <QueryClientProvider client={queryClient}>
         <Outlet />

@@ -14,3 +14,13 @@
 - [x] Verify all four v2 pages on desktop and mobile, run lint and relevant tests.
 - [x] Keep the refined pages at /v2 for review; the original pages at /, /about, /services and /contact stay live unchanged.
 - [x] Give the sticky header pill its rounding and shadow on every v2 page; keep the footer a full-width band.
+
+# V3 preview
+
+- [x] Build a fresh /v3 version of all four pages as real React components (no pasted markup), keeping every line of the v2 copy.
+- [x] Add a trust strip to the hero (certified coach, online worldwide, free discovery call).
+- [x] Click-to-enlarge photo treatment with an accessible lightbox (Escape to close) on Home and About.
+- [x] Animated mobile menu with a persistent Book-a-call button; reveal animations disabled for reduced-motion users.
+- [x] Contact form validates name/email inline, composes the email draft honestly (no database); fields ready for a future GoHighLevel form connection.
+- [x] Per-page SEO titles, descriptions and social-share previews on all four v3 pages.
+- [x] Run lint, tests and a full production build; verify routes are generated.

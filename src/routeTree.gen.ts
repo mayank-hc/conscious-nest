@@ -18,6 +18,10 @@ import { Route as V2IndexRouteImport } from './routes/v2/index'
 import { Route as V2AboutRouteImport } from './routes/v2/about'
 import { Route as V2ContactRouteImport } from './routes/v2/contact'
 import { Route as V2ServicesRouteImport } from './routes/v2/services'
+import { Route as V3IndexRouteImport } from './routes/v3/index'
+import { Route as V3AboutRouteImport } from './routes/v3/about'
+import { Route as V3ContactRouteImport } from './routes/v3/contact'
+import { Route as V3ServicesRouteImport } from './routes/v3/services'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +68,26 @@ const V2ServicesRoute = V2ServicesRouteImport.update({
   path: '/v2/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const V3IndexRoute = V3IndexRouteImport.update({
+  id: '/v3/',
+  path: '/v3/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V3AboutRoute = V3AboutRouteImport.update({
+  id: '/v3/about',
+  path: '/v3/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V3ContactRoute = V3ContactRouteImport.update({
+  id: '/v3/contact',
+  path: '/v3/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V3ServicesRoute = V3ServicesRouteImport.update({
+  id: '/v3/services',
+  path: '/v3/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -74,7 +98,11 @@ export interface FileRoutesByFullPath {
   '/v2/about': typeof V2AboutRoute
   '/v2/contact': typeof V2ContactRoute
   '/v2/services': typeof V2ServicesRoute
+  '/v3/about': typeof V3AboutRoute
+  '/v3/contact': typeof V3ContactRoute
+  '/v3/services': typeof V3ServicesRoute
   '/v2/': typeof V2IndexRoute
+  '/v3/': typeof V3IndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -85,7 +113,11 @@ export interface FileRoutesByTo {
   '/v2/about': typeof V2AboutRoute
   '/v2/contact': typeof V2ContactRoute
   '/v2/services': typeof V2ServicesRoute
+  '/v3/about': typeof V3AboutRoute
+  '/v3/contact': typeof V3ContactRoute
+  '/v3/services': typeof V3ServicesRoute
   '/v2': typeof V2IndexRoute
+  '/v3': typeof V3IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -97,7 +129,11 @@ export interface FileRoutesById {
   '/v2/about': typeof V2AboutRoute
   '/v2/contact': typeof V2ContactRoute
   '/v2/services': typeof V2ServicesRoute
+  '/v3/about': typeof V3AboutRoute
+  '/v3/contact': typeof V3ContactRoute
+  '/v3/services': typeof V3ServicesRoute
   '/v2/': typeof V2IndexRoute
+  '/v3/': typeof V3IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -110,7 +146,11 @@ export interface FileRouteTypes {
     | '/v2/about'
     | '/v2/contact'
     | '/v2/services'
+    | '/v3/about'
+    | '/v3/contact'
+    | '/v3/services'
     | '/v2/'
+    | '/v3/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -121,7 +161,11 @@ export interface FileRouteTypes {
     | '/v2/about'
     | '/v2/contact'
     | '/v2/services'
+    | '/v3/about'
+    | '/v3/contact'
+    | '/v3/services'
     | '/v2'
+    | '/v3'
   id:
     | '__root__'
     | '/'
@@ -132,7 +176,11 @@ export interface FileRouteTypes {
     | '/v2/about'
     | '/v2/contact'
     | '/v2/services'
+    | '/v3/about'
+    | '/v3/contact'
+    | '/v3/services'
     | '/v2/'
+    | '/v3/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -144,7 +192,11 @@ export interface RootRouteChildren {
   V2AboutRoute: typeof V2AboutRoute
   V2ContactRoute: typeof V2ContactRoute
   V2ServicesRoute: typeof V2ServicesRoute
+  V3AboutRoute: typeof V3AboutRoute
+  V3ContactRoute: typeof V3ContactRoute
+  V3ServicesRoute: typeof V3ServicesRoute
   V2IndexRoute: typeof V2IndexRoute
+  V3IndexRoute: typeof V3IndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +264,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof V2ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/v3/': {
+      id: '/v3/'
+      path: '/v3'
+      fullPath: '/v3/'
+      preLoaderRoute: typeof V3IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v3/about': {
+      id: '/v3/about'
+      path: '/v3/about'
+      fullPath: '/v3/about'
+      preLoaderRoute: typeof V3AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v3/contact': {
+      id: '/v3/contact'
+      path: '/v3/contact'
+      fullPath: '/v3/contact'
+      preLoaderRoute: typeof V3ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v3/services': {
+      id: '/v3/services'
+      path: '/v3/services'
+      fullPath: '/v3/services'
+      preLoaderRoute: typeof V3ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -224,7 +304,11 @@ const rootRouteChildren: RootRouteChildren = {
   V2AboutRoute: V2AboutRoute,
   V2ContactRoute: V2ContactRoute,
   V2ServicesRoute: V2ServicesRoute,
+  V3AboutRoute: V3AboutRoute,
+  V3ContactRoute: V3ContactRoute,
+  V3ServicesRoute: V3ServicesRoute,
   V2IndexRoute: V2IndexRoute,
+  V3IndexRoute: V3IndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
