@@ -3,7 +3,7 @@
    centered quote moments. Warmer and softer than V3/V4. */
 
 .v5-main { overflow-x: clip; background: var(--paper); }
-.v5-sec { padding: 92px 24px; }
+.v5-sec { padding: 104px 24px; }
 .v5-wrap { max-width: 1080px; margin: 0 auto; }
 .v5-narrow { max-width: 700px; margin-left: auto; margin-right: auto; }
 .v5-center { text-align: center; }
@@ -12,7 +12,7 @@
 .v5-main h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 .v5-main h3 { font-size: 1.3rem; }
 .v5-main p + p { margin-top: 1em; }
-.v5-center-title { margin: 12px auto 0; }
+.v5-center-title { margin: 12px auto 0; text-align: center; text-wrap: balance; }
 .v5-mark { color: var(--teal); font-family: var(--sans); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 14px; }
 .v5-mark.v5-on-dark { color: var(--sea); }
 .v5-sub-line { font-weight: 600; color: var(--teal); margin-top: 10px; }
@@ -210,7 +210,7 @@
   .v5-quotes > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; width: calc(50% - 9px); margin-inline: auto; }
   .v5-arch img { height: 340px; }
   .v5-quote-lift { transform: none; }
-  .v5-sec { padding: 72px 24px; }
+  .v5-sec { padding: 80px 24px; }
 }
 @media (max-width: 640px) {
   .v5-struggles, .v5-tiles, .v5-beliefs, .v5-steps, .v5-quotes, .v5-facts, .pv-row2, .v5-foryou { grid-template-columns: 1fr; }
@@ -220,5 +220,5 @@
   .v5-arch img { height: 260px; border-radius: 160px 160px 14px 14px; }
   .v5-mirror-reverse > .v5-arch { order: 0; }
   .v5-form-card, .v5-book { padding: 28px 22px; }
-  .v5-sec { padding: 60px 20px; }
+  .v5-sec { padding: 68px 20px; }
 }

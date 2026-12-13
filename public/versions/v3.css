@@ -10,7 +10,7 @@
 .v3-main p + p { margin-top: 1em; }
 
 .v3-center { text-align: center; }
-.v3-center-title { margin: 10px auto 0; }
+.v3-center-title { margin: 10px auto 0; text-align: center; text-wrap: balance; }
 .v3-mark { color: var(--teal); font-family: var(--serif); font-style: italic; font-size: 1.15rem; margin-bottom: 12px; }
 .v3-mark.v3-on-dark { color: var(--sea); }
 .v3-sub-line { font-weight: 600; color: var(--teal); margin-top: 10px; }
@@ -57,7 +57,8 @@
 .v3-sound-media { display: grid; gap: 18px; }
 .v3-sound-media button { border: 0; padding: 0; background: none; cursor: zoom-in; }
 .v3-sound-media img { width: 100%; height: 260px; object-fit: cover; border-radius: 20px; }
-.v3-sound-media button:last-child img { height: 260px; }
+.v3-sound-media button:last-child { aspect-ratio: 4 / 3; }
+.v3-sound-media button:last-child img { height: 100%; object-position: 50% 44%; }
 
 /* Battle: teal band, text + blueprint card. */
 .v3-battle { background: var(--teal-deep); color: rgba(255, 255, 255, 0.9); }
@@ -200,12 +201,14 @@
   .v3-quotes { grid-template-columns: repeat(2, 1fr); }
   .v3-quotes > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; width: calc(50% - 10px); margin-inline: auto; }
   .v3-hero-media img, .v3-photo img, .v3-portrait img { height: 360px; }
+  .v3-sound-media button:last-child { aspect-ratio: 4 / 3; }
   .v3-main section { padding: 72px 24px; }
 }
 @media (max-width: 640px) {
   .v3-struggles, .v3-tiles, .v3-beliefs, .v3-facts, .v3-compare, .pv-row2 { grid-template-columns: 1fr; }
   .v3-struggles > :last-child:nth-child(3n + 1), .v3-quotes > :last-child:nth-child(2n + 1) { grid-column: auto; width: auto; margin-inline: 0; }
   .v3-hero-media img, .v3-photo img, .v3-portrait img { height: 280px; }
+  .v3-sound-media button:last-child { aspect-ratio: 4 / 3; }
   .v3-main h1 { font-size: 2.2rem; }
   .v3-form-card { padding: 28px 22px; }
   .v3-book { padding: 48px 24px; }

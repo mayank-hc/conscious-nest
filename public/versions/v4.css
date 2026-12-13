@@ -11,7 +11,7 @@
 .v4-main h3 { font-size: 1.35rem; }
 .v4-main p + p { margin-top: 1em; }
 .v4-center { text-align: center; }
-.v4-center-title { margin: 12px auto 0; }
+.v4-center-title { margin: 12px auto 0; text-align: center; text-wrap: balance; }
 .v4-mark { color: var(--teal); font-family: var(--sans); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px; }
 .v4-mark.v4-on-dark { color: var(--sea); }
 .v4-sub-line { font-weight: 600; color: var(--teal); margin-top: 10px; }

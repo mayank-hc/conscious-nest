@@ -12,7 +12,7 @@
 .v6-main h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); }
 .v6-main h3 { font-size: 1.28rem; }
 .v6-main p + p { margin-top: 1em; }
-.v6-center-title { margin: 12px auto 0; }
+.v6-center-title { margin: 12px auto 0; text-align: center; text-wrap: balance; }
 .v6-h-wide { max-width: 24ch; }
 .v6-mark { color: var(--teal); font-family: var(--sans); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 14px; }
 .v6-mark.v6-on-dark { color: var(--sea); }
@@ -234,7 +234,7 @@
   .v6-sign-cta { transform: none; }
   .v6-quotes > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; width: calc(50% - 10px); margin-inline: auto; }
   .v6-photo img, .v6-photo-tall img { height: 340px; }
-  .v6-sec { padding: 72px 24px; }
+  .v6-sec { padding: 80px 24px; }
 }
 @media (max-width: 640px) {
   .v6-cards, .v6-beliefs, .v6-steps, .v6-quotes, .v6-facts, .pv-row2, .v6-mosaic, .v6-foryou { grid-template-columns: 1fr; }
@@ -242,5 +242,5 @@
   .v6-quotes > :last-child:nth-child(2n + 1) { grid-column: auto; width: auto; margin-inline: 0; }
   .v6-photo img, .v6-photo-tall img { height: 260px; }
   .v6-form-card, .v6-book, .v6-hero-card { padding: 28px 22px; }
-  .v6-sec { padding: 60px 20px; }
+  .v6-sec { padding: 68px 20px; }
 }
