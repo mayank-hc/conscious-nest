@@ -80,7 +80,7 @@ export function V3About({ version = "v3" }: { version?: VersionId }) {
         <section className="v3-sec" aria-labelledby="v3-work">
           <div className="v3-split">
             <button type="button" className="v3-photo" onClick={() => setZoom(imageUrl(about.workingMother.image))} aria-label={`Enlarge photo: ${about.workingMother.imageAlt}`}>
-              <img src={imageUrl(about.workingMother.image)} alt={about.workingMother.imageAlt} loading="lazy" style={{ objectPosition: "45% 72%" }} />
+              <img src={imageUrl(about.workingMother.image)} alt={about.workingMother.imageAlt} loading="lazy" style={{ objectPosition: "50% 22%" }} />
             </button>
             <div>
               <h2 id="v3-work">{about.workingMother.title}</h2>

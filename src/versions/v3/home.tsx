@@ -23,7 +23,7 @@ export function V3Home({ version = "v3" }: { version?: VersionId }) {
             </div>
           </div>
           <button type="button" className="v3-hero-media" onClick={() => setZoom(imageUrl("close"))} aria-label="Enlarge photo: quiet moment by the sea">
-            <img src={imageUrl("close")} alt="" fetchPriority="high" />
+            <img src={imageUrl("close")} alt="" fetchPriority="high" style={{ objectPosition: "58% 32%" }} />
           </button>
           <ul className="v3-trust">
             {home.trust.map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}
@@ -168,8 +168,8 @@ export function V3Home({ version = "v3" }: { version?: VersionId }) {
 
         <section className="v3-sec" id="about" aria-labelledby="v3-about">
           <div className="v3-about">
-            <button type="button" className="v3-portrait" onClick={() => setZoom(imageUrl("garden"))} aria-label="Enlarge photo of Divya">
-              <img src={imageUrl("garden")} alt="Divya, conscious parenting coach" loading="lazy" style={{ objectPosition: "45% 72%" }} />
+            <button type="button" className="v3-portrait" onClick={() => setZoom(imageUrl("divya-portrait"))} aria-label="Enlarge photo of Divya">
+              <img src={imageUrl("divya-portrait")} alt="Divya, conscious parenting coach" loading="lazy" style={{ objectPosition: "50% 22%" }} />
             </button>
             <div>
               <p className="v3-mark">{home.aboutSplit.mark}</p>
