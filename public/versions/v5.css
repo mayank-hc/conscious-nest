@@ -27,6 +27,10 @@
 .v5-btn-line { border: 1.5px solid var(--teal); color: var(--teal-deep); }
 .v5-btn-line:hover { background: var(--sand-light); }
 
+.v5-hero-photo, .v5-round, .v5-arch, .v5-sign-photo, .v5-blueprint > button { overflow: hidden; }
+.v5-hero-photo img, .v5-round img, .v5-arch img, .v5-sign-photo img, .v5-blueprint img, .v5-coaching img, .v5-tile img { transition: transform 0.35s ease; }
+.v5-hero-photo:hover img, .v5-round:hover img, .v5-arch:hover img, .v5-sign-photo:hover img, .v5-blueprint > button:hover img, .v5-coaching:hover img, .v5-tile:hover img { transform: scale(1.035); }
+
 /* Split hero. */
 .v5-hero { display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: 82vh; }
 .v5-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 72px 56px 70px; background: var(--sand-light); }
@@ -47,7 +51,7 @@
 .v5-sign p { color: var(--muted); font-size: 0.96rem; }
 .v5-sign-photo { border: 0; padding: 0; background: none; cursor: zoom-in; }
 .v5-sign-photo img { display: block; width: 92px; height: 68px; object-fit: cover; border-radius: 12px; }
-.v5-seen { background: var(--paper); border: 1.5px solid var(--teal); }
+.v5-seen { grid-column: 1 / -1; background: var(--paper); border: 1.5px solid var(--teal); }
 .v5-seen p:first-child { font-family: var(--serif); font-size: 1.2rem; color: var(--teal-deep); }
 
 /* Teal bands. */
@@ -107,7 +111,8 @@
 /* Quotes. */
 .v5-quotes-lead { color: var(--muted); margin-top: 10px; }
 .v5-quotes { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; align-items: start; }
-.v5-quote { background: var(--sand-light); border-radius: 16px; padding: 28px 26px; }
+.v5-quote { display: flex; flex-direction: column; background: var(--sand-light); border-radius: 16px; padding: 28px 26px; }
+.v5-quote blockquote { flex: 1; }
 .v5-quote-lift { background: var(--teal); color: rgba(255, 255, 255, 0.92); transform: translateY(-14px); }
 .v5-quote blockquote { font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; }
 .v5-quote figcaption { margin-top: 16px; }
@@ -133,6 +138,7 @@
 .v5-mirror { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .v5-mirror > .v5-arch:last-child { order: 2; }
 .v5-mirror > div:first-child + .v5-arch { order: 2; }
+.v5-mirror-reverse > .v5-arch { order: -1; }
 .v5-arch { border: 0; padding: 0; background: none; cursor: zoom-in; }
 .v5-arch img { width: 100%; height: 460px; object-fit: cover; border-radius: 240px 240px 18px 18px; }
 
@@ -198,18 +204,21 @@
   .v5-hero-copy { padding: 56px 24px 48px; }
   .v5-hero-photo { min-height: 320px; }
   .v5-battle, .v5-imagine, .v5-about, .v5-why, .v5-mirror { grid-template-columns: 1fr; gap: 36px; }
-  .v5-mirror > .v5-arch:last-child, .v5-mirror > div:first-child + .v5-arch { order: 0; }
+  .v5-mirror > .v5-arch:last-child, .v5-mirror > div:first-child + .v5-arch, .v5-mirror-reverse > .v5-arch { order: 0; }
   .v5-columns, .v5-reminder { grid-template-columns: 1fr; }
   .v5-struggles, .v5-tiles, .v5-beliefs, .v5-steps, .v5-quotes, .v5-foryou { grid-template-columns: repeat(2, 1fr); }
+  .v5-quotes > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; width: calc(50% - 9px); margin-inline: auto; }
   .v5-arch img { height: 340px; }
   .v5-quote-lift { transform: none; }
   .v5-sec { padding: 72px 24px; }
 }
 @media (max-width: 640px) {
   .v5-struggles, .v5-tiles, .v5-beliefs, .v5-steps, .v5-quotes, .v5-facts, .pv-row2, .v5-foryou { grid-template-columns: 1fr; }
+  .v5-quotes > :last-child:nth-child(2n + 1) { grid-column: auto; width: auto; margin-inline: 0; }
   .v5-sign { grid-template-columns: auto 1fr; }
   .v5-sign-photo { display: none; }
   .v5-arch img { height: 260px; border-radius: 160px 160px 14px 14px; }
+  .v5-mirror-reverse > .v5-arch { order: 0; }
   .v5-form-card, .v5-book { padding: 28px 22px; }
   .v5-sec { padding: 60px 20px; }
 }

@@ -93,6 +93,10 @@
   .pv-header-inner:has(.pv-burger[aria-expanded="false"]) .pv-version-picker { margin-left: auto; }
   .pv-header-inner .pv-cta { display: none; }
 }
+@media (max-width: 720px) {
+  .pv-footer-inner { justify-content: center; text-align: center; }
+  .pv-foot-links { justify-content: center; }
+}
 @media (max-width: 560px) {
   .pv-version-picker { display: none; }
   .pv-logo span:last-child { font-size: 1.1rem; }

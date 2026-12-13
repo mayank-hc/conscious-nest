@@ -78,7 +78,7 @@ export function V5About({ version = "v5" }: { version?: VersionId }) {
         </section>
 
         <section className="v5-sec" aria-labelledby="v5-work">
-          <div className="v5-wrap v5-mirror">
+          <div className="v5-wrap v5-mirror v5-mirror-reverse">
             <div>
               <h2 id="v5-work">{about.workingMother.title}</h2>
               {about.workingMother.paras.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
