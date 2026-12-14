@@ -88,12 +88,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isV2 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v2") });
-  const isV3 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v3") });
-  const isV4 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v4") });
-  const isV5 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v5") });
-  const isV6 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v6") });
-  if (isV2 || isV3 || isV4 || isV5 || isV6) {
+  const isV1 = useRouterState({ select: (s) => s.location.pathname.startsWith("/v1") });
+  if (!isV1) {
     return (
       <QueryClientProvider client={queryClient}>
         <Outlet />
