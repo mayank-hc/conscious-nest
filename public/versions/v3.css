@@ -322,3 +322,11 @@
 .pv-v3 .v3-main .v3-page-hero .v3-hero-media img { height:100%; }
 @media(max-width:980px) { .pv-v3 .v3-steps { grid-template-columns:1fr; gap:28px; } }
 @media(max-width:640px) { .pv-v3 .v3-foryou { grid-template-columns:1fr; } .pv-v3 .v3-main .v3-hero-media { height:360px; } }
+
+/* Visual & mobile polish: tighter mobile section rhythm and crisp editorial display tracking. */
+.pv-v3 .v3-main :is(h1,h2) { letter-spacing:-0.015em; }
+.pv-v3 .v3-hero-sub { line-height:1.65; }
+@media(max-width:640px) {
+ .pv-v3 .v3-main section { padding:64px 20px; }
+ .pv-v3 .v3-hero-sub { margin-top:16px; }
+}

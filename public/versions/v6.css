@@ -337,3 +337,11 @@
  .pv-v6 .v6-main .v6-sign { padding:20px; gap:12px; }
  .pv-v6 .v6-sound-photo { border-top-right-radius:36px; }
 }
+
+/* Visual & mobile polish: fix mobile H1/subtitle breathing room and studio display tracking. */
+.pv-v6 .v6-main :is(h1,h2) { letter-spacing:-0.015em; }
+.pv-v6 .v6-hero-card .v6-lede { margin-top:18px; line-height:1.65; }
+@media(max-width:640px) {
+ .pv-v6 .v6-sec { padding:64px 20px; }
+ .pv-v6 .v6-main .v6-hero-card { padding:16px 0 8px; }
+}

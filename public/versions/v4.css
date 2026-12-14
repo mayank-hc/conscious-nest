@@ -277,3 +277,11 @@
 .pv-v4 .v4-book :is(h2,.v4-book-lead,.v4-mark) { color:var(--deep-foreground); }
 .pv-v4 .v4-book .v4-btn { background:var(--secondary); color:var(--foreground); }
 @media(max-width:640px) { .pv-v4 .v4-main .v4-page-hero { min-height:0; } .pv-v4 .v4-main .v4-book { padding:40px 24px; } }
+
+/* Visual & mobile polish: tighter mobile section rhythm and strong statement display tracking. */
+.pv-v4 .v4-main :is(h1,h2) { letter-spacing:-0.015em; }
+.pv-v4 .v4-hero-sub { line-height:1.65; }
+@media(max-width:640px) {
+ .pv-v4 .v4-main section { padding:64px 20px; }
+ .pv-v4 .v4-hero-sub { margin-top:16px; }
+}

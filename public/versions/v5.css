@@ -315,3 +315,11 @@
  .pv-v5 .v5-sound-photo { max-width:420px; margin-inline:auto; }
  .pv-v5 .v5-sound-grid .v5-sign { padding:20px; gap:12px; }
 }
+
+/* Visual & mobile polish: fix mobile H1/subtitle breathing room and section rhythm. */
+.pv-v5 .v5-main :is(h1,h2) { letter-spacing:-0.015em; }
+.pv-v5 .v5-hero .v5-lede { margin-top:18px; line-height:1.65; }
+@media(max-width:640px) {
+ .pv-v5 .v5-sec { padding:64px 20px; }
+ .pv-v5 .v5-hero-copy { padding:12px 0; }
+}
