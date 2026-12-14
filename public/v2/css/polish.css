@@ -272,7 +272,7 @@
 .v2-site .reach li { border: 0; border-radius: 16px; padding: 14px 16px; transition: background .3s, transform .3s; }
 .v2-site .reach li:hover { background: var(--white); transform: translateX(4px); box-shadow: 0 12px 28px -22px var(--v2-shadow-ink); }
 /* Floating pill header like the reference */
-.v2-site .v2-header { top: 14px; background: transparent; border: 0; padding: 0 16px; }
+.v2-site .v2-header { position: fixed; top: 14px; left: 0; right: 0; z-index: 40; background: transparent; border: 0; padding: 0 16px; }
 .v2-site .v2-nav-inner { max-width: 960px; min-height: 60px; padding: 8px 8px 8px 26px; border-radius: 999px; background: color-mix(in oklab, var(--white) 94%, transparent); backdrop-filter: blur(8px); box-shadow: 0 10px 30px -15px var(--v2-shadow-ink); }
 .v2-site.scrolled .v2-header { box-shadow: none; }
 .v2-site .v2-nav-book { min-height: 42px; padding: 10px 20px; }
