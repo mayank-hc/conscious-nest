@@ -60,3 +60,6 @@ Common findings:
 - Keep the homepage floating header in sticky flow with a matching negative margin so the hero image starts at the top without a white navigation strip.
 - Keep preview design-direction refinements scoped to `.pv-v3`, `.pv-v4`, `.pv-v5` and `.pv-v6` in their active `public/versions` stylesheets; this isolates editorial, statement, organic and studio layouts from V1/V2 and each other.
 - Clickable preview hero photos use the same local URL for display and enlargement; this prevents the enlarged photo drifting from the visible one.
+
+- Scope preview belief-card styling to article/grid children, not pull-quote paragraphs; shared class names otherwise mix prose and card treatments.
+- Use full-grid bounds for wide preview cards instead of fixed column spans; this prevents implicit columns when tablet grids shrink.

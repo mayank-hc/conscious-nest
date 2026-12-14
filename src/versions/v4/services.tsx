@@ -8,7 +8,8 @@ export function V4Services({ version = "v4" }: { version?: VersionId }) {
   return (
     <VersionShell version={version} header={<PreviewHeader version={version} />} footer={<PreviewFooter version={version} />}>
       <main ref={revealRef} className="v4-main">
-        <section className="v4-hero v4-page-hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(15,60,62,.6), rgba(15,60,62,.78)), url(${imageUrl(services.hero.image)})` }}>
+        <section className="v4-hero v4-page-hero v4-sanctuary-hero">
+          <img className="v4-hero-image" src={imageUrl(services.hero.image)} alt="" width={1600} height={1067} fetchPriority="high" />
           <p className="v4-kicker" data-reveal>{services.hero.mark}</p>
           <h1 data-reveal>{services.hero.title}</h1>
           <p className="v4-hero-sub" data-reveal>{services.hero.leads[0]}</p>

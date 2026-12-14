@@ -30,4 +30,6 @@
 - [x] Establish a first distinct V3 editorial, V4 sanctuary, V5 organic and V6 studio pass across all 16 pages.
 - [x] Check all 16 pages for visible titles, loading and overflow at desktop and phone sizes; check homepage testimonials, menus and available hero lightboxes.
 - [x] Pause for the requested credit/progress review before a further refinement round.
-- [ ] Full section-by-section visual refinement of the 12 inner pages — waiting for budget checkpoint approval.
+- [x] Scan all 16 preview pages section by section and correct missing V3 layouts, dark-band contrast, heading alignment and version-specific section treatments.
+- [x] Check all sections for loading and overflow on desktop, tablet and phone; verify mobile menus and required contact-field validation.
+- [ ] Final client-ready visual sign-off and live enquiry delivery remain open; paused at the credit checkpoint.

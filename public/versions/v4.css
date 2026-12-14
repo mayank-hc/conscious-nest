@@ -261,3 +261,19 @@
  .pv-v4 .v4-sanctuary-hero::after { display: none; }
  .pv-v4 .v4-main :is(.v4-cards,.v4-quotes) { grid-template-columns: 1fr; }
 }
+
+/* Full-section review: clear statement hierarchy and rich contrast. */
+.pv-v4 .v4-main .v4-page-hero { min-height:640px; }
+.pv-v4 .v4-page-hero .v4-hero-image { object-position:50% 38%; }
+.pv-v4 .v4-teal .v4-final-serif { color:var(--secondary); }
+.pv-v4 .v4-main .v4-contact-hero h1 { max-width:24ch; }
+.pv-v4 .v4-main :is(.v4-story-split,.v4-about,.v4-why) .v4-mark { text-align:left; }
+.pv-v4 .v4-beliefs > .v4-belief { font-family:var(--sans); font-style:normal; font-size:1rem; margin-top:0; }
+.pv-v4 p.v4-belief { background:var(--secondary); border:0; border-left:3px solid var(--primary); border-radius:8px; padding:20px 24px; }
+.pv-v4 .v4-teal p.v4-belief { color:var(--foreground); }
+.pv-v4 .v4-main .v4-num { flex:none; min-width:48px; font-size:2rem; line-height:1.1; font-variant-numeric:tabular-nums; }
+.pv-v4 .v4-main .v4-step { border-top:3px solid var(--primary); padding:32px; }
+.pv-v4 .v4-main .v4-book { max-width:860px; background:var(--deep); color:var(--deep-foreground); padding:64px 48px; }
+.pv-v4 .v4-book :is(h2,.v4-book-lead,.v4-mark) { color:var(--deep-foreground); }
+.pv-v4 .v4-book .v4-btn { background:var(--secondary); color:var(--foreground); }
+@media(max-width:640px) { .pv-v4 .v4-main .v4-page-hero { min-height:0; } .pv-v4 .v4-main .v4-book { padding:40px 24px; } }

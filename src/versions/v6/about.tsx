@@ -72,7 +72,7 @@ export function V6About({ version = "v6" }: { version?: VersionId }) {
           </div>
         </section>
 
-        <section className="v6-sec v6-deep" aria-labelledby="v6-question">
+        <section className="v6-sec v6-deep v6-centered-section" aria-labelledby="v6-question">
           <div className="v6-wrap">
             <p className="v6-mark v6-on-dark v6-center">{about.questioning.mark}</p>
             <h2 id="v6-question" className="v6-center-title" style={{ color: "#fff" }}>{about.questioning.title}</h2>
@@ -154,7 +154,7 @@ export function V6About({ version = "v6" }: { version?: VersionId }) {
           </div>
         </section>
 
-        <section className="v6-sec" aria-labelledby="v6-final" style={{ textAlign: "center" }}>
+        <section className="v6-sec v6-centered-section" aria-labelledby="v6-final" style={{ textAlign: "center" }}>
           <div className="v6-wrap">
             <p className="v6-mark v6-center">{about.final.mark}</p>
             <h2 id="v6-final" className="v6-center-title" style={{ marginInline: "auto" }}>{about.final.title}</h2>

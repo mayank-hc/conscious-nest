@@ -9,9 +9,9 @@ export function V6Services({ version = "v6" }: { version?: VersionId }) {
     <VersionShell version={version} header={<PreviewHeader version={version} />} footer={<PreviewFooter version={version} />}>
       <main ref={revealRef} className="v6-main">
         <section className="v6-hero">
-          <button type="button" className="v6-hero-photo" onClick={() => {}} style={{ cursor: "default" }} aria-hidden="true" tabIndex={-1}>
+          <div className="v6-hero-photo" aria-hidden="true">
             <img src={imageUrl(services.hero.image)} alt="" fetchPriority="high" style={{ objectPosition: "50% 22%" }} />
-          </button>
+          </div>
           <div className="v6-hero-card" data-reveal>
             <p className="v6-kicker">{services.hero.mark}</p>
             <h1>{services.hero.title}</h1>

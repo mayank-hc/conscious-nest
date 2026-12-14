@@ -15,7 +15,8 @@ export function V4About({ version = "v4" }: { version?: VersionId }) {
       <main ref={revealRef} className="v4-main">
         {lightbox}
 
-        <section className="v4-hero v4-page-hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(15,60,62,.6), rgba(15,60,62,.78)), url(${imageUrl(about.hero.image)})` }}>
+        <section className="v4-hero v4-page-hero v4-sanctuary-hero">
+          <img className="v4-hero-image" src={imageUrl(about.hero.image)} alt="" width={1600} height={1067} fetchPriority="high" />
           <p className="v4-kicker" data-reveal>{about.hero.mark}</p>
           <h1 data-reveal>{about.hero.title}</h1>
           <p className="v4-hero-sub" data-reveal>{about.hero.lead}</p>

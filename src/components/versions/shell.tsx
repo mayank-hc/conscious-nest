@@ -103,6 +103,7 @@ export function PreviewHeader({
           className="pv-burger"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls={`pv-mobile-${version}`}
           onClick={() => setOpen(!open)}
         >
           {open ? <X /> : <Menu />}
