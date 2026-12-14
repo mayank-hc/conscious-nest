@@ -32,7 +32,7 @@ export function V6Home({ version = "v6" }: { version?: VersionId }) {
           </div>
         </section>
 
-        {/* Sound like you: sticky-feel left rail with offset cards on the right. */}
+        {/* Bounded studio columns keep the photo and cards within the section. */}
         <section className="v6-sec" aria-labelledby="v6-sound">
           <div className="v6-wrap v6-rail">
             <div className="v6-rail-head">
@@ -41,20 +41,15 @@ export function V6Home({ version = "v6" }: { version?: VersionId }) {
               <div className="v6-seen">
                 {home.seen.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
               </div>
-              <div className="v6-media-stack">
-                <button type="button" onClick={() => setZoom(imageUrl("baby-floor"))} aria-label="Enlarge photo: mother and child playing on the floor">
-                  <img src={imageUrl("baby-floor")} alt="" loading="lazy" style={{ objectPosition: "55% 40%" }} />
-                </button>
-                <button type="button" onClick={() => setZoom(imageUrl("piggyback"))} aria-label="Enlarge photo: Divya with her daughter">
-                  <img src={imageUrl("piggyback")} alt="" loading="lazy" style={{ objectPosition: "50% 25%" }} />
-                </button>
-              </div>
+              <button type="button" className="v6-sound-photo" onClick={() => setZoom(imageUrl("baby-floor"))} aria-label="Enlarge photo of Divya playing with her child">
+                <img src={imageUrl("baby-floor")} alt="Divya playing with her child" loading="lazy" />
+              </button>
             </div>
             <div className="v6-signs">
-              {home.signs.map((s) => (
+              {home.signs.map((s, i) => (
                 <article key={s.strong} className="v6-sign" data-reveal>
-                  <h3>{s.strong}</h3>
-                  <p>{s.rest}</p>
+                  <span className="v6-sign-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <div><h3>{s.strong}</h3><p>{s.rest}</p></div>
                 </article>
               ))}
               <a href="#book" className="v6-sign v6-sign-cta" data-reveal>

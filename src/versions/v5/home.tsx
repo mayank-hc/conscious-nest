@@ -31,12 +31,22 @@ export function V5Home({ version = "v5" }: { version?: VersionId }) {
           </button>
         </section>
 
-        {/* Sound like you: alternating numbered rows over sand. */}
+        {/* Warm photo and personal note beside a compact numbered list. */}
         <section className="v5-sec" aria-labelledby="v5-sound">
           <div className="v5-wrap">
             <p className="v5-mark">{home.soundMark}</p>
             <h2 id="v5-sound">{home.soundTitle}</h2>
-            <div className="v5-signs">
+            <div className="v5-sound-grid">
+              <div className="v5-sound-story">
+                <button type="button" className="v5-sound-photo" onClick={() => setZoom(imageUrl("piggyback"))} aria-label="Enlarge photo of Divya with her daughter">
+                  <img src={imageUrl("piggyback")} alt="Divya with her daughter" loading="lazy" />
+                </button>
+                <div className="v5-seen">
+                  {home.seen.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+                  <a href="#book" className="v5-btn v5-btn-solid">Book a free discovery call</a>
+                </div>
+              </div>
+              <div className="v5-signs">
               {home.signs.map((s, i) => (
                 <article key={s.strong} className="v5-sign" data-reveal>
                   <span className="v5-count" aria-hidden="true">{i + 1}</span>
@@ -44,18 +54,8 @@ export function V5Home({ version = "v5" }: { version?: VersionId }) {
                     <h3>{s.strong}</h3>
                     <p>{s.rest}</p>
                   </div>
-                  {i % 2 === 0 ? (
-                    <button type="button" className="v5-sign-photo" onClick={() => setZoom(imageUrl(i === 0 ? "baby-floor" : "piggyback"))} aria-label="Enlarge photo" tabIndex={-1} aria-hidden="true">
-                      <img src={imageUrl(i === 0 ? "baby-floor" : "piggyback")} alt="" loading="lazy" />
-                    </button>
-                  ) : null}
                 </article>
               ))}
-              <div className="v5-sign v5-seen" data-reveal>
-                <div>
-                  {home.seen.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
-                  <a href="#book" className="v5-btn v5-btn-solid" style={{ marginTop: 18 }}>Book a free discovery call</a>
-                </div>
               </div>
             </div>
           </div>

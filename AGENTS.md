@@ -63,3 +63,5 @@ Common findings:
 
 - Scope preview belief-card styling to article/grid children, not pull-quote paragraphs; shared class names otherwise mix prose and card treatments.
 - Use full-grid bounds for wide preview cards instead of fixed column spans; this prevents implicit columns when tablet grids shrink.
+- Keep the V6 photo-and-signs story in normal flow, not a sticky container taller than the viewport; this prevents scrolling collisions.
+- Pair preview comparison rows with a shared subgrid and explicit spaces between bold and regular copy; this preserves aligned rows and readable words.

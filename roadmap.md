@@ -27,6 +27,8 @@
 
 # Option B — four distinct preview directions
 
+- [x] Correct the reported V3/V5/V6 desktop compositions and comparison spacing; verify photos, cards and enlargement at multiple widths.
+
 - [x] Establish a first distinct V3 editorial, V4 sanctuary, V5 organic and V6 studio pass across all 16 pages.
 - [x] Check all 16 pages for visible titles, loading and overflow at desktop and phone sizes; check homepage testimonials, menus and available hero lightboxes.
 - [x] Pause for the requested credit/progress review before a further refinement round.

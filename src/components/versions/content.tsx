@@ -367,7 +367,7 @@ export function strongRest(line: string): ReactNode {
   return (
     <>
       <strong>{strong}</strong>
-      {rest.join("|")}
+      {" "}{rest.join(" ")}
     </>
   );
 }
