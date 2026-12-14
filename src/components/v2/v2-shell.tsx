@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Leaf, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/brand-logo";
 
 const pages = [
   { to: "/v2", label: "Home" },
@@ -17,7 +18,7 @@ export function V2Header() {
     <header className={pathname === "/v2" ? "v2-header v2-header-home" : "v2-header"}>
       <div className="v2-nav-inner">
         <Link to="/v2" className="v2-brand" onClick={() => setOpen(false)}>
-          <Leaf aria-hidden="true" /><span>Conscious Nest</span>
+          <BrandLogo />
         </Link>
         <nav className="v2-desktop-nav" aria-label="Main">
           {pages.map((p) => <Link key={p.to} to={p.to} activeOptions={{ exact: true }} aria-current={pathname === p.to ? "page" : undefined}>{p.label}</Link>)}
@@ -37,7 +38,7 @@ export function V2Header() {
 export function V2Footer() {
   return <footer className="v2-footer"><div className="wrap">
     <div className="v2-footer-top">
-      <Link to="/v2" className="v2-brand"><Leaf aria-hidden="true" />Conscious Nest</Link>
+      <Link to="/v2" className="v2-brand"><BrandLogo full light /></Link>
       <nav aria-label="Footer">{pages.map((p) => <Link key={p.to} to={p.to}>{p.label}</Link>)}</nav>
       <a href="mailto:divya@consciousnest.co" className="v2-footer-email">divya@consciousnest.co <ArrowRight aria-hidden="true" /></a>
     </div>

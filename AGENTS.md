@@ -65,3 +65,4 @@ Common findings:
 - Use full-grid bounds for wide preview cards instead of fixed column spans; this prevents implicit columns when tablet grids shrink.
 - Keep the V6 photo-and-signs story in normal flow, not a sticky container taller than the viewport; this prevents scrolling collisions.
 - Pair preview comparison rows with a shared subgrid and explicit spaces between bold and regular copy; this preserves aligned rows and readable words.
+- Use BrandLogo for all six versions' header and footer branding, with source-controlled transparent crops and a light treatment on dark footers; this keeps the uploaded mark consistent and portable to GoHighLevel.

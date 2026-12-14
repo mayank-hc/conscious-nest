@@ -143,6 +143,22 @@
 }
 
 /* V2 editorial presentation uses the established brand roles. */
+.cn-brand-logo.cn-brand-logo {
+  display: block;
+  width: 200px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.cn-brand-logo.cn-brand-logo-full { width: 270px; }
+.cn-brand-logo.cn-brand-logo-light { filter: brightness(0) invert(1); }
+.pv-logo:has(.cn-brand-logo), .v2-brand:has(.cn-brand-logo) { flex-shrink: 0; }
+@media (max-width: 560px) {
+  .cn-brand-logo.cn-brand-logo { width: 168px; }
+  .cn-brand-logo.cn-brand-logo-full { width: 250px; }
+}
+
 .v2-site {
   --v2-primary: var(--primary);
   --v2-deep: var(--deep);

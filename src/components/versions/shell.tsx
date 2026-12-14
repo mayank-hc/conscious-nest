@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { email } from "./content";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const VERSIONS = ["v3", "v4", "v5", "v6"] as const;
 export type VersionId = (typeof VERSIONS)[number];
@@ -82,10 +83,7 @@ export function PreviewHeader({
     <header className={`pv-header ${className ?? ""}`.trim()}>
       <div className="pv-header-inner">
         <a href={`/${version}`} className="pv-logo" onClick={onNavigate}>
-          <span className="pv-lotus" aria-hidden="true">
-            <LotusSvg />
-          </span>
-          <span>Conscious Nest</span>
+          <BrandLogo />
         </a>
         <nav className="pv-version-picker" aria-label="Design versions">
           {VERSIONS.map((v) => (
@@ -134,8 +132,7 @@ export function PreviewFooter({ version }: { version: VersionId }) {
     <footer className="pv-footer">
       <div className="pv-footer-inner">
         <a href={`/${version}`} className="pv-logo">
-          <span className="pv-lotus" aria-hidden="true"><LotusSvg /></span>
-          <span>Conscious Nest</span>
+          <BrandLogo full light />
         </a>
         <nav aria-label="Footer">
           <ul className="pv-foot-links">

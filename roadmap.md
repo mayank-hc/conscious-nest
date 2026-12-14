@@ -1,5 +1,7 @@
 # Website redesign
 
+- [x] Apply the supplied logo to headers and footers across all six versions, set its favicon, and verify desktop and phone layouts.
+
 - [x] Inspect the supplied GoHighLevel reference for colour, structure, imagery and motion.
 - [x] Redesign the shared header, footer, typography and reusable section treatments.
 - [x] Rework Home around a cinematic hero, overlapping steps, editorial story sections and readable cards.

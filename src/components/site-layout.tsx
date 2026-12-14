@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Mail, Menu, X } from "lucide-react";
 import { CONTACT_EMAIL } from "@/components/site-content";
+import { BrandLogo } from "@/components/brand-logo";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -25,8 +26,7 @@ export function BookButton({ label = "Book a free discovery call", tone = "prima
 function Logo() {
   return (
     <Link to="/" className="group flex flex-col leading-none" aria-label="Conscious Nest home">
-      <span className="font-serif text-[28px] font-semibold tracking-tight text-primary">Conscious Nest</span>
-      <span className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">Parenting with awareness</span>
+      <BrandLogo />
     </Link>
   );
 }
@@ -74,7 +74,7 @@ export function SiteFooter() {
     <footer className="bg-foreground text-background">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.3fr_0.7fr_1fr] md:px-8 md:py-20">
         <div data-reveal>
-          <p className="font-serif text-3xl font-semibold">Conscious Nest</p>
+          <Link to="/" aria-label="Conscious Nest home"><BrandLogo full light /></Link>
           <p className="mt-4 max-w-sm leading-relaxed text-background/75">Conscious parenting and personal growth coaching with Divya. Working with families online, worldwide.</p>
         </div>
         <div data-reveal data-reveal-delay="1">
