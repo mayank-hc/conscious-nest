@@ -322,4 +322,7 @@
 @media(max-width:640px) {
  .pv-v5 .v5-sec { padding:64px 20px; }
  .pv-v5 .v5-hero-copy { padding:12px 0; }
+ .pv-v5 .v5-coaching { grid-template-columns:1fr; }
+ .pv-v5 .v5-coaching > div { padding:28px 22px; }
+ .pv-v5 .v5-coaching img { min-height:240px; }
 }
