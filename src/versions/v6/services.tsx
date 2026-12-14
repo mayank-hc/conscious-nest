@@ -10,7 +10,7 @@ export function V6Services({ version = "v6" }: { version?: VersionId }) {
       <main ref={revealRef} className="v6-main">
         <section className="v6-hero">
           <button type="button" className="v6-hero-photo" onClick={() => {}} style={{ cursor: "default" }} aria-hidden="true" tabIndex={-1}>
-            <img src={imageUrl(services.hero.image)} alt="" fetchPriority="high" style={{ objectPosition: "45% 72%" }} />
+            <img src={imageUrl(services.hero.image)} alt="" fetchPriority="high" style={{ objectPosition: "50% 22%" }} />
           </button>
           <div className="v6-hero-card" data-reveal>
             <p className="v6-kicker">{services.hero.mark}</p>

@@ -26,9 +26,9 @@ export function V5Home({ version = "v5" }: { version?: VersionId }) {
               {home.trust.map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}
             </ul>
           </div>
-          <div className="v5-hero-photo" aria-hidden="true">
-            <img src={imageUrl("close")} alt="" fetchPriority="high" />
-          </div>
+          <button type="button" className="v5-hero-photo" onClick={() => setZoom(imageUrl("divya-with-son"))} aria-label="Enlarge photo of Divya with her son">
+            <img src={imageUrl("divya-with-son")} alt="Divya with her son" width={2576} height={1719} fetchPriority="high" />
+          </button>
         </section>
 
         {/* Sound like you: alternating numbered rows over sand. */}
@@ -178,8 +178,8 @@ export function V5Home({ version = "v5" }: { version?: VersionId }) {
 
         <section className="v5-sec v5-teal" id="about" aria-labelledby="v5-about">
           <div className="v5-wrap v5-about">
-            <button type="button" className="v5-round" onClick={() => setZoom(imageUrl("garden"))} aria-label="Enlarge photo of Divya">
-              <img src={imageUrl("garden")} alt="Divya, conscious parenting coach" loading="lazy" style={{ objectPosition: "45% 72%" }} />
+            <button type="button" className="v5-round" onClick={() => setZoom(imageUrl("divya-portrait"))} aria-label="Enlarge photo of Divya">
+              <img src={imageUrl("divya-portrait")} alt="Divya, conscious parenting coach" loading="lazy" style={{ objectPosition: "50% 22%" }} />
             </button>
             <div>
               <p className="v5-mark v5-on-dark">{home.aboutSplit.mark}</p>

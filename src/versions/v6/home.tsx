@@ -5,6 +5,7 @@ import type { VersionId } from "@/versions/shell";
 
 export function V6Home({ version = "v6" }: { version?: VersionId }) {
   const base = `/${version}`;
+  const heroPhoto = imageUrl("divya-portrait");
   const revealRef = useReveal();
   const { setZoom, lightbox } = useLightbox();
   return (
@@ -14,8 +15,8 @@ export function V6Home({ version = "v6" }: { version?: VersionId }) {
 
         {/* Asymmetric hero: big offset type block overlapping the photo. */}
         <section className="v6-hero">
-          <button type="button" className="v6-hero-photo" onClick={() => setZoom(imageUrl("close"))} aria-label="Enlarge photo: quiet moment by the sea">
-            <img src={imageUrl("close")} alt="" fetchPriority="high" style={{ objectPosition: "50% 30%" }} />
+          <button type="button" className="v6-hero-photo" onClick={() => setZoom(heroPhoto)} aria-label="Enlarge portrait of Divya">
+            <img src={heroPhoto} alt="Divya, conscious parenting coach" width={1718} height={2576} fetchPriority="high" style={{ objectPosition: "50% 30%" }} />
           </button>
           <div className="v6-hero-card" data-reveal>
             <p className="v6-kicker">{home.hero.kicker}</p>
@@ -70,6 +71,8 @@ export function V6Home({ version = "v6" }: { version?: VersionId }) {
               <img src={imageUrl("beach-water")} alt="" loading="lazy" style={{ objectPosition: "50% 60%" }} />
             </button>
             <div className="v6-battle-copy">
+              <h2 className="v6-story-heading" data-reveal>{home.battle.title}</h2>
+              <p data-reveal>{home.battle.story}</p>
               <p className="v6-mark v6-on-dark" data-reveal>{home.battle.blueprintQ}</p>
               <h2 id="v6-battle" style={{ color: "#fff" }} data-reveal>{home.battle.blueprintTitle}</h2>
               <p data-reveal>{home.battle.blueprintBody}</p>
@@ -175,14 +178,13 @@ export function V6Home({ version = "v6" }: { version?: VersionId }) {
 
         <section className="v6-sec v6-deep" id="about" aria-labelledby="v6-about">
           <div className="v6-wrap v6-about">
-            <button type="button" className="v6-photo" onClick={() => setZoom(imageUrl("garden"))} aria-label="Enlarge photo of Divya">
-              <img src={imageUrl("garden")} alt="Divya, conscious parenting coach" loading="lazy" style={{ objectPosition: "45% 72%" }} />
+            <button type="button" className="v6-photo" onClick={() => setZoom(imageUrl("divya-portrait"))} aria-label="Enlarge photo of Divya">
+              <img src={imageUrl("divya-portrait")} alt="Divya, conscious parenting coach" loading="lazy" style={{ objectPosition: "50% 22%" }} />
             </button>
             <div>
               <p className="v6-mark v6-on-dark" data-reveal>{home.aboutSplit.mark}</p>
               <h2 id="v6-about" className="v6-opener" data-reveal>{home.aboutSplit.opener}</h2>
-              <p data-reveal>{home.aboutSplit.paras[0]}</p>
-              <p data-reveal>{home.aboutSplit.paras[1]}</p>
+              {home.aboutSplit.paras.map((p) => <p key={p.slice(0, 20)} data-reveal>{p}</p>)}
               <p className="v6-belief v6-on-dark" data-reveal>{home.aboutSplit.belief}</p>
               <p data-reveal>{home.aboutSplit.afterBelief}</p>
               <a href={versionPath(base, "/about")} className="v6-btn v6-btn-light" style={{ marginTop: 24 }} data-reveal>{home.aboutSplit.cta}</a>

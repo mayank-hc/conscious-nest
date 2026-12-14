@@ -5,6 +5,7 @@ import type { VersionId } from "@/versions/shell";
 
 export function V3Home({ version = "v3" }: { version?: VersionId }) {
   const base = `/${version}`;
+  const heroPhoto = imageUrl("divya-portrait");
   const revealRef = useReveal();
   const { setZoom, lightbox } = useLightbox();
   return (
@@ -22,8 +23,8 @@ export function V3Home({ version = "v3" }: { version?: VersionId }) {
               <a href="#book" className="v3-btn v3-btn-line">Book a free discovery call</a>
             </div>
           </div>
-          <button type="button" className="v3-hero-media" onClick={() => setZoom(imageUrl("close"))} aria-label="Enlarge photo: quiet moment by the sea">
-            <img src={imageUrl("close")} alt="" fetchPriority="high" style={{ objectPosition: "58% 32%" }} />
+          <button type="button" className="v3-hero-media" onClick={() => setZoom(heroPhoto)} aria-label="Enlarge portrait of Divya">
+            <img src={heroPhoto} alt="Divya, conscious parenting coach" width={1718} height={2576} fetchPriority="high" style={{ objectPosition: "58% 32%" }} />
           </button>
           <ul className="v3-trust">
             {home.trust.map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}

@@ -58,3 +58,5 @@ Common findings:
 - V2 enquiries compose a local email draft and explicitly state that the visitor must send it; never imply a message was delivered without a delivery service.
 - Memoize the v2 static markup host so React state updates do not replace DOM nodes containing contact portals; otherwise mounted form controls disappear.
 - Keep the homepage floating header in sticky flow with a matching negative margin so the hero image starts at the top without a white navigation strip.
+- Keep preview design-direction refinements scoped to `.pv-v3`, `.pv-v4`, `.pv-v5` and `.pv-v6` in their active `public/versions` stylesheets; this isolates editorial, statement, organic and studio layouts from V1/V2 and each other.
+- Clickable preview hero photos use the same local URL for display and enlargement; this prevents the enlarged photo drifting from the visible one.

@@ -19,7 +19,7 @@ export function V5Services({ version = "v5" }: { version?: VersionId }) {
             </div>
           </div>
           <div className="v5-hero-photo" aria-hidden="true">
-            <img src={imageUrl(services.hero.image)} alt="" fetchPriority="high" style={{ objectPosition: "45% 72%" }} />
+            <img src={imageUrl(services.hero.image)} alt="" fetchPriority="high" style={{ objectPosition: "50% 22%" }} />
           </div>
         </section>
 

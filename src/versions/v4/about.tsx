@@ -83,7 +83,7 @@ export function V4About({ version = "v4" }: { version?: VersionId }) {
               <p className="v4-belief">{about.workingMother.pull}</p>
             </div>
             <button type="button" className="v4-story-photo" onClick={() => setZoom(imageUrl(about.workingMother.image))} aria-label={`Enlarge photo: ${about.workingMother.imageAlt}`}>
-              <img src={imageUrl(about.workingMother.image)} alt={about.workingMother.imageAlt} loading="lazy" style={{ objectPosition: "45% 72%" }} />
+              <img src={imageUrl(about.workingMother.image)} alt={about.workingMother.imageAlt} loading="lazy" style={{ objectPosition: "50% 22%" }} />
             </button>
           </div>
         </section>

@@ -85,7 +85,7 @@ export function V5About({ version = "v5" }: { version?: VersionId }) {
               <p className="v5-belief">{about.workingMother.pull}</p>
             </div>
             <button type="button" className="v5-arch" onClick={() => setZoom(imageUrl(about.workingMother.image))} aria-label={`Enlarge photo: ${about.workingMother.imageAlt}`}>
-              <img src={imageUrl(about.workingMother.image)} alt={about.workingMother.imageAlt} loading="lazy" style={{ objectPosition: "45% 72%" }} />
+              <img src={imageUrl(about.workingMother.image)} alt={about.workingMother.imageAlt} loading="lazy" style={{ objectPosition: "50% 22%" }} />
             </button>
           </div>
         </section>

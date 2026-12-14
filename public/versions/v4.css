@@ -207,3 +207,57 @@
   .v4-main section { padding: 60px 20px; }
   .v4-reminder > div { padding: 26px 22px; }
 }
+
+/* Option B: version-isolated design direction. */
+.pv-v4 { --preview-rule: color-mix(in oklab, var(--primary) 18%, transparent); --preview-shadow: 0 24px 56px -36px color-mix(in oklab, var(--foreground) 42%, transparent); }
+.pv-v4 .v4-main :is(h1,h2,h3) { text-wrap: balance; }
+.pv-v4 .v4-main h1 { font-size: clamp(2.6rem, 4.8vw, 4.5rem); line-height: 1.05; }
+.pv-v4 .v4-main h2 { font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.14; }
+.pv-v4 .v4-main :is(p,li) { overflow-wrap: break-word; }
+.pv-v4 .v4-main :is([class*="split"],[class*="mirror"],[class*="rail"],[class*="call"],[class*="reminder"],[class*="hero"]) > * { min-width: 0; }
+.pv-v4 .v4-main [id] { scroll-margin-top: 110px; }
+.pv-v4 .v4-main :is(.v4-btn) { max-width: 100%; gap: 8px; text-align: center; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+.pv-v4 .v4-main .v4-btn:hover { transform: translateY(-2px); box-shadow: var(--preview-shadow); }
+.pv-v4 .v4-main :is(.v4-struggle,.v4-card,.v4-belief,.v4-fact,.v4-step,.v4-foryou-item,.v4-mosaic-item,.v4-sign,.v4-quote) { transition: transform .3s ease, box-shadow .3s ease; }
+.pv-v4 .v4-main :is(.v4-struggle,.v4-card,.v4-belief,.v4-fact,.v4-step,.v4-foryou-item,.v4-mosaic-item,.v4-sign,.v4-quote):hover { transform: translateY(-4px); box-shadow: var(--preview-shadow); }
+.pv-v4 .v4-main .v4-quote { position: relative; margin-top: 0; padding: 48px 30px 30px; }
+.pv-v4 .v4-quote::before { content: "“"; position: absolute; top: 8px; left: 28px; font: 4rem/1 var(--serif); color: var(--secondary); }
+.pv-v4 .v4-quote blockquote { font-size: 1.22rem; line-height: 1.55; }
+.pv-v4 .v4-quote figcaption { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--preview-rule); }
+.pv-v4 .v4-main .v4-book { border: 1px solid var(--preview-rule); box-shadow: var(--preview-shadow); }
+.pv-v4 .v4-main :is(.v4-reach li,.v4-foryou-item) { transition: background .25s ease, transform .25s ease; }
+.pv-v4 .v4-main .v4-reach li:hover { background: color-mix(in oklab, var(--secondary) 20%, transparent); }
+@media(max-width:640px) {
+ .pv-v4 .v4-main h1 { font-size: 2.6rem; }
+ .pv-v4 .v4-main h2 { font-size: 2rem; }
+ .pv-v4 .v4-main .v4-quote { padding: 46px 24px 24px; }
+ .pv-v4 .v4-main .v4-quotes > * { grid-column: auto; grid-row: auto; width: 100%; margin: 0; }
+}
+
+.pv-v4 .pv-header { border-bottom: 2px solid var(--primary); }
+.pv-v4 .v4-main .v4-hero { background-color: var(--deep); }
+.pv-v4 .v4-main .v4-sanctuary-hero { position: relative; isolation: isolate; min-height: 700px; padding-right: 44% !important; }
+.pv-v4 .v4-hero-image { position: absolute; right: 0; top: 0; width: 42%; height: 100%; object-fit: cover; object-position: 50% 20%; z-index: -1; }
+.pv-v4 .v4-sanctuary-hero::after { content: ""; position: absolute; right: 36%; top: 0; width: 12%; height: 100%; background: linear-gradient(90deg,var(--deep),transparent); z-index: -1; }
+.pv-v4 .v4-main .v4-kicker { color: var(--secondary); }
+.pv-v4 .v4-main :is(.v4-center-title,.v4-mark) { text-align: center; }
+.pv-v4 .v4-main .v4-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.pv-v4 .v4-cards > .v4-card:last-child { grid-column: 1/-1; width: min(680px,100%); margin-inline: auto; }
+.pv-v4 .v4-main .v4-quotes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.pv-v4 .v4-main .v4-quote { background: var(--deep); color: var(--deep-foreground); border: 0; border-radius: 12px; }
+.pv-v4 .v4-quote :is(cite,cite span) { color: var(--deep-foreground); }
+.pv-v4 .v4-quote figcaption { border-color: color-mix(in oklab,var(--deep-foreground) 25%,transparent); }
+.pv-v4 .v4-quotes > :last-child:nth-child(odd) { grid-column: 1/-1; width: min(880px,100%); margin-inline: auto; background: var(--primary); }
+.pv-v4 .v4-main :is(.v4-card,.v4-step,.v4-belief) { border-radius: 12px; border-top-width: 3px; }
+.pv-v4 .v4-num { min-width: 42px; font-size: 2.5rem; line-height: 1; }
+.pv-v4 .v4-main .v4-contact-hero { min-height: 400px; }
+.pv-v4 .v4-main .v4-story-photo img { border-radius: 12px; }
+@media(max-width:980px) {
+ .pv-v4 .v4-main .v4-sanctuary-hero { min-height: 620px; }
+}
+@media(max-width:640px) {
+ .pv-v4 .v4-main .v4-sanctuary-hero { padding: 56px 20px 0 !important; min-height: 0; }
+ .pv-v4 .v4-hero-image { position: relative; width: calc(100% + 40px); max-width: none; height: 400px; margin-top: 36px; order: 10; z-index: 0; }
+ .pv-v4 .v4-sanctuary-hero::after { display: none; }
+ .pv-v4 .v4-main :is(.v4-cards,.v4-quotes) { grid-template-columns: 1fr; }
+}

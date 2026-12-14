@@ -13,7 +13,8 @@ export function V4Home({ version = "v4" }: { version?: VersionId }) {
         {lightbox}
 
         {/* Full-bleed photo hero with centered text. */}
-        <section className="v4-hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(15,60,62,.55), rgba(15,60,62,.8)), url(${imageUrl("close")})` }}>
+        <section className="v4-hero v4-sanctuary-hero">
+          <img className="v4-hero-image" src={imageUrl("divya-portrait")} alt="Divya, conscious parenting coach" width={1718} height={2576} fetchPriority="high" />
           <p className="v4-kicker" data-reveal>{home.hero.kicker}</p>
           <h1 data-reveal>{home.hero.title}</h1>
           <p className="v4-hero-sub" data-reveal>{home.hero.sub}</p>
@@ -166,8 +167,8 @@ export function V4Home({ version = "v4" }: { version?: VersionId }) {
 
         <section className="v4-sec v4-teal" id="about" aria-labelledby="v4-about">
           <div className="v4-wrap v4-about">
-            <button type="button" className="v4-portrait" onClick={() => setZoom(imageUrl("garden"))} aria-label="Enlarge photo of Divya">
-              <img src={imageUrl("garden")} alt="Divya, conscious parenting coach" loading="lazy" style={{ objectPosition: "45% 72%" }} />
+            <button type="button" className="v4-portrait" onClick={() => setZoom(imageUrl("divya-portrait"))} aria-label="Enlarge photo of Divya">
+              <img src={imageUrl("divya-portrait")} alt="Divya, conscious parenting coach" loading="lazy" style={{ objectPosition: "50% 22%" }} />
             </button>
             <div>
               <p className="v4-mark v4-on-dark">{home.aboutSplit.mark}</p>

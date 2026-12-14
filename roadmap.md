@@ -24,3 +24,10 @@
 - [x] Contact form validates name/email inline, composes the email draft honestly (no database); fields ready for a future GoHighLevel form connection.
 - [x] Per-page SEO titles, descriptions and social-share previews on all four v3 pages.
 - [x] Run lint, tests and a full production build; verify routes are generated.
+
+# Option B — four distinct preview directions
+
+- [x] Establish a first distinct V3 editorial, V4 sanctuary, V5 organic and V6 studio pass across all 16 pages.
+- [x] Check all 16 pages for visible titles, loading and overflow at desktop and phone sizes; check homepage testimonials, menus and available hero lightboxes.
+- [x] Pause for the requested credit/progress review before a further refinement round.
+- [ ] Full section-by-section visual refinement of the 12 inner pages — waiting for budget checkpoint approval.

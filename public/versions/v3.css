@@ -245,3 +245,61 @@
 .v3-main .v3-quote { padding: 54px 36px 30px; }
 .v3-main .v3-about .v3-belief { padding: 18px 22px; }
 @media (max-width: 640px) { .v3-main .v3-quote { padding: 48px 24px 24px; } }
+
+/* Option B: version-isolated design direction. */
+.pv-v3 { --preview-rule: color-mix(in oklab, var(--primary) 18%, transparent); --preview-shadow: 0 24px 56px -36px color-mix(in oklab, var(--foreground) 42%, transparent); }
+.pv-v3 .v3-main :is(h1,h2,h3) { text-wrap: balance; }
+.pv-v3 .v3-main h1 { font-size: clamp(2.6rem, 4.8vw, 4.5rem); line-height: 1.05; }
+.pv-v3 .v3-main h2 { font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.14; }
+.pv-v3 .v3-main :is(p,li) { overflow-wrap: break-word; }
+.pv-v3 .v3-main :is([class*="split"],[class*="mirror"],[class*="rail"],[class*="call"],[class*="reminder"],[class*="hero"]) > * { min-width: 0; }
+.pv-v3 .v3-main [id] { scroll-margin-top: 110px; }
+.pv-v3 .v3-main :is(.v3-btn) { max-width: 100%; gap: 8px; text-align: center; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+.pv-v3 .v3-main .v3-btn:hover { transform: translateY(-2px); box-shadow: var(--preview-shadow); }
+.pv-v3 .v3-main :is(.v3-struggle,.v3-card,.v3-belief,.v3-fact,.v3-step,.v3-foryou-item,.v3-mosaic-item,.v3-sign,.v3-quote) { transition: transform .3s ease, box-shadow .3s ease; }
+.pv-v3 .v3-main :is(.v3-struggle,.v3-card,.v3-belief,.v3-fact,.v3-step,.v3-foryou-item,.v3-mosaic-item,.v3-sign,.v3-quote):hover { transform: translateY(-4px); box-shadow: var(--preview-shadow); }
+.pv-v3 .v3-main .v3-quote { position: relative; margin-top: 0; padding: 48px 30px 30px; }
+.pv-v3 .v3-quote::before { content: "“"; position: absolute; top: 8px; left: 28px; font: 4rem/1 var(--serif); color: var(--secondary); }
+.pv-v3 .v3-quote blockquote { font-size: 1.22rem; line-height: 1.55; }
+.pv-v3 .v3-quote figcaption { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--preview-rule); }
+.pv-v3 .v3-main .v3-book { border: 1px solid var(--preview-rule); box-shadow: var(--preview-shadow); }
+.pv-v3 .v3-main :is(.v3-reach li,.v3-foryou-item) { transition: background .25s ease, transform .25s ease; }
+.pv-v3 .v3-main .v3-reach li:hover { background: color-mix(in oklab, var(--secondary) 20%, transparent); }
+@media(max-width:640px) {
+ .pv-v3 .v3-main h1 { font-size: 2.6rem; }
+ .pv-v3 .v3-main h2 { font-size: 2rem; }
+ .pv-v3 .v3-main .v3-quote { padding: 46px 24px 24px; }
+ .pv-v3 .v3-main .v3-quotes > * { grid-column: auto; grid-row: auto; width: 100%; margin: 0; }
+}
+
+.pv-v3 .pv-header { background: var(--background); }
+.pv-v3 .v3-main { background: var(--background); }
+.pv-v3 .v3-main :is(.v3-center-title,.v3-mark,.v3-reg-sub,.v3-quotes-lead,.v3-tiles-label) { text-align: left; }
+.pv-v3 .v3-main > section > :is(.v3-center-title,.v3-mark,.v3-quotes-lead) { max-width: 1112px; }
+.pv-v3 .v3-main .v3-hero { grid-template-columns: 1.2fr .8fr; gap: 36px 64px; padding-block: 80px !important; }
+.pv-v3 .v3-hero-media { height: 520px; border-radius: 2px; padding: 12px; border: 1px solid var(--preview-rule); background: var(--card); }
+.pv-v3 .v3-hero-media img { height: 100%; border-radius: 1px; object-position: 50% 22%; }
+.pv-v3 .v3-main .v3-btn { border-radius: 8px; }
+.pv-v3 .v3-main .v3-sec { border-top: 1px solid var(--preview-rule); }
+.pv-v3 .v3-main .v3-struggles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 36px; }
+.pv-v3 .v3-struggles .v3-struggle { background: transparent; border: 0; border-bottom: 1px solid var(--preview-rule); border-radius: 0; padding: 30px 0; }
+.pv-v3 .v3-struggles > :last-child:nth-child(odd) { grid-column: 1/-1; width: min(720px,100%); margin-inline: auto; }
+.pv-v3 .v3-main .v3-quotes { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 1112px; gap: 28px; }
+.pv-v3 .v3-main .v3-quote { border-radius: 2px; border: 1px solid var(--preview-rule); background: var(--card); box-shadow: none; }
+.pv-v3 .v3-quotes > :last-child:nth-child(odd) { grid-column: 1/-1; width: min(840px,100%); margin-inline: auto; }
+.pv-v3 .v3-main :is(.v3-photo,.v3-portrait,.v3-photo img,.v3-portrait img,.v3-form-card,.v3-book) { border-radius: 4px; }
+.pv-v3 .v3-main .v3-contact-hero { text-align: left; max-width: 1160px; }
+.pv-v3 .v3-contact-hero .v3-contact-lead { margin-inline: 0; }
+.pv-v3 .v3-main .v3-beliefs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.pv-v3 .v3-main .v3-belief { border-radius: 4px; }
+.pv-v3 .v3-main .v3-closing h2 { text-align: center; }
+@media(max-width:980px) {
+ .pv-v3 .v3-main .v3-hero { grid-template-columns: 1fr; padding-block: 48px !important; }
+ .pv-v3 .v3-hero-media { grid-row: auto; height: 420px; max-width: 520px; margin-inline: auto; }
+}
+@media(max-width:640px) {
+ .pv-v3 .v3-main :is(.v3-struggles,.v3-quotes,.v3-beliefs) { grid-template-columns: 1fr; }
+ .pv-v3 .v3-hero-media { height: 390px; }
+}
+
+.pv-v3 .v3-hero h1 { max-width: 18ch; }

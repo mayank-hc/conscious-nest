@@ -91,7 +91,7 @@ export function V6About({ version = "v6" }: { version?: VersionId }) {
               <p className="v6-belief">{about.workingMother.pull}</p>
               <div className="v6-media-stack">
                 <button type="button" onClick={() => setZoom(imageUrl(about.workingMother.image))} aria-label={`Enlarge photo: ${about.workingMother.imageAlt}`}>
-                  <img src={imageUrl(about.workingMother.image)} alt="" loading="lazy" style={{ objectPosition: "45% 72%" }} />
+                  <img src={imageUrl(about.workingMother.image)} alt="" loading="lazy" style={{ objectPosition: "50% 22%" }} />
                 </button>
               </div>
             </div>
