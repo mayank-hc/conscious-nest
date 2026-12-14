@@ -325,3 +325,42 @@
   .v2-site .v2-header { padding-inline: 10px; }
   .v2-site .v2-nav-inner { padding: 6px 6px 6px 16px; }
 }
+
+/* ===== Testimonial author avatars & mobile responsiveness (Android / iOS) ===== */
+.v2-site { overflow-x: clip; }
+.v2-site .quote-author { display: flex; align-items: center; gap: 14px; }
+.v2-site .quote-avatar {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid color-mix(in oklab, var(--teal) 24%, transparent);
+  box-shadow: 0 8px 20px -10px var(--v2-shadow-ink);
+}
+@media (max-width: 768px) {
+  .v2-site section { padding-inline: 20px; }
+  .v2-site .hero { padding: 140px 20px 64px; min-height: 0; }
+  .v2-site .hero h1 { font-size: clamp(2rem, 7.5vw, 2.75rem); line-height: 1.12; }
+  .v2-site .hero .sub { font-size: 1rem; line-height: 1.6; }
+  .v2-site .actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .v2-site .actions .btn { width: 100%; min-height: 46px; justify-content: center; }
+  .v2-site .intro,
+  .v2-site .about,
+  .v2-site .compare,
+  .v2-site .cards,
+  .v2-site .tiles,
+  .v2-site .steps,
+  .v2-site .reminder,
+  .v2-site .row2 { grid-template-columns: 1fr; }
+  .v2-site .quote { padding: 26px 20px; }
+  .v2-site .quote-avatar { width: 48px; height: 48px; }
+  .v2-site .pull { padding: 32px 22px; }
+  .v2-site .book-card { padding: 32px 22px; }
+}
+@media (max-width: 480px) {
+  .v2-site .hero { padding: 128px 16px 52px; }
+  .v2-site section { padding-inline: 16px; }
+  .v2-site .quote-author { gap: 12px; }
+}
