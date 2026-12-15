@@ -7,13 +7,25 @@
   background-image: url('/f1/images/divya-smile.webp'), var(--photo-divya), var(--ph-soft);
   background-position: 50% 37%; background-size: cover;
 }
-.f1-site.f1-about .page-hero .hero-photo {
-  background-image: url('/f1/images/divya-coach.webp'), url('/f1/images/divya-welcome.webp'), var(--ph-soft);
-  background-position: 50% 32%; background-size: cover;
+.f1-site.f1-about .f1-why-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
 }
-.f1-site.f1-about .ph-close {
+.f1-site.f1-about .f1-why-story > * { min-width: 0; }
+.f1-site.f1-about .f1-why-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--v2-curve, 20px);
   background-image: url('/f1/images/divya-with-child.webp'), url('/v2/images/close.jpg'), var(--ph-sea);
-  background-position: 50% 55%; background-size: cover;
+  background-position: 50% 55%;
+  background-size: cover;
+}
+@media (max-width: 980px) {
+  .f1-site.f1-about .f1-why-story { grid-template-columns: minmax(0, 1fr); }
+  .f1-site.f1-about .f1-why-story .prose { max-width: none; }
+  .f1-site.f1-about .f1-why-photo { max-width: 420px; margin-inline: auto; }
 }
 .f1-site.f1-about .ph-garden {
   background-image: url('/f1/images/divya-reading.webp'), url('/v2/images/garden.jpg'), var(--ph-soft);
