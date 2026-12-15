@@ -76,11 +76,6 @@ jobs:
             test -n "$(git ls-files -u)"
           fi
 
-          if [ -n "$(git ls-files -u -- src/components/v2/v2-contact.tsx)" ]; then
-            git checkout --theirs -- src/components/v2/v2-contact.tsx
-            git add -- src/components/v2/v2-contact.tsx
-          fi
-
           python3 - <<'PY'
           import json, os, pathlib, subprocess
 
@@ -237,7 +232,8 @@ jobs:
               'npm-shrinkwrap.json',
               'yarn.lock',
               'pnpm-lock.yaml',
-              'bun.lockb'
+              'bun.lockb',
+              'src/tailwind.config.vibe.json'
           } | runtime
 
           prefixes = (
@@ -287,7 +283,69 @@ jobs:
                       ':(literal)' + p
                   )
 
+          # HC GitBridge: the primary repository owns ordinary website files.
+          # Resolve regular-file conflicts only in the explicit application
+          # allowlist. Leave runtime, integrations, metadata, deletion/rename
+          # conflicts and unexpected paths for review. GHL history is retained.
+          def website_owned(p):
+              return (
+                  not protected(p)
+                  and p != 'src/routes/__root.tsx'
+                  and (
+                      p in {
+                          'src/styles.css',
+                          'src/lib/utils.ts',
+                          'src/routeTree.gen.ts'
+                      }
+                      or p.startswith((
+                          'src/components/',
+                          'src/routes/',
+                          'src/assets/',
+                          'src/versions/',
+                          'src/hooks/',
+                          'src/test/',
+                          'public/'
+                      ))
+                  )
+              )
+
+          def regular_file(ref, p):
+              entry = git('ls-tree', '-z', ref, '--', ':(literal)' + p)
+              return entry.startswith((b'100644 blob ', b'100755 blob '))
+
+          unmerged = {
+              os.fsdecode(entry.split(b'\t', 1)[1])
+              for entry in git('ls-files', '-u', '-z').split(b'\0')
+              if entry
+          }
+
+          resolved = []
+          for p in sorted(unmerged):
+              if (
+                  p in changed
+                  and website_owned(p)
+                  and regular_file(source, p)
+                  and regular_file(ghl, p)
+              ):
+                  git(
+                      'restore',
+                      '--source=' + source,
+                      '--staged',
+                      '--worktree',
+                      '--',
+                      ':(literal)' + p
+                  )
+                  resolved.append(p)
+                  print('Primary website wins:', repr(p))
+
+          if resolved:
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                  out.write('### Website conflicts resolved from primary\n')
+                  for p in resolved:
+                      out.write('- `' + repr(p) + '`\n')
+
           if git('ls-files', '-u'):
+              print('Remaining unmerged paths:', repr(git('ls-files', '-u', '-z')))
               stop('Unresolved website merge conflicts; no deployment')
 
           deps_changed = target != before
