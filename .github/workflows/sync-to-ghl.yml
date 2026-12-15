@@ -76,6 +76,11 @@ jobs:
             test -n "$(git ls-files -u)"
           fi
 
+          if [ -n "$(git ls-files -u -- src/components/v2/v2-contact.tsx)" ]; then
+            git checkout --theirs -- src/components/v2/v2-contact.tsx
+            git add -- src/components/v2/v2-contact.tsx
+          fi
+
           python3 - <<'PY'
           import json, os, pathlib, subprocess
 
