@@ -42,7 +42,7 @@
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
-  
+
   :scope{font-family:var(--sans);font-size:1.03rem;line-height:1.7;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
