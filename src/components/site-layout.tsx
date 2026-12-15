@@ -16,9 +16,9 @@ export function BookButton({ label = "Book a free discovery call", tone = "prima
     ? "bg-primary text-primary-foreground hover:bg-primary-hover"
     : "bg-background text-primary hover:bg-secondary";
   return (
-    <Link to="/contact" className={`group inline-flex items-center justify-center gap-2 rounded-lg px-7 py-4 text-[15px] font-semibold shadow-lg transition-all duration-300 hover:-translate-y-0.5 ${cls}`}>
+    <Link to="/contact" className={`group inline-flex max-w-full items-center justify-center gap-2 rounded-lg px-7 py-4 text-center text-[15px] font-semibold shadow-lg transition-all duration-300 hover:-translate-y-0.5 ${cls}`}>
       {label}
-      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+      <ArrowRight className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
     </Link>
   );
 }
@@ -37,7 +37,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-lg">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
         <Logo />
-        <nav className="hidden items-center gap-9 text-[15px] font-medium md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-9 text-[15px] font-medium lg:flex" aria-label="Main navigation">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className="relative py-2 text-foreground transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-primary hover:after:scale-x-100" activeProps={{ className: "text-primary after:scale-x-100" }}>
               {n.label}
@@ -48,13 +48,13 @@ export function SiteHeader() {
           <Link to="/contact" className="hidden rounded-lg bg-primary px-5 py-3 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover sm:inline-flex">
             Book a call
           </Link>
-          <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="rounded-lg p-2 text-primary transition-colors hover:bg-muted md:hidden">
+          <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex size-11 items-center justify-center rounded-lg text-primary transition-colors hover:bg-muted lg:hidden">
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-border bg-background px-5 py-4 md:hidden" aria-label="Mobile navigation">
+        <nav className="border-t border-border bg-background px-5 py-4 lg:hidden" aria-label="Mobile navigation">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block border-b border-border/60 py-3 text-base font-medium last:border-0">
               {n.label}

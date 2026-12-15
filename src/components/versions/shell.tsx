@@ -201,7 +201,7 @@ export function useLightbox() {
 
 export function versionHead(version: VersionId, _suffix: string, title: string, description: string, ogDescription?: string) {
   const links = [
-    { rel: "stylesheet", href: "/versions/base.css" },
+    { rel: "stylesheet", href: "/versions/base.css?v=2" },
     { rel: "stylesheet", href: `/versions/${version}.css` },
   ];
   return {

@@ -411,3 +411,68 @@
   .v2-site section { padding-inline: 8px; }
   .v2-site .quote-author { gap: 12px; }
 }
+
+/* Mobile layout audit: preserve desktop composition and keep content in flow. */
+@media (max-width: 980px) {
+  .v2-site .v2-header .v2-mobile-nav {
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .v2-site .v2-menu-toggle { width: 44px; height: 44px; }
+  .v2-site .v2-nav-book { min-height: 44px; }
+  .v2-site .intro > *, .v2-site .about > *, .v2-site .battle > *,
+  .v2-site .split > *, .v2-site .who-grid > *, .v2-site .call-intro > *,
+  .v2-site .page-hero .wrap > *, .v2-site .imagine > *,
+  .v2-site .options > *, .v2-site .reminder > *, .v2-site .coaching > * {
+    min-width: 0;
+  }
+}
+@media (max-width: 768px) {
+  .v2-site .wrap { padding-inline: clamp(16px, 5vw, 28px); }
+  .v2-site .hero > div { width: 100%; min-width: 0; }
+  .v2-site .hero .actions .btn { white-space: normal; }
+  .v2-site main :is(h1,h2,h3,h4,p,li,cite,a) { overflow-wrap: anywhere; }
+  .v2-site main .btn { max-width: 100%; white-space: normal; }
+  .v2-site main .btn::after { flex-shrink: 0; }
+  .v2-site .intro > .collage { height: auto; grid-template-rows: auto auto; }
+  .v2-site .page-hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .v2-site :is(.page-hero .arch,.portrait,.call-photo) { margin-inline: auto; width: 100%; }
+  .v2-site .cards { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .v2-site .cards-tail { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  .v2-site .quotes { grid-template-columns: minmax(0, 1fr); }
+  .v2-site .quotes .quote:nth-child(3) { grid-column: auto; grid-row: auto; width: 100%; }
+  .v2-site .quote-author cite, .v2-site .bt { min-width: 0; }
+  .v2-site .v2-footer nav { flex-wrap: wrap; justify-content: center; }
+  .v2-site .v2-footer-top > * { max-width: 100%; }
+  .v2-site .v2-footer-email { overflow-wrap: anywhere; justify-content: center; }
+  .v2-site .v2-footer-email svg { flex-shrink: 0; }
+  .v2-site .option { min-width: 0; padding-inline: clamp(12px, 4vw, 22px); }
+  .v2-site #v2-form-host, .v2-site #v2-form-host > div,
+  .v2-site #v2-form-host iframe { min-width: 0; max-width: 100%; }
+  .v2-site .field :is(input,textarea,select) { font-size: 16px; max-width: 100%; }
+  .v2-site .reach li { min-width: 0; overflow-wrap: anywhere; }
+  .v2-site .reach li svg { flex-shrink: 0; }
+  .v2-site #book, .v2-site #message { scroll-margin-top: 96px; }
+}
+@media (max-width: 560px) {
+  .v2-site .v2-nav-inner { gap: 6px; padding-inline: 12px 6px; }
+  .v2-site .v2-nav-inner .v2-brand { flex: 0 1 auto; min-width: 0; }
+  .v2-site .v2-nav-inner .cn-brand-logo.cn-brand-logo {
+    width: clamp(110px, 36vw, 168px);
+    max-width: 100%;
+  }
+  .v2-site .v2-nav-book { flex: 0 0 auto; padding-inline: 10px; font-size: 12px; }
+  .v2-site .v2-nav-book svg { display: none; }
+  .v2-site .v2-header-home ~ div .hero { padding-top: 128px; }
+  .v2-site .hero .kicker { line-height: 1.5; }
+  .v2-site .v2-footer nav { gap: 8px 16px; }
+  .v2-site .v2-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 768px) and (hover: none) {
+  .v2-site .rv { opacity: 1; transform: none; }
+  .v2-site :is(.img:not(.hero-photo),.card,.tile,.quote,.belief,.step,.fact):hover { transform: none; }
+  .v2-site .blueprint-card:hover, .v2-site .blueprint-card:hover .img,
+  .v2-site .checks li:hover, .v2-site .reframe:hover { transform: none; }
+}

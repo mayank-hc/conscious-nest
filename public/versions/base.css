@@ -121,3 +121,65 @@
  .pv-site main :is(.v3-compare,.v4-table,.v5-columns,.v6-ledger) > div { display:block; grid-row:auto; padding:24px; }
  .pv-site main :is(.v3-compare,.v4-table,.v5-columns,.v6-ledger) ul { display:block; }
 }
+
+/* Shared mobile refinements for the four alternate design previews. */
+@media (max-width: 1060px) {
+  .pv-site .pv-header .pv-mobile.open {
+    max-height: calc(100vh - 160px);
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pv-site .pv-header .pv-burger { flex-shrink: 0; }
+}
+@media (max-width: 768px) {
+  .pv-site main :is(h1,h2,h3,h4,p,li,cite,a) { overflow-wrap: anywhere; }
+  .pv-site main :is(.v3-btn,.v4-btn,.v5-btn,.v6-btn) {
+    max-width: 100%;
+    white-space: normal;
+    padding-inline: 18px;
+  }
+  .pv-site main :is(.v3-btn,.v4-btn,.v5-btn,.v6-btn) svg { flex-shrink: 0; }
+  .pv-site main :is(.pv-field,.pv-row2,.pv-field fieldset) { min-width: 0; }
+  .pv-site main .pv-field :is(input:not([type="radio"]):not([type="checkbox"]),textarea,select) {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .pv-site main .pv-chips label { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .pv-site main .pv-chips input { flex: 0 0 auto; }
+  .pv-site .pv-footer-inner > * { min-width: 0; max-width: 100%; }
+  .pv-site .pv-footer-email { overflow-wrap: anywhere; }
+  .pv-site main #book, .pv-site main #message { scroll-margin-top: 144px; }
+}
+@media (max-width: 640px) {
+  .pv-site main .pv-row2 { grid-template-columns: minmax(0, 1fr); }
+  .pv-site main :is(.v3-form-card,.v4-form-card,.v5-form-card,.v6-form-card) {
+    padding-inline: clamp(16px, 5vw, 28px);
+    min-width: 0;
+  }
+  .pv-site.pv-v4 .v4-main .v4-hero-image {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(240px, 82vw, 400px);
+    margin-inline: 0;
+  }
+  .pv-site .pv-foot-links { gap: 8px 16px; }
+  .pv-site .pv-foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 560px) {
+  .pv-site .pv-header-inner { gap: 6px 12px; padding-inline: 12px; }
+  .pv-site .pv-header .pv-version-picker { gap: 2px; flex-wrap: wrap; }
+  .pv-site .pv-header .pv-version-picker a {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    display: grid;
+    place-items: center;
+    padding-inline: 6px;
+  }
+  .pv-site .pv-header .pv-logo { min-width: 0; max-width: calc(100% - 56px); }
+}
+@media (max-width: 768px) and (hover: none) {
+  .pv-site .rv { opacity: 1; transform: none; }
+}

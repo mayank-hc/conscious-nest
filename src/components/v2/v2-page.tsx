@@ -8,7 +8,7 @@ export const v2Links: LinkHTMLAttributes<HTMLLinkElement>[] = [
   { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
   { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" },
   { rel: "stylesheet", href: "/v2/css/site.css" },
-  { rel: "stylesheet", href: "/v2/css/polish.css?v=2" },
+  { rel: "stylesheet", href: "/v2/css/polish.css?v=3" },
 ];
 
 export function v2Head(title: string, description: string) {
