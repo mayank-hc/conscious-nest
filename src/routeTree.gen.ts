@@ -14,6 +14,11 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProgramsRouteImport } from './routes/programs'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as F1IndexRouteImport } from './routes/F1/index'
+import { Route as F1AboutRouteImport } from './routes/F1/about'
+import { Route as F1ContactRouteImport } from './routes/F1/contact'
+import { Route as F1ServicesRouteImport } from './routes/F1/services'
+
 import { Route as V1IndexRouteImport } from './routes/v1/index'
 import { Route as V1AboutRouteImport } from './routes/v1/about'
 import { Route as V1ContactRouteImport } from './routes/v1/contact'
@@ -62,6 +67,26 @@ const ProgramsRoute = ProgramsRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const F1IndexRoute = F1IndexRouteImport.update({
+  id: '/F1/',
+  path: '/F1/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const F1AboutRoute = F1AboutRouteImport.update({
+  id: '/F1/about',
+  path: '/F1/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const F1ContactRoute = F1ContactRouteImport.update({
+  id: '/F1/contact',
+  path: '/F1/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const F1ServicesRoute = F1ServicesRouteImport.update({
+  id: '/F1/services',
+  path: '/F1/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const V1IndexRoute = V1IndexRouteImport.update({
@@ -191,8 +216,11 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/programs': typeof ProgramsRoute
   '/services': typeof ServicesRoute
+  '/F1/about': typeof F1AboutRoute
   '/v1/about': typeof V1AboutRoute
+  '/F1/contact': typeof F1ContactRoute
   '/v1/contact': typeof V1ContactRoute
+  '/F1/services': typeof F1ServicesRoute
   '/v1/services': typeof V1ServicesRoute
   '/v2/about': typeof V2AboutRoute
   '/v2/contact': typeof V2ContactRoute
@@ -209,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/v6/about': typeof V6AboutRoute
   '/v6/contact': typeof V6ContactRoute
   '/v6/services': typeof V6ServicesRoute
+  '/F1/': typeof F1IndexRoute
   '/v1/': typeof V1IndexRoute
   '/v2/': typeof V2IndexRoute
   '/v3/': typeof V3IndexRoute
@@ -222,8 +251,11 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/programs': typeof ProgramsRoute
   '/services': typeof ServicesRoute
+  '/F1/about': typeof F1AboutRoute
   '/v1/about': typeof V1AboutRoute
+  '/F1/contact': typeof F1ContactRoute
   '/v1/contact': typeof V1ContactRoute
+  '/F1/services': typeof F1ServicesRoute
   '/v1/services': typeof V1ServicesRoute
   '/v2/about': typeof V2AboutRoute
   '/v2/contact': typeof V2ContactRoute
@@ -240,6 +272,7 @@ export interface FileRoutesByTo {
   '/v6/about': typeof V6AboutRoute
   '/v6/contact': typeof V6ContactRoute
   '/v6/services': typeof V6ServicesRoute
+  '/F1': typeof F1IndexRoute
   '/v1': typeof V1IndexRoute
   '/v2': typeof V2IndexRoute
   '/v3': typeof V3IndexRoute
@@ -254,8 +287,11 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/programs': typeof ProgramsRoute
   '/services': typeof ServicesRoute
+  '/F1/about': typeof F1AboutRoute
   '/v1/about': typeof V1AboutRoute
+  '/F1/contact': typeof F1ContactRoute
   '/v1/contact': typeof V1ContactRoute
+  '/F1/services': typeof F1ServicesRoute
   '/v1/services': typeof V1ServicesRoute
   '/v2/about': typeof V2AboutRoute
   '/v2/contact': typeof V2ContactRoute
@@ -272,6 +308,7 @@ export interface FileRoutesById {
   '/v6/about': typeof V6AboutRoute
   '/v6/contact': typeof V6ContactRoute
   '/v6/services': typeof V6ServicesRoute
+  '/F1/': typeof F1IndexRoute
   '/v1/': typeof V1IndexRoute
   '/v2/': typeof V2IndexRoute
   '/v3/': typeof V3IndexRoute
@@ -287,8 +324,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/programs'
     | '/services'
+    | '/F1/about'
     | '/v1/about'
+    | '/F1/contact'
     | '/v1/contact'
+    | '/F1/services'
     | '/v1/services'
     | '/v2/about'
     | '/v2/contact'
@@ -305,6 +345,7 @@ export interface FileRouteTypes {
     | '/v6/about'
     | '/v6/contact'
     | '/v6/services'
+    | '/F1/'
     | '/v1/'
     | '/v2/'
     | '/v3/'
@@ -318,8 +359,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/programs'
     | '/services'
+    | '/F1/about'
     | '/v1/about'
+    | '/F1/contact'
     | '/v1/contact'
+    | '/F1/services'
     | '/v1/services'
     | '/v2/about'
     | '/v2/contact'
@@ -336,6 +380,7 @@ export interface FileRouteTypes {
     | '/v6/about'
     | '/v6/contact'
     | '/v6/services'
+    | '/F1'
     | '/v1'
     | '/v2'
     | '/v3'
@@ -349,8 +394,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/programs'
     | '/services'
+    | '/F1/about'
     | '/v1/about'
+    | '/F1/contact'
     | '/v1/contact'
+    | '/F1/services'
     | '/v1/services'
     | '/v2/about'
     | '/v2/contact'
@@ -367,6 +415,7 @@ export interface FileRouteTypes {
     | '/v6/about'
     | '/v6/contact'
     | '/v6/services'
+    | '/F1/'
     | '/v1/'
     | '/v2/'
     | '/v3/'
@@ -381,8 +430,11 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProgramsRoute: typeof ProgramsRoute
   ServicesRoute: typeof ServicesRoute
+  F1AboutRoute: typeof F1AboutRoute
   V1AboutRoute: typeof V1AboutRoute
+  F1ContactRoute: typeof F1ContactRoute
   V1ContactRoute: typeof V1ContactRoute
+  F1ServicesRoute: typeof F1ServicesRoute
   V1ServicesRoute: typeof V1ServicesRoute
   V2AboutRoute: typeof V2AboutRoute
   V2ContactRoute: typeof V2ContactRoute
@@ -399,6 +451,7 @@ export interface RootRouteChildren {
   V6AboutRoute: typeof V6AboutRoute
   V6ContactRoute: typeof V6ContactRoute
   V6ServicesRoute: typeof V6ServicesRoute
+  F1IndexRoute: typeof F1IndexRoute
   V1IndexRoute: typeof V1IndexRoute
   V2IndexRoute: typeof V2IndexRoute
   V3IndexRoute: typeof V3IndexRoute
@@ -444,11 +497,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/F1/': {
+      id: '/F1/'
+      path: '/F1'
+      fullPath: '/F1/'
+      preLoaderRoute: typeof F1IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/v1/': {
       id: '/v1/'
       path: '/v1'
       fullPath: '/v1/'
       preLoaderRoute: typeof V1IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/F1/about': {
+      id: '/F1/about'
+      path: '/F1/about'
+      fullPath: '/F1/about'
+      preLoaderRoute: typeof F1AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/v1/about': {
@@ -458,11 +525,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof V1AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/F1/contact': {
+      id: '/F1/contact'
+      path: '/F1/contact'
+      fullPath: '/F1/contact'
+      preLoaderRoute: typeof F1ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/v1/contact': {
       id: '/v1/contact'
       path: '/v1/contact'
       fullPath: '/v1/contact'
       preLoaderRoute: typeof V1ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/F1/services': {
+      id: '/F1/services'
+      path: '/F1/services'
+      fullPath: '/F1/services'
+      preLoaderRoute: typeof F1ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/v1/services': {
@@ -621,8 +702,11 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ProgramsRoute: ProgramsRoute,
   ServicesRoute: ServicesRoute,
+  F1AboutRoute: F1AboutRoute,
   V1AboutRoute: V1AboutRoute,
+  F1ContactRoute: F1ContactRoute,
   V1ContactRoute: V1ContactRoute,
+  F1ServicesRoute: F1ServicesRoute,
   V1ServicesRoute: V1ServicesRoute,
   V2AboutRoute: V2AboutRoute,
   V2ContactRoute: V2ContactRoute,
@@ -639,6 +723,7 @@ const rootRouteChildren: RootRouteChildren = {
   V6AboutRoute: V6AboutRoute,
   V6ContactRoute: V6ContactRoute,
   V6ServicesRoute: V6ServicesRoute,
+  F1IndexRoute: F1IndexRoute,
   V1IndexRoute: V1IndexRoute,
   V2IndexRoute: V2IndexRoute,
   V3IndexRoute: V3IndexRoute,

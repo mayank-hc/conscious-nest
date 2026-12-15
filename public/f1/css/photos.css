@@ -1,0 +1,45 @@
+/* F1-only photography; original images remain fallbacks. */
+.f1-site.f1-home .coaching .img {
+  background-image: url('/f1/images/divya-coach.webp'), var(--photo-coaching), var(--ph-soft);
+  background-position: 50% 32%; background-size: cover;
+}
+.f1-site.f1-home .t1 .img {
+  background-image: url('/f1/images/divya-reflection.webp'), var(--photo-healing), var(--ph-soft);
+  background-position: 50% 47%; background-size: cover;
+}
+.f1-site.f1-home .portrait {
+  background-image: url('/f1/images/divya-smile.webp'), var(--photo-divya), var(--ph-soft);
+  background-position: 50% 37%; background-size: cover;
+}
+.f1-site.f1-about .page-hero .hero-photo {
+  background-image: url('/f1/images/divya-welcome.webp'), url('/v2/images/baby-floor.jpg'), var(--ph-soft);
+  background-position: 50% 34%; background-size: cover;
+}
+.f1-site.f1-about .ph-close {
+  background-image: url('/f1/images/divya-with-child.webp'), url('/v2/images/close.jpg'), var(--ph-sea);
+  background-position: 50% 55%; background-size: cover;
+}
+.f1-site.f1-about .ph-garden {
+  background-image: url('/f1/images/divya-reading.webp'), url('/v2/images/garden.jpg'), var(--ph-soft);
+  background-position: 50% 48%; background-size: cover;
+}
+.f1-site.f1-about .ph-walk {
+  background-image: url('/f1/images/divya-with-dog.webp'), url('/v2/images/beach-walk.jpg'), var(--ph-sea);
+  background-position: 50% 47%; background-size: cover;
+}
+.f1-site.f1-services .page-hero .hero-photo {
+  background-image: url('/f1/images/divya-calm.webp'), url('/v2/images/garden.jpg'), var(--ph-soft);
+  background-position: 50% 35% !important; background-size: cover !important;
+}
+.f1-site.f1-contact .call-photo {
+  background-image: url('/f1/images/divya-conversation.webp'), url('/v2/images/close.jpg'), var(--ph-sea);
+  background-position: 50% 34%; background-size: cover;
+}
+@media (max-width: 768px) {
+  .f1-site :is(.split .photo,.call-photo) {
+    width: 100%; max-width: 420px; min-height: 0;
+    aspect-ratio: 4 / 5; margin-inline: auto;
+  }
+  .f1-site .page-hero .arch { max-height: none; aspect-ratio: 4 / 5; }
+  .f1-site.f1-home .coaching .img { min-height: 0; aspect-ratio: 4 / 3; }
+}
