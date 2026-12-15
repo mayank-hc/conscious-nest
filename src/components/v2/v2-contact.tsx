@@ -21,7 +21,7 @@ export function V2ContactForm() {
     <div style={{ width: "100%", minHeight: "730px", borderRadius: "12px", overflow: "hidden" }}>
       <iframe
         src="https://api.leadconnectorhq.com/widget/form/q6AdaHrllkuqDZSh7pQL"
-        sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
+        sandbox="allow-scripts allow-forms allow-popups"
         style={{ width: "100%", height: "730px", border: "none", borderRadius: "12px" }}
         id="inline-q6AdaHrllkuqDZSh7pQL"
         data-layout="{'id':'INLINE'}"
