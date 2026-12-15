@@ -42,5 +42,3 @@ export function V2ContactForm() {
     </div>
   );
 }
-
-
