@@ -1,3 +1,4 @@
+import { DISCOVERY_CALL_URL } from "./booking";
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -23,13 +24,14 @@ export function F1Header() {
         <nav className="v2-desktop-nav" aria-label="Main">
           {pages.map((p) => <Link key={p.to} to={p.to} activeOptions={{ exact: true }} aria-current={pathname.toLowerCase() === p.to.toLowerCase() ? "page" : undefined}>{p.label}</Link>)}
         </nav>
-        <Button asChild className="v2-nav-book"><Link to="/F1/contact" hash="book">Book a call <ArrowRight /></Link></Button>
+        <Button asChild className="v2-nav-book"><a href={DISCOVERY_CALL_URL}>Book a call <ArrowRight /></a></Button>
         <Button className="v2-menu-toggle" variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="f1-mobile-menu" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </Button>
       </div>
       {open ? <nav id="f1-mobile-menu" className="v2-mobile-nav" aria-label="Mobile navigation">
         {pages.map((p, i) => <Link key={p.to} to={p.to} activeOptions={{ exact: true }} aria-current={pathname.toLowerCase() === p.to.toLowerCase() ? "page" : undefined} onClick={() => setOpen(false)}><span className="v2-nav-number">0{i + 1}</span>{p.label}<ArrowRight aria-hidden="true" /></Link>)}
+      <a href={DISCOVERY_CALL_URL} onClick={() => setOpen(false)}>Book a discovery call <ArrowRight aria-hidden="true" /></a>
       </nav> : null}
     </header>
   );

@@ -1,52 +1,87 @@
-/* F1-only photography; original images remain fallbacks. */
-.f1-site.f1-home .t1 .img {
-  background-image: url('/f1/images/divya-reflection.webp'), var(--photo-healing), var(--ph-soft);
-  background-position: 50% 47%; background-size: cover;
+/* F1-only photography. Each visible photograph has a distinct placement. */
+.f1-site.f1-home {
+  --photo-hero: url('/v2/images/beach-water.jpg');
+  --photo-intro-1: url('/f1/images/divya-welcome.webp');
+  --photo-intro-2: url('/v2/images/garden.jpg');
+  --photo-blueprint: url('/f1/images/divya-coach.webp');
+  --photo-coaching: url('/v2/images/baby-floor.jpg');
+  --photo-healing: url('/f1/images/divya-reflection.webp');
+  --photo-children: url('/v3/images/daughter.jpg');
+  --photo-partner: url('/v2/images/beach-walk.jpg');
+  --photo-divya: url('/f1/images/divya-smile.webp');
 }
-.f1-site.f1-home .portrait {
-  background-image: url('/f1/images/divya-smile.webp'), var(--photo-divya), var(--ph-soft);
-  background-position: 50% 37%; background-size: cover;
+.f1-site.f1-home .closing {
+  background-image: linear-gradient(135deg, #143f40, #256462);
 }
+.f1-site.f1-home .blueprint-card .img { background-position: 50% 29%; }
+.f1-site.f1-home .t1 .img { background-position: 50% 47%; }
+.f1-site.f1-home .portrait { background-position: 50% 37%; }
+.f1-site.f1-home .collage .a { background-position: 50% 35%; }
 .f1-site.f1-about .f1-why-story {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   gap: clamp(28px, 5vw, 64px);
-  align-items: center;
+  align-items: start;
 }
 .f1-site.f1-about .f1-why-story > * { min-width: 0; }
 .f1-site.f1-about .f1-why-photo {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 2;
   border-radius: var(--v2-curve, 20px);
-  background-image: url('/f1/images/divya-with-child.webp'), url('/v2/images/close.jpg'), var(--ph-sea);
-  background-position: 50% 55%;
-  background-size: cover;
+  background-image: url('/v2/images/close.jpg'), var(--ph-sea);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.f1-site.f1-about .ph-close {
+  width: 100%; min-height: 0; aspect-ratio: 2 / 3;
+  background-position: center; background-size: contain;
+  background-repeat: no-repeat;
+}
+.f1-site.f1-about .ph-garden { background-position: 50% 48%; background-size: cover; }
+.f1-site.f1-about .ph-walk { background-position: 50% 47%; background-size: cover; }
+.f1-site.f1-services .page-hero .hero-photo {
+  background-position: 50% 35% !important; background-size: cover !important;
+}
+.f1-site.f1-contact .call-photo { background-position: 50% 34%; background-size: cover; }
+.f1-site.f1-contact .f1-quote-section {
+  padding: clamp(48px, 8vw, 100px) 0;
+  background: linear-gradient(145deg, #f6f2e9, #e9eee6);
+}
+.f1-site.f1-contact .f1-closing-quote {
+  margin: 0 auto; max-width: 700px; text-align: center; color: var(--teal-deep);
+}
+.f1-site.f1-contact .f1-quote-mark {
+  display: block; font: 400 5rem/.6 var(--serif); color: #73948b;
+  margin-bottom: 14px;
+}
+.f1-site.f1-contact .f1-closing-quote p {
+  margin: 0; font-family: var(--serif); font-size: clamp(1.9rem, 4vw, 3.3rem);
+  line-height: 1.15; font-weight: 500; text-wrap: balance;
+}
+.f1-site.f1-contact .f1-closing-quote .f1-quote-personal {
+  margin-top: 22px; font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  font-style: italic; color: #41625a; font-weight: 400;
+}
+@media (min-width: 981px) {
+  .f1-site.f1-about :is(.f1-why-photo, .ph-close) {
+    position: sticky; top: 110px; align-self: start;
+    max-height: calc(100svh - 135px); min-height: 0;
+  }
+  .f1-site.f1-about :is(.f1-why-photo, .ph-close):hover { transform: none; }
 }
 @media (max-width: 980px) {
   .f1-site.f1-about .f1-why-story { grid-template-columns: minmax(0, 1fr); }
   .f1-site.f1-about .f1-why-story .prose { max-width: none; }
-  .f1-site.f1-about .f1-why-photo { max-width: 420px; margin-inline: auto; }
-}
-.f1-site.f1-about .ph-garden {
-  background-image: url('/f1/images/divya-reading.webp'), url('/v2/images/garden.jpg'), var(--ph-soft);
-  background-position: 50% 48%; background-size: cover;
-}
-.f1-site.f1-about .ph-walk {
-  background-image: url('/f1/images/divya-with-dog.webp'), url('/v2/images/beach-walk.jpg'), var(--ph-sea);
-  background-position: 50% 47%; background-size: cover;
-}
-.f1-site.f1-services .page-hero .hero-photo {
-  background-image: url('/f1/images/divya-calm.webp'), url('/v2/images/garden.jpg'), var(--ph-soft);
-  background-position: 50% 35% !important; background-size: cover !important;
-}
-.f1-site.f1-contact .call-photo {
-  background-image: url('/f1/images/divya-conversation.webp'), url('/v2/images/close.jpg'), var(--ph-sea);
-  background-position: 50% 34%; background-size: cover;
+  .f1-site.f1-about :is(.f1-why-photo, .ph-close) {
+    position: static; max-width: 420px; margin-inline: auto;
+  }
 }
 @media (max-width: 768px) {
   .f1-site :is(.split .photo,.call-photo) {
     width: 100%; max-width: 420px; min-height: 0;
     aspect-ratio: 4 / 5; margin-inline: auto;
   }
+  .f1-site.f1-about .ph-close { aspect-ratio: 2 / 3; }
   .f1-site .page-hero .arch { max-height: none; aspect-ratio: 4 / 5; }
 }

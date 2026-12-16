@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState, type LinkHTMLAttributes, type RefObject } from "react";
 import { createPortal } from "react-dom";
+import { DISCOVERY_CALL_URL } from "./booking";
 import { F1Header, F1Footer } from "./f1-shell";
 import { V2ContactForm } from "../v2/v2-contact";
 
@@ -9,7 +10,7 @@ export const f1Links: LinkHTMLAttributes<HTMLLinkElement>[] = [
   { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" },
   { rel: "stylesheet", href: "/f1/css/site.css" },
   { rel: "stylesheet", href: "/f1/css/polish.css?v=1" },
-  { rel: "stylesheet", href: "/f1/css/photos.css?v=3" },
+  { rel: "stylesheet", href: "/f1/css/photos.css?v=4" },
 ];
 
 export function f1Head(title: string, description: string) {
@@ -60,7 +61,7 @@ const F1Markup = memo(function F1Markup({ content, elementRef }: { content: stri
 });
 
 export function F1Page({ style, body, page, withForm = false }: { style: string; body: string; page: "home" | "about" | "services" | "contact"; withForm?: boolean }) {
-  const content = body.replace(/<header[\s\S]*?<\/header>/, "").replace(/<footer>[\s\S]*?<\/footer>/, "")
+  const content = body.replaceAll("__DISCOVERY_CALL_URL__", DISCOVERY_CALL_URL).replace(/<header[\s\S]*?<\/header>/, "").replace(/<footer>[\s\S]*?<\/footer>/, "")
     .replace(/<form[\s\S]*?<\/form>/, '<div id="v2-form-host"></div>')
     .replace(/<div class="thanks"[\s\S]*?<\/div>/, "");
   const [formHost, setFormHost] = useState<HTMLElement | null>(null);
