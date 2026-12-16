@@ -8,5 +8,5 @@ export const Route = createFileRoute("/contact")({
 });
 
 function V2Contact() {
-  return <V2Page style={v2Style} body={v2Body} withForm />;
+  return <V2Page directBooking style={v2Style} body={v2Body} withForm />;
 }

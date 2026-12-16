@@ -8,5 +8,5 @@ export const Route = createFileRoute("/services")({
 });
 
 function V2Services() {
-  return <V2Page style={v2Style} body={v2Body} />;
+  return <V2Page directBooking style={v2Style} body={v2Body} />;
 }

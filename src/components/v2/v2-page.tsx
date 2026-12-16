@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState, type LinkHTMLAttributes, type RefObj
 import { createPortal } from "react-dom";
 import { V2Header, V2Footer } from "./v2-shell";
 import { V2ContactForm } from "./v2-contact";
+import { withDiscoveryBookingLinks } from "../f1/booking";
 
 export const v2Links: LinkHTMLAttributes<HTMLLinkElement>[] = [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -57,8 +58,8 @@ const V2Markup = memo(function V2Markup({ content, elementRef }: { content: stri
   return <div ref={elementRef} dangerouslySetInnerHTML={{ __html: content }} />;
 });
 
-export function V2Page({ style, body, withForm = false, }: { style: string; body: string; withForm?: boolean }) {
-  const content = body.replace(/<header[\s\S]*?<\/header>/, "").replace(/<footer>[\s\S]*?<\/footer>/, "")
+export function V2Page({ style, body, withForm = false, directBooking = false }: { style: string; body: string; withForm?: boolean; directBooking?: boolean }) {
+  const content = (directBooking ? withDiscoveryBookingLinks(body) : body).replace(/<header[\s\S]*?<\/header>/, "").replace(/<footer>[\s\S]*?<\/footer>/, "")
     .replace(/<form[\s\S]*?<\/form>/, '<div id="v2-form-host"></div>')
     .replace(/<div class="thanks"[\s\S]*?<\/div>/, "");
   const [formHost, setFormHost] = useState<HTMLElement | null>(null);
@@ -101,7 +102,7 @@ export function V2Page({ style, body, withForm = false, }: { style: string; body
   return (
     <div className="v2-site" ref={siteRef}>
       <div className="v2-progress" ref={barRef} aria-hidden="true" />
-      <V2Header />
+      <V2Header directBooking={directBooking} />
       {style ? <style dangerouslySetInnerHTML={{ __html: style }} /> : null}
       <V2Markup content={content} elementRef={ref} />
       {formHost ? createPortal(<V2ContactForm />, formHost) : null}
