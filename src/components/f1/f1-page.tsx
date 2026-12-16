@@ -10,7 +10,7 @@ export const f1Links: LinkHTMLAttributes<HTMLLinkElement>[] = [
   { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" },
   { rel: "stylesheet", href: "/f1/css/site.css" },
   { rel: "stylesheet", href: "/f1/css/polish.css?v=1" },
-  { rel: "stylesheet", href: "/f1/css/photos.css?v=4" },
+  { rel: "stylesheet", href: "/f1/css/photos.css?v=5" },
 ];
 
 export function f1Head(title: string, description: string) {
