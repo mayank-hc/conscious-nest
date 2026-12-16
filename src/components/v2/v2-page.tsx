@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { V2Header, V2Footer } from "./v2-shell";
 import { V2ContactForm } from "./v2-contact";
 import { withDiscoveryBookingLinks } from "../f1/booking";
+import { canonicalUrl, isolatedV2Links, type PrimaryPath } from "../version-navigation";
 
 export const v2Links: LinkHTMLAttributes<HTMLLinkElement>[] = [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -12,17 +13,18 @@ export const v2Links: LinkHTMLAttributes<HTMLLinkElement>[] = [
   { rel: "stylesheet", href: "/v2/css/polish.css?v=3" },
 ];
 
-export function v2Head(title: string, description: string) {
+export function v2Head(title: string, description: string, path: PrimaryPath) {
   return {
     meta: [
       { title },
       { name: "description", content: description },
+      { name: "robots", content: "noindex, follow" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: v2Links,
+    links: [...v2Links, { rel: "canonical", href: canonicalUrl(path) }],
   };
 }
 
@@ -59,7 +61,7 @@ const V2Markup = memo(function V2Markup({ content, elementRef }: { content: stri
 });
 
 export function V2Page({ style, body, withForm = false, directBooking = false }: { style: string; body: string; withForm?: boolean; directBooking?: boolean }) {
-  const content = (directBooking ? withDiscoveryBookingLinks(body) : body).replace(/<header[\s\S]*?<\/header>/, "").replace(/<footer>[\s\S]*?<\/footer>/, "")
+  const content = isolatedV2Links(directBooking ? withDiscoveryBookingLinks(body) : body).replace(/<header[\s\S]*?<\/header>/, "").replace(/<footer>[\s\S]*?<\/footer>/, "")
     .replace(/<form[\s\S]*?<\/form>/, '<div id="v2-form-host"></div>')
     .replace(/<div class="thanks"[\s\S]*?<\/div>/, "");
   const [formHost, setFormHost] = useState<HTMLElement | null>(null);

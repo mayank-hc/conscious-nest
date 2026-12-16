@@ -6,19 +6,19 @@ import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand-logo";
 
 const pages = [
-  { to: "/F1", label: "Home" },
-  { to: "/F1/about", label: "About" },
-  { to: "/F1/services", label: "Services" },
-  { to: "/F1/contact", label: "Contact" },
-] satisfies { to: "/F1" | "/F1/about" | "/F1/services" | "/F1/contact"; label: string }[];
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/contact", label: "Contact" },
+] satisfies { to: "/" | "/about" | "/services" | "/contact"; label: string }[];
 
 export function F1Header() {
   const [open, setOpen] = useState(false);
-  const pathname = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") });
+  const pathname = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") || "/" });
   return (
-    <header className={pathname.toLowerCase() === "/f1" ? "v2-header v2-header-home" : "v2-header"}>
+    <header className={pathname === "/" ? "v2-header v2-header-home" : "v2-header"}>
       <div className="v2-nav-inner">
-        <Link to="/F1" className="v2-brand" onClick={() => setOpen(false)}>
+        <Link to="/" className="v2-brand" onClick={() => setOpen(false)}>
           <BrandLogo />
         </Link>
         <nav className="v2-desktop-nav" aria-label="Main">
@@ -40,7 +40,7 @@ export function F1Header() {
 export function F1Footer() {
   return <footer className="v2-footer"><div className="wrap">
     <div className="v2-footer-top">
-      <Link to="/F1" className="v2-brand"><BrandLogo full light /></Link>
+      <Link to="/" className="v2-brand"><BrandLogo full light /></Link>
       <nav aria-label="Footer">{pages.map((p) => <Link key={p.to} to={p.to}>{p.label}</Link>)}</nav>
       <a href="mailto:divya@consciousnest.co" className="v2-footer-email">divya@consciousnest.co <ArrowRight aria-hidden="true" /></a>
     </div>

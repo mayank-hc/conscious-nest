@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { V2Page, v2Head } from "@/components/v2/v2-page";
-import { v2Body, v2Description, v2Style, v2Title } from "@/components/v2/contact-html";
+import { F1Page, f1Head } from "@/components/f1/f1-page";
+import { f1Body, f1Description, f1Style, f1Title } from "@/components/f1/contact-html";
 
 export const Route = createFileRoute("/contact")({
-  head: () => v2Head(v2Title, v2Description),
-  component: V2Contact,
+  head: () => f1Head(f1Title, f1Description, "/contact"),
+  component: F1Contact,
 });
 
-function V2Contact() {
-  return <V2Page directBooking style={v2Style} body={v2Body} withForm />;
+function F1Contact() {
+  return <F1Page style={f1Style} body={f1Body} page="contact" withForm />;
 }

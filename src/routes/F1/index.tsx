@@ -1,12 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { F1Page, f1Head } from "@/components/f1/f1-page";
-import { f1Body, f1Description, f1Style, f1Title } from "@/components/f1/index-html";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/F1/")({
-  head: () => f1Head(f1Title, f1Description),
-  component: F1Home,
+  beforeLoad: ({ location }) => {
+    throw redirect({ to: "/", search: true, hash: location.hash, statusCode: 301 });
+  },
 });
-
-function F1Home() {
-  return <F1Page style={f1Style} body={f1Body} page="home" />;
-}

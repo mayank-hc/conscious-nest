@@ -3,7 +3,7 @@ import { V2Page, v2Head } from "@/components/v2/v2-page";
 import { v2Body, v2Description, v2Style, v2Title } from "@/components/v2/about-html";
 
 export const Route = createFileRoute("/v2/about")({
-  head: () => v2Head(v2Title, v2Description),
+  head: () => v2Head(v2Title, v2Description, "/about"),
   component: V2About,
 });
 
